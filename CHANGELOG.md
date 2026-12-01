@@ -20,6 +20,8 @@ change. See [CONTRIBUTING.md](CONTRIBUTING.md#changelog) for details.
 - `docs/markdown`: Fix rendering of `entity_associations` with weaver 0.26+,
   including nested `one_of` / `all_of` expressions. Upstream entities render
   unlinked.
+- `docs/markdown`: Warn about large values on attributes with
+  `annotations.value.unbounded_size: true`.
 
 ### Policies
 
