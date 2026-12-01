@@ -11,7 +11,7 @@
 
 | Name | Instrument Type | Unit (UCUM) | Description | Stability | Entity Associations |
 | -------- | --------------- | ----------- | -------------- | --------- | ------ |
-| `myapp.request.duration` | Histogram | `s` | Duration of the application request.<br>Covers the time between receiving the request and sending the response \| including retries, reported per `GET\|POST` method and per `a\|b` route. | ![Development](https://img.shields.io/badge/-development-blue) | |
+| `myapp.request.duration` | Histogram | `s` | Duration of the application request.<br>Covers the time between receiving the request and sending the response \| including retries, reported per `GET\|POST` method and per `a\|b` route. | ![Development](https://img.shields.io/badge/-development-blue) |  |
 
 **Requirement Level:** `Recommended`
 
@@ -19,9 +19,11 @@
 
 | Key | Stability | [Requirement Level](https://opentelemetry.io/docs/specs/semconv/general/attribute-requirement-level/) | Value Type | Description | Example Values |
 | --- | --- | --- | --- | --- | --- |
-| [`myapp.request.method`](/myapp/README.md#myapp-request-method) | ![Stable](https://img.shields.io/badge/-stable-lightgreen) | `Required` | string | Application-level request method.<br>Uppercase. | `GET`; `POST` |
+| [`myapp.request.method`](/myapp/README.md#myapp-request-method) | ![Stable](https://img.shields.io/badge/-stable-lightgreen) | `Required` | string | Application-level request method.<br>Uppercase. | `GET`; `POST` [(see more)](#myapp-request-method-values) |
 
 ---
+
+<a id="myapp-request-method-values"></a>
 
 `myapp.request.method` has the following list of well-known values. If one of them applies, then the respective value MUST be used; otherwise, a custom value MAY be used.
 

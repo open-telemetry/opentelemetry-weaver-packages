@@ -15,6 +15,15 @@ change. See [CONTRIBUTING.md](CONTRIBUTING.md#changelog) for details.
   links.
 - `docs/markdown`: Add the `markdown.omit_enum_table` annotation to skip the
   enum values table where a signal pins the attribute to one value.
+- `docs/markdown`: Link enum example values to their values table with
+  `(see more)`.
+- `docs/markdown`: Fix rendering of `entity_associations` with weaver 0.26+,
+  including nested `one_of` / `all_of` expressions. Upstream entities render
+  unlinked.
+- `docs/markdown`: Warn about large values on attributes with
+  `annotations.value.unbounded_size: true`.
+- `docs/markdown`: Append `.<key>` to template attribute names, e.g.
+  `http.request.header.<key>`.
 - `docs/markdown`: Keep multi-line descriptions and `|` from breaking table
   rows.
 
@@ -34,3 +43,6 @@ change. See [CONTRIBUTING.md](CONTRIBUTING.md#changelog) for details.
   well formed. Skips the current materialized form, whose referential integrity
   weaver already validates during resolution, and stays a back-compatible check
   for the old bare-string form.
+- `check/backwards-compatibility`: Attribute group findings set `signal_type`
+  to `attribute_group` and `signal_name` to the group id, so finding filters can
+  target specific groups.

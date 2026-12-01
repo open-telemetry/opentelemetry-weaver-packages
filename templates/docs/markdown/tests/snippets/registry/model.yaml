@@ -22,6 +22,21 @@ attributes:
     brief: |
       Application-level request method.
       Uppercase.
+  - key: myapp.request.header
+    type: template[string[]]
+    stability: development
+    brief: Application request headers, `<key>` being the normalized header name.
+    note: Instrumentations SHOULD require an explicit configuration of which headers are to be captured.
+    examples: [["application/json"]]
+  - key: myapp.request.body
+    type: string
+    stability: development
+    brief: The full request body.
+    note: Captured value MAY be truncated.
+    examples: ["{\"id\": 1}"]
+    annotations:
+      value:
+        unbounded_size: true
   - key: auth.user.id
     type: string
     stability: stable
@@ -48,6 +63,11 @@ spans:
         requirement_level: recommended
       - ref: myapp.request.method
         requirement_level: required
+      - ref: myapp.request.header
+        requirement_level:
+          conditionally_required: If the application is configured to capture request headers.
+      - ref: myapp.request.body
+        requirement_level: opt_in
   - type: myapp.legacy.request
     kind: client
     name:
