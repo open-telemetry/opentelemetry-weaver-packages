@@ -16,7 +16,7 @@
 
 | Name | Instrument Type | Unit (UCUM) | Description | Stability | Entity Associations |
 | -------- | --------------- | ----------- | -------------- | --------- | ------ |
-| `myapp.job.count` | Counter | `{job}` | Number of job runs. | ![Stable](https://img.shields.io/badge/-stable-lightgreen) | |
+| `myapp.job.count` | Counter | `{job}` | Number of job runs. | ![Stable](https://img.shields.io/badge/-stable-lightgreen) |  |
 
 **Requirement Level:** `Recommended`
 
@@ -42,7 +42,7 @@ Omit otherwise.
 
 | Name | Instrument Type | Unit (UCUM) | Description | Stability | Entity Associations |
 | -------- | --------------- | ----------- | -------------- | --------- | ------ |
-| `myapp.job.duration` | Histogram | `s` | Duration of a job run. [[1]](#metric.myapp.job.duration-note-1) | ![Stable](https://img.shields.io/badge/-stable-lightgreen) | |
+| `myapp.job.duration` | Histogram | `s` | Duration of a job run. [[1]](#metric.myapp.job.duration-note-1) | ![Stable](https://img.shields.io/badge/-stable-lightgreen) |  |
 
 **Requirement Level:** `Recommended`
 
@@ -70,7 +70,7 @@ Omit otherwise.
 
 | Name | Instrument Type | Unit (UCUM) | Description | Stability | Entity Associations |
 | -------- | --------------- | ----------- | -------------- | --------- | ------ |
-| `myapp.jobs-.run` | Counter | `{run}` | Number of job runs, dash then dot. | ![Development](https://img.shields.io/badge/-development-blue) | |
+| `myapp.jobs-.run` | Counter | `{run}` | Number of job runs, dash then dot. | ![Development](https://img.shields.io/badge/-development-blue) |  |
 
 **Requirement Level:** `Recommended`
 
@@ -88,7 +88,7 @@ Omit otherwise.
 
 | Name | Instrument Type | Unit (UCUM) | Description | Stability | Entity Associations |
 | -------- | --------------- | ----------- | -------------- | --------- | ------ |
-| `myapp.jobs-run` | Counter | `{run}` | Number of job runs, dashed name. | ![Development](https://img.shields.io/badge/-development-blue) | |
+| `myapp.jobs-run` | Counter | `{run}` | Number of job runs, dashed name. | ![Development](https://img.shields.io/badge/-development-blue) |  |
 
 **Requirement Level:** `Recommended`
 
@@ -106,7 +106,7 @@ Omit otherwise.
 
 | Name | Instrument Type | Unit (UCUM) | Description | Stability | Entity Associations |
 | -------- | --------------- | ----------- | -------------- | --------- | ------ |
-| `myapp.jobs.-run` | Counter | `{run}` | Number of job runs, dot then dash. | ![Development](https://img.shields.io/badge/-development-blue) | |
+| `myapp.jobs.-run` | Counter | `{run}` | Number of job runs, dot then dash. | ![Development](https://img.shields.io/badge/-development-blue) |  |
 
 **Requirement Level:** `Recommended`
 
@@ -124,7 +124,7 @@ Omit otherwise.
 
 | Name | Instrument Type | Unit (UCUM) | Description | Stability | Entity Associations |
 | -------- | --------------- | ----------- | -------------- | --------- | ------ |
-| `myapp.jobs.run` | Counter | `{run}` | Number of job runs, dotted name. | ![Development](https://img.shields.io/badge/-development-blue) | |
+| `myapp.jobs.run` | Counter | `{run}` | Number of job runs, dotted name. | ![Development](https://img.shields.io/badge/-development-blue) |  |
 
 **Requirement Level:** `Recommended`
 
