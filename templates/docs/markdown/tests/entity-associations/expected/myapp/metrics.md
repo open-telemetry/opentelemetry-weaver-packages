@@ -19,6 +19,8 @@
 
 
 
+---
+
 ## `myapp.request.active`
 
 | Name | Instrument Type | Unit (UCUM) | Description | Stability | Entity Associations |
@@ -29,15 +31,17 @@
 
 
 
+---
+
 ## `myapp.request.count`
 
 | Name | Instrument Type | Unit (UCUM) | Description | Stability | Entity Associations |
 | -------- | --------------- | ----------- | -------------- | --------- | ------ |
-| `myapp.request.count` | Counter | `{request}` | Number of requests handled. | ![Stable](https://img.shields.io/badge/-stable-lightgreen) | [1] |
+| `myapp.request.count` | Counter | `{request}` | Number of requests handled. | ![Stable](https://img.shields.io/badge/-stable-lightgreen) | [[1]](#metric.myapp.request.count-note-1) |
 
 **Requirement Level:** `Recommended`
 
-**[1]:** SHOULD be associated with *all of* the following entities:
+<a id="metric.myapp.request.count-note-1"></a>**[1]:** SHOULD be associated with *all of* the following entities:
 
 - [`myapp.service`](/myapp/entities.md#myappservice)
 - one of:

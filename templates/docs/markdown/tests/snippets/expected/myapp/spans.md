@@ -27,22 +27,22 @@ TBD
 | Key | Stability | [Requirement Level](https://opentelemetry.io/docs/specs/semconv/general/attribute-requirement-level/) | Value Type | Description | Example Values |
 | --- | --- | --- | --- | --- | --- |
 | [`myapp.request.method`](/myapp/README.md#myapp-request-method) | ![Stable](https://img.shields.io/badge/-stable-lightgreen) | `Required` | string | Application-level request method.<br>Uppercase. | `GET`; `POST` [(see more)](#myapp-request-method-values) |
-| [`myapp.request.header.<key>`](/myapp/README.md#myapp-request-header) | ![Development](https://img.shields.io/badge/-development-blue) | `Conditionally Required` [1] | string[] | Application request headers, `<key>` being the normalized header name. [2] | `["application/json"]` |
+| [`myapp.request.header.<key>`](/myapp/README.md#myapp-request-header) | ![Development](https://img.shields.io/badge/-development-blue) | `Conditionally Required` [[1]](#span.myapp.request-note-1) | string[] | Application request headers, `<key>` being the normalized header name. [[1]](#span.myapp.request-note-1) | `["application/json"]` |
 | [`myapp.session.id`](/myapp/README.md#myapp-session-id) | ![Development](https://img.shields.io/badge/-development-blue) | `Recommended` | string | Unique identifier of the application session. | `sess_5j66Up` |
-| [`myapp.request.body`](/myapp/README.md#myapp-request-body) | ![Development](https://img.shields.io/badge/-development-blue) | `Opt-In` | string | The full request body. [3] | `{"id": 1}` |
+| [`myapp.request.body`](/myapp/README.md#myapp-request-body) | ![Development](https://img.shields.io/badge/-development-blue) | `Opt-In` | string | The full request body. [[2]](#span.myapp.request-note-2) | `{"id": 1}` |
 
-**[1] `myapp.request.header.<key>`:** If the application is configured to capture request headers.
+<a id="span.myapp.request-note-1"></a>**[1] `myapp.request.header.<key>`:**
 
-**[2] `myapp.request.header.<key>`:** Instrumentations SHOULD require an explicit configuration of which headers are to be captured.
+**Requirement level:** If the application is configured to capture request headers.
 
-**[3] `myapp.request.body`:**
+**Note:** Instrumentations SHOULD require an explicit configuration of which headers are to be captured.
+
+<a id="span.myapp.request-note-2"></a>**[2] `myapp.request.body`:**
 
 > [!WARNING]
 > This attribute may contain large values. Applications should configure the OpenTelemetry SDK [attribute value limits](https://opentelemetry.io/docs/specs/otel/common/#attribute-limits). Instrumentations SHOULD additionally enforce an implementation-specific size limit before constructing or recording the value to avoid unbounded memory consumption.
 
 Captured value MAY be truncated.
-
----
 
 <a id="myapp-request-method-values"></a>
 

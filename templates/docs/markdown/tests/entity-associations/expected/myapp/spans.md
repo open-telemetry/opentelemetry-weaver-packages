@@ -32,6 +32,8 @@ A background job run by the service.
 
 
 
+---
+
 ## `myapp.request`
 
 **Status:** ![Stable](https://img.shields.io/badge/-stable-lightgreen)

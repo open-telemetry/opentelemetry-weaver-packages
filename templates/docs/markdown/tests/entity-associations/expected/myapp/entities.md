@@ -24,6 +24,8 @@ A host running the service.
 | --- | --- | --- | --- | --- | --- | --- |
 | Identity | [`myapp.host.id`](/myapp/README.md#myapp-host-id) | ![Stable](https://img.shields.io/badge/-stable-lightgreen) | `Required` | string | Unique host identifier. | `i-0abc` |
 
+---
+
 ## `myapp.service`
 
 **Status:** ![Stable](https://img.shields.io/badge/-stable-lightgreen)
