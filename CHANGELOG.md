@@ -17,6 +17,9 @@ change. See [CONTRIBUTING.md](CONTRIBUTING.md#changelog) for details.
   enum values table where a signal pins the attribute to one value.
 - `docs/markdown`: Link enum example values to their values table with
   `(see more)`.
+- `docs/markdown`: Fix rendering of `entity_associations` with weaver 0.26+,
+  including nested `one_of` / `all_of` expressions. Upstream entities render
+  unlinked.
 
 ### Policies
 
