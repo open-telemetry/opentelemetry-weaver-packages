@@ -24,6 +24,8 @@ change. See [CONTRIBUTING.md](CONTRIBUTING.md#changelog) for details.
   `annotations.value.unbounded_size: true`.
 - `docs/markdown`: Append `.<key>` to template attribute names, e.g.
   `http.request.header.<key>`.
+- `docs/markdown`: Keep multi-line descriptions and `|` from breaking table
+  rows.
 
 ### Policies
 
