@@ -22,6 +22,8 @@ change. See [CONTRIBUTING.md](CONTRIBUTING.md#changelog) for details.
   unlinked.
 - `docs/markdown`: Warn about large values on attributes with
   `annotations.value.unbounded_size: true`.
+- `docs/markdown`: Append `.<key>` to template attribute names, e.g.
+  `http.request.header.<key>`.
 
 ### Policies
 
