@@ -37,7 +37,7 @@ BODY = re.compile(
 )
 # Only the `select(.<field> == "<id>")` shape can be traced back to a page.
 FILTER = re.compile(
-    r'\.registry\.(?P<collection>\w+)\[\]\s*\|\s*select\(\.\w+\s*==\s*"(?P<id>[^"]+)"\)'
+    r'\.(?P<section>registry|refinements)\.(?P<collection>\w+)\[\]\s*\|\s*select\(\.\w+\s*==\s*"(?P<id>[^"]+)"\)'
 )
 
 
@@ -77,7 +77,8 @@ def main(snippets_dir, pages_dir):
                 failures.append(f"{doc}: cannot map filter to a page: {jq}")
                 continue
             collection, definition_id = match.group("collection"), match.group("id")
-            if collection in SNIPPET_ONLY:
+            # Refinements have no generated page, so there is nothing to compare.
+            if match.group("section") == "refinements" or collection in SNIPPET_ONLY:
                 skipped += 1
                 continue
             if collection not in PAGES:
