@@ -15,6 +15,8 @@ change. See [CONTRIBUTING.md](CONTRIBUTING.md#changelog) for details.
   links.
 - `docs/markdown`: Add the `markdown.omit_enum_table` annotation to skip the
   enum values table where a signal pins the attribute to one value.
+- `docs/markdown`: Link enum example values to their values table with
+  `(see more)`.
 - `docs/markdown`: Fix rendering of `entity_associations` with weaver 0.26+,
   including nested `one_of` / `all_of` expressions. Upstream entities render
   unlinked.
@@ -25,9 +27,16 @@ change. See [CONTRIBUTING.md](CONTRIBUTING.md#changelog) for details.
   for breaking changes.
 - `check/naming_conventions`: Enforces OpenTelemetry semantic convention naming
   rules.
+- `check/naming_conventions`: Require the counterpart of a `_ref` attribute to
+  set `annotations.value.unbounded_size: true`, and require spans, events,
+  entities, and refinements that include a `_ref` attribute to also include its
+  base attribute.
 - `check/stability`: Enforces stability rules for attribute definition and
   usage.
 - `check/entity_associations`: Checks that entity associations in a registry are
   well formed. Skips the current materialized form, whose referential integrity
   weaver already validates during resolution, and stays a back-compatible check
   for the old bare-string form.
+- `check/backwards-compatibility`: Attribute group findings set `signal_type`
+  to `attribute_group` and `signal_name` to the group id, so finding filters can
+  target specific groups.
