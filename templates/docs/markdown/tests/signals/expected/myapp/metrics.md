@@ -11,7 +11,7 @@
 
 | Name | Instrument Type | Unit (UCUM) | Description | Stability | Entity Associations |
 | -------- | --------------- | ----------- | -------------- | --------- | ------ |
-| `myapp.request.duration` | Histogram | `s` | Duration of the application request. | ![Development](https://img.shields.io/badge/-development-blue) | |
+| `myapp.request.duration` | Histogram | `s` | Duration of the application request. | ![Development](https://img.shields.io/badge/-development-blue) |  |
 
 **Requirement Level:** `Recommended`
 
@@ -19,6 +19,4 @@
 
 | Key | Stability | [Requirement Level](https://opentelemetry.io/docs/specs/semconv/general/attribute-requirement-level/) | Value Type | Description | Example Values |
 | --- | --- | --- | --- | --- | --- |
-| [`myapp.request.method`](/myapp/README.md#myapp-request-method) | ![Stable](https://img.shields.io/badge/-stable-lightgreen) | `Required` | string | Application-level request method. [1] | `GET` |
-
-**[1] `myapp.request.method`:** MUST be set to `GET`.
+| [`myapp.request.method`](/myapp/README.md#myapp-request-method) | ![Stable](https://img.shields.io/badge/-stable-lightgreen) | `Required` | string | Application-level request method. MUST be set to `GET`. | `GET` |

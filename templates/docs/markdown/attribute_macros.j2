@@ -1,6 +1,7 @@
 {% import 'examples_macros.j2' as examples %}
 {% import 'links.j2' as links %}
 {% import 'stability.j2' as stability %}
+{% import 'table_cell.j2' as cell %}
 
 {% macro type(attribute) %}{%- if attribute.type is mapping %}
 {%- if attribute.type.members[0].value is string %}string{%- endif %}
@@ -22,9 +23,14 @@
    local-vs-upstream URL construction is owned by links.j2, driven entirely by
    config. An imported attribute whose dependency is not in the `upstream_docs`
    map has no known documentation, so it renders unlinked. #}
+{# Template attributes are recorded as `<attribute>.<key>`, e.g. `http.request.header.<key>`. #}
+{% macro display_key(attribute) -%}
+{{ attribute.key }}{% if attribute.type is string and attribute.type is startingwith("template[") %}.<key>{% endif %}
+{%- endmacro %}
+
 {% macro name_with_link(attribute) -%}
 {%- set url = links.attribute_doc_url(attribute) | trim -%}
-{%- if url %}[`{{ attribute.key }}`]({{ url }}){% else %}`{{ attribute.key }}`{% endif -%}
+{%- if url %}[`{{ display_key(attribute) }}`]({{ url }}){% else %}`{{ display_key(attribute) }}`{% endif -%}
 {%- endmacro %}
 
 {% macro schema_note(attribute) -%}
@@ -40,10 +46,18 @@ When the attribute is recorded on events, it MUST be recorded in structured form
 {%- endif -%}
 {%- endmacro %}
 
+{% macro unbounded_note(attribute) -%}
+{%- set annotations = attribute.annotations | default({}, true) -%}
+{%- if annotations is mapping and annotations.value is defined and annotations.value is mapping and annotations.value.unbounded_size -%}
+> [!WARNING]
+> This attribute may contain large values. Applications should configure the OpenTelemetry SDK [attribute value limits]({{ links.attribute_limits_url() }}). Instrumentations SHOULD additionally enforce an implementation-specific size limit before constructing or recording the value to avoid unbounded memory consumption.
+{%- endif -%}
+{%- endmacro %}
+
 {% macro note(attribute) -%}
 {%- set base_note = attribute.note | default('', true) | trim -%}
 {%- set generated_schema_note = schema_note(attribute) | trim -%}
-{{ [base_note, generated_schema_note] | reject("eq", "") | join("\n\n") }}
+{{ [unbounded_note(attribute) | trim, base_note, generated_schema_note] | reject("eq", "") | join("\n\n") }}
 {%- endmacro %}
 
 {# Description cell of an attribute table. Deprecated attributes carry their
@@ -51,6 +65,6 @@ When the attribute is recorded on events, it MUST be recorded in structured form
    what replaced them is what the reader needs. #}
 {% macro description(attribute, notes) -%}
 {%- if attribute.deprecated %}{{ stability.description(attribute) }}
-{%- else %}{{ attribute.brief | trim }}{{ notes.add({"note": note(attribute), "name": attribute.key}) }}
+{%- else %}{{ cell.render(attribute.brief) }}{{ notes.add_with_limit({"note": note(attribute), "name": display_key(attribute), "label": "Note"}) }}
 {%- endif -%}
 {%- endmacro %}

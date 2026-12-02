@@ -18,7 +18,7 @@ $ weaver registry check
 This package enforces naming and structural rules for OpenTelemetry semantic conventions. This includes:
 
 - **Attribute Constant Collisions**: Ensures that attribute keys, when converted to constant names (e.g., `.` to `_`), do not collide.
-- **Signal Constant Collisions**: Ensures that metric, event, and entity names, when converted to constant names, do not collide within their kind.
+- **Signal Constant Collisions**: Ensures that metric, event, and entity names and span types, when converted to constant names, do not collide within their kind.
 - **Enum Member Collisions**: Ensures that enum member ids, values, and generated constant names are unique within an attribute.
 - **Attribute Namespace Collisions**: Ensures that an attribute name is not used as a namespace for other attributes.
 - **Complex Attribute Restrictions**: Ensures that complex types (like `any` or `template[any]`) are only used on events and spans.
@@ -27,7 +27,7 @@ This package enforces naming and structural rules for OpenTelemetry semantic con
 - **Name Formatting**: Enforces regex-based naming conventions for attributes, metrics, events, entities, and enum members.
 - **Attribute Namespaces**: Ensures that all non-deprecated attributes are correctly namespaced.
 - **Event Best Practices**: Prevents forbidden attributes like `event.name` from being manually added to events.
-- **Reference Attributes**: Ensures that attributes ending with `_ref` have type `string` and a counterpart attribute without the `_ref` suffix.
+- **Reference Attributes**: Ensures that attributes ending with `_ref` have type `string`, have a counterpart attribute without the `_ref` suffix marked `value.unbounded_size: true`, and are accompanied by that base attribute on any non-deprecated span, event, entity, or refinement that includes them.
 - **Unbounded Attributes**: Ensures that attributes annotated with `value.unbounded_size: true` are never `required` and are not used on metrics or as entity identity.
 
 ## Handling Naming Exceptions
