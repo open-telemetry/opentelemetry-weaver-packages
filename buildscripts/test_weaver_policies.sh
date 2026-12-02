@@ -233,8 +233,8 @@ run_policy_test() {
   ${WEAVER} registry check -r current ${BASELINE_FLAG} --quiet --v2 > "${RAW_CHECK_MODEL_OUTPUT}" 2>&1
   if [ $? -ne 0 ]; then
     # Newer weaver versions may reject at resolution what a policy reports on older ones.
-    # `expected-model-error` holds text the rejection must contain for the test to pass.
-    EXPECTED_MODEL_ERROR_FILE="${TEST_DIR}/expected-model-error"
+    # `expected_model_error` holds text the rejection must contain for the test to pass.
+    EXPECTED_MODEL_ERROR_FILE="${TEST_DIR}/expected_model_error"
     if [[ -f "${EXPECTED_MODEL_ERROR_FILE}" ]]; then
       EXPECTED_MODEL_ERROR=$(tr -s '[:space:]' ' ' < "${EXPECTED_MODEL_ERROR_FILE}" | sed 's/^ //; s/ $//')
       if sed 's/[│×]//g' "${RAW_CHECK_MODEL_OUTPUT}" | tr -s '[:space:]' ' ' | grep -qF -- "${EXPECTED_MODEL_ERROR}"; then
