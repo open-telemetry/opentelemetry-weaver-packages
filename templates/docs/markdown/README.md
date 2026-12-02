@@ -172,6 +172,13 @@ acronyms = ["API", "HTTP", "SDK", "MyProduct"]
 text_maps = { namespace_mapping = { cicd = "CI/CD" } }
 ```
 
+### Span names
+
+The span name line renders `name.templates` (weaver 0.28+), then `name.note`.
+One template renders inline (`It SHOULD be ...`); several render as a numbered
+list, where instrumentation uses the first template whose attributes are all
+available. A span with only `name.note` renders the note as is.
+
 ### Unbounded attribute values
 
 Attributes with `annotations.value.unbounded_size: true` get a warning in their
