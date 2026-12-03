@@ -8,6 +8,10 @@ attributes:
     brief: stable attribute
     type: string
     stability: stable
+  - key: experimental.opt_in.attr
+    brief: experimental opt-in attribute
+    type: string
+    stability: development
 metrics:
   - name: stable.metric
     brief: stable metric
@@ -19,6 +23,6 @@ metrics:
         requirement_level: required
       - ref: stable.attr
         requirement_level: required
-      - ref: experimental.attr
-        requirement_level: 
+      - ref: experimental.opt_in.attr
+        requirement_level:
           opt_in: "this is okay"
