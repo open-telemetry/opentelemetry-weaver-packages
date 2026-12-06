@@ -23,6 +23,12 @@ attributes:
           brief: The task finished.
     stability: stable
     brief: Current state of the task.
+  # Differs from `myapp.task.id` only in `_` vs `.`: the anchors must not collide.
+  - key: myapp.task_id
+    type: string
+    stability: development
+    brief: Identifier of the task in the legacy scheduler.
+    examples: ["task_0001"]
   - key: myapp.task.retries
     type: int
     stability: stable

@@ -11,15 +11,16 @@ Attributes defined in the `myapp` namespace. Application developers are encourag
 
 | Key | Stability | Value Type | Description | Example Values |
 | --- | --- | --- | --- | --- |
-| <a id="myapp-task-cancelled">`myapp.task.cancelled`</a> | ![Stable](https://img.shields.io/badge/-stable-lightgreen) | boolean | Whether the task was cancelled. | `false` |
-| <a id="myapp-task-config">`myapp.task.config`</a> | ![Stable](https://img.shields.io/badge/-stable-lightgreen) | string | Serialized task configuration. | <pre>{<br>  "retries": 3<br>}</pre> |
-| <a id="myapp-task-error-type">`myapp.task.error.type`</a> | ![Stable](https://img.shields.io/badge/-stable-lightgreen) | string | Describes a class of error the task ended with. | `_OTHER` |
-| <a id="myapp-task-id">`myapp.task.id`</a> | ![Stable](https://img.shields.io/badge/-stable-lightgreen) | string | Unique identifier of the task. [[1]](#note-1) | `task_0001`; `task_0042` |
-| <a id="myapp-task-owner">`myapp.task.owner`</a> | ![Stable](https://img.shields.io/badge/-stable-lightgreen) | string | Owner of the task. | `solo` |
-| <a id="myapp-task-priority">`myapp.task.priority`</a> | ![Stable](https://img.shields.io/badge/-stable-lightgreen) | int | Priority of the task. | `0` |
-| <a id="myapp-task-retries">`myapp.task.retries`</a> | ![Stable](https://img.shields.io/badge/-stable-lightgreen) | int | Number of times the task was retried. | `42` |
-| <a id="myapp-task-state">`myapp.task.state`</a> | ![Stable](https://img.shields.io/badge/-stable-lightgreen) | string | Current state of the task. | `queued`; `running`; `done` [(see more)](#myapp-task-state-values) |
-| <a id="myapp-task-tags">`myapp.task.tags`</a> | ![Stable](https://img.shields.io/badge/-stable-lightgreen) | string[] | Tags attached to the task. | `["a", "b"]`; `["c"]` |
+| <a id="myapp.task.cancelled">`myapp.task.cancelled`</a> | ![Stable](https://img.shields.io/badge/-stable-lightgreen) | boolean | Whether the task was cancelled. | `false` |
+| <a id="myapp.task.config">`myapp.task.config`</a> | ![Stable](https://img.shields.io/badge/-stable-lightgreen) | string | Serialized task configuration. | <pre>{<br>  "retries": 3<br>}</pre> |
+| <a id="myapp.task.error.type">`myapp.task.error.type`</a> | ![Stable](https://img.shields.io/badge/-stable-lightgreen) | string | Describes a class of error the task ended with. | `_OTHER` |
+| <a id="myapp.task.id">`myapp.task.id`</a> | ![Stable](https://img.shields.io/badge/-stable-lightgreen) | string | Unique identifier of the task. [[1]](#note-1) | `task_0001`; `task_0042` |
+| <a id="myapp.task.owner">`myapp.task.owner`</a> | ![Stable](https://img.shields.io/badge/-stable-lightgreen) | string | Owner of the task. | `solo` |
+| <a id="myapp.task.priority">`myapp.task.priority`</a> | ![Stable](https://img.shields.io/badge/-stable-lightgreen) | int | Priority of the task. | `0` |
+| <a id="myapp.task.retries">`myapp.task.retries`</a> | ![Stable](https://img.shields.io/badge/-stable-lightgreen) | int | Number of times the task was retried. | `42` |
+| <a id="myapp.task.state">`myapp.task.state`</a> | ![Stable](https://img.shields.io/badge/-stable-lightgreen) | string | Current state of the task. | `queued`; `running`; `done` [(see more)](#myapp-task-state-values) |
+| <a id="myapp.task.tags">`myapp.task.tags`</a> | ![Stable](https://img.shields.io/badge/-stable-lightgreen) | string[] | Tags attached to the task. | `["a", "b"]`; `["c"]` |
+| <a id="myapp.task_id">`myapp.task_id`</a> | ![Development](https://img.shields.io/badge/-development-blue) | string | Identifier of the task in the legacy scheduler. | `task_0001` |
 
 <a id="note-1"></a>**[1] `myapp.task.id`:** The identifier is assigned by the scheduler and stays stable across retries.
 
