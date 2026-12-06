@@ -4,6 +4,8 @@
 # Myapp
 
 - [Attributes](#attributes)
+- [Deprecated](#deprecated)
+  - [Attributes](#attributes-1)
 
 ## Attributes
 
@@ -20,7 +22,6 @@ Attributes defined in the `myapp` namespace. Application developers are encourag
 | <a id="myapp.task.retries">`myapp.task.retries`</a> | ![Stable](https://img.shields.io/badge/-stable-lightgreen) | int | Number of times the task was retried. | `42` |
 | <a id="myapp.task.state">`myapp.task.state`</a> | ![Stable](https://img.shields.io/badge/-stable-lightgreen) | string | Current state of the task. | `queued`; `running`; `done` [(see more)](#myapp-task-state-values) |
 | <a id="myapp.task.tags">`myapp.task.tags`</a> | ![Stable](https://img.shields.io/badge/-stable-lightgreen) | string[] | Tags attached to the task. | `["a", "b"]`; `["c"]` |
-| <a id="myapp.task_id">`myapp.task_id`</a> | ![Development](https://img.shields.io/badge/-development-blue) | string | Identifier of the task in the legacy scheduler. | `task_0001` |
 
 <a id="note-1"></a>**[1] `myapp.task.id`:** The identifier is assigned by the scheduler and stays stable across retries.
 
@@ -33,3 +34,11 @@ Attributes defined in the `myapp` namespace. Application developers are encourag
 | `done` | The task finished. | ![Stable](https://img.shields.io/badge/-stable-lightgreen) |
 | `queued` | The task is waiting to run. | ![Stable](https://img.shields.io/badge/-stable-lightgreen) |
 | `running` | The task is running. | ![Stable](https://img.shields.io/badge/-stable-lightgreen) |
+
+## Deprecated
+
+### Attributes
+
+| Key | Stability | Value Type | Description | Example Values |
+| --- | --- | --- | --- | --- |
+| <a id="myapp.task_id">`myapp.task_id`</a> | ![Deprecated](https://img.shields.io/badge/-deprecated-red) ![Development](https://img.shields.io/badge/-development-blue) | string | Unique identifier of the task.<br>**Renamed:** Replaced by `myapp.task.id`. | `task_0001` |
