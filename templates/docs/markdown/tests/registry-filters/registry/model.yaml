@@ -18,6 +18,14 @@ attributes:
     annotations:
       code_generation:
         exclude: true
+  - key: legacy.device.id
+    type: string
+    stability: development
+    brief: Identifier of the legacy device.
+    examples: ["dev-1"]
+    deprecated:
+      reason: obsoleted
+      note: Legacy devices are no longer described.
 spans:
   # `worker` defines only a span: no page when span pages are off.
   - type: worker.run
@@ -28,3 +36,14 @@ spans:
       note: "{job}"
     attributes:
       - ref: myapp.job.id
+entities:
+  # `legacy` has only a deprecated entity: its page has no overview table for
+  # current entities, just the Deprecated section.
+  - type: legacy.device
+    stability: development
+    brief: A legacy device.
+    deprecated:
+      reason: obsoleted
+      note: Legacy devices are no longer described.
+    identity:
+      - ref: legacy.device.id
