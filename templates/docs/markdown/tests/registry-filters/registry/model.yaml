@@ -1,0 +1,30 @@
+file_format: definition/2
+attributes:
+  - key: myapp.job.id
+    type: string
+    stability: stable
+    brief: Identifier of the job.
+    examples: ["job-42"]
+  # Excluded from code generation (its constant would collide with
+  # `myapp.job.id`), but still documented.
+  - key: myapp.job_id
+    type: string
+    stability: development
+    brief: Identifier of the job.
+    examples: ["job-42"]
+    deprecated:
+      reason: renamed
+      renamed_to: myapp.job.id
+    annotations:
+      code_generation:
+        exclude: true
+spans:
+  # `worker` defines only a span: no page when span pages are off.
+  - type: worker.run
+    kind: internal
+    stability: development
+    brief: A worker run.
+    name:
+      note: "{job}"
+    attributes:
+      - ref: myapp.job.id
