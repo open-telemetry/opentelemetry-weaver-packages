@@ -15,7 +15,7 @@
 
 | Value | Description | Stability |
 | --- | --- | --- |
-{% for espec in enum.type.members | sort(attribute='value') if not espec.deprecated -%}
+{% for espec in enum.type.members | sort(attribute='value') if not (espec.deprecated and params.exclude_deprecated) -%}
 | `{{ espec.value }}` | {{ cell.render(espec.brief or espec.id) }}{{ notes.add({"note": espec.note}) }} | {{ stability.badge(espec) }} |
 {% endfor %}{{ notes.render() }}{% endmacro %}
 {#- `omit_enum_table` drops the table where the signal pins the attribute to one value. -#}

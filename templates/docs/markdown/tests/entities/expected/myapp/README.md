@@ -34,6 +34,7 @@ Attributes defined in the `myapp` namespace. Application developers are encourag
 | Value | Description | Stability |
 | --- | --- | --- |
 | `free` | Free tier. | ![Stable](https://img.shields.io/badge/-stable-lightgreen) |
+| `legacy` | Legacy tier. | ![Deprecated](https://img.shields.io/badge/-deprecated-red) ![Stable](https://img.shields.io/badge/-stable-lightgreen)<br>**Obsoleted:** Legacy accounts moved to `pro`. |
 | `pro` | Pro tier. | ![Stable](https://img.shields.io/badge/-stable-lightgreen) |
 
 ## Deprecated

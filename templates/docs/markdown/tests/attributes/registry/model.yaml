@@ -21,6 +21,13 @@ attributes:
           value: done
           stability: stable
           brief: The task finished.
+        - id: cancelled
+          value: cancelled
+          stability: stable
+          brief: The task was cancelled.
+          deprecated:
+            reason: obsoleted
+            note: Cancelled tasks report `done`.
     stability: stable
     brief: Current state of the task.
   - key: myapp.task.retries

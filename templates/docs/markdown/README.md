@@ -100,7 +100,7 @@ snippets.
 
 | Param | Default | Effect |
 | --- | --- | --- |
-| `exclude_deprecated` | `true` | Drop deprecated attributes, signals and enum members. Set to `false` to document them - they move to a `Deprecated` section at the end of the page instead of appearing inline. |
+| `exclude_deprecated` | `true` | Drop deprecated attributes, signals and enum members. Set to `false` to document them - deprecated attributes and signals move to a `Deprecated` section at the end of the page instead of appearing inline, and deprecated enum members stay in their values table, marked deprecated. |
 | `stable_only` | `false` | Keep only stable attributes, signals and enum members. |
 | `exclude_root_namespace` | `[]` | Namespaces to drop, e.g. `["foo", "bar"]`. |
 

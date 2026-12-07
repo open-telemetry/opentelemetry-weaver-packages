@@ -34,6 +34,8 @@ change. See [CONTRIBUTING.md](CONTRIBUTING.md#changelog) for details.
   and note share one labeled footnote, single-line notes of 50 characters or
   less are shown inline, footnote markers link to their footnote, and `---`
   separates definitions instead of preceding enum value tables.
+- `docs/markdown`: Keep deprecated enum members in values tables when
+  `exclude_deprecated` is `false`, marked deprecated with their note.
 
 ### Policies
 
