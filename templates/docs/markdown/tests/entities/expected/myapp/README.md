@@ -49,4 +49,6 @@ Attributes defined in the `myapp` namespace. Application developers are encourag
 
 | Key | Stability | Value Type | Description | Example Values |
 | --- | --- | --- | --- | --- |
-| <a id="myapp-service-identifier">`myapp.service.identifier`</a> | ![Deprecated](https://img.shields.io/badge/-deprecated-red) ![Stable](https://img.shields.io/badge/-stable-lightgreen) | string | Stable identifier of the service.<br>**Renamed:** Renamed to `myapp.service.id`. | `svc_42` |
+| <a id="myapp-service-identifier">`myapp.service.identifier`</a> | ![Deprecated](https://img.shields.io/badge/-deprecated-red) ![Stable](https://img.shields.io/badge/-stable-lightgreen) | string | Stable identifier of the service.<br>**Renamed:** Renamed to `myapp.service.id`. [[2]](#note-2) | `svc_42` |
+
+<a id="note-2"></a>**[2] `myapp.service.identifier`:** Deprecated attributes keep their note: it can carry guidance that still applies to existing data, such as privacy or opt-in rules.

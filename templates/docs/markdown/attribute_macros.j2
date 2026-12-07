@@ -60,11 +60,9 @@ When the attribute is recorded on events, it MUST be recorded in structured form
 {{ [unbounded_note(attribute) | trim, base_note, generated_schema_note] | reject("eq", "") | join("\n\n") }}
 {%- endmacro %}
 
-{# Description cell of an attribute table. Deprecated attributes carry their
-   deprecation note here (the badge column has none) and skip the footnote --
-   what replaced them is what the reader needs. #}
+{# Description cell of an attribute table: the brief, the deprecation note for
+   deprecated attributes (the badge column has none), and the attribute's own
+   note, which can still carry guidance worth keeping (privacy, opt-in, ...). #}
 {% macro description(attribute, notes) -%}
-{%- if attribute.deprecated %}{{ stability.description(attribute) }}
-{%- else %}{{ cell.render(attribute.brief) }}{{ notes.add_with_limit({"note": note(attribute), "name": display_key(attribute), "label": "Note"}) }}
-{%- endif -%}
+{{ stability.description(attribute) }}{{ notes.add_with_limit({"note": note(attribute), "name": display_key(attribute), "label": "Note"}) }}
 {%- endmacro %}
