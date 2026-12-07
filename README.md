@@ -9,6 +9,7 @@ Weaver packages come in two primary forms:
 
 ## Templates
 
+- [codegen/typescript](templates/codegen/typescript/README.md): Generates TypeScript constants for a registry's attributes - key constants, template-attribute key builders and enum member constants, with JSDoc from each definition.
 - [docs/markdown](templates/docs/markdown/README.md): Generates Markdown docs for a registry - a namespace-first set of attribute, span, metric, event, and entity pages, plus embeddable snippet tables, with configurable cross-registry links.
 
 ## Policies
