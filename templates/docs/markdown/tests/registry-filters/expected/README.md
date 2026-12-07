@@ -1,3 +1,4 @@
+
 <!--- Hugo front matter used to generate the website version of this page:
 weight: -2
 --->
@@ -9,9 +10,7 @@ weight: -2
 
 This is an automatically generated registry of available semantic conventions.
 
-Conventions are organized by namespace. Each namespace documents its spans, metrics,
-events, and entities on its own pages. List of all signals and attributes available
-in a namespace are also available on the namespace page.
+Conventions are organized by namespace. Each namespace documents its entities on their own pages. The namespace page lists its entities and attributes.
 
 Currently, the following namespaces exist:
 

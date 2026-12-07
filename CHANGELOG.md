@@ -12,7 +12,8 @@ change. See [CONTRIBUTING.md](CONTRIBUTING.md#changelog) for details.
 - `docs/markdown`: Document attributes and signals excluded from code generation
   (`ignore_code_generation_annotations`, on by default), skip namespace pages
   with nothing on an enabled page, and drop the empty overview table on signal
-  pages where every signal is deprecated.
+  pages where every signal is deprecated. The registry index only mentions the
+  pages it generates, and empty-string examples render as `""`.
 - `docs/markdown`: Generates Markdown documentation for a semantic convention
   registry - namespace-first pages for attributes, spans, metrics, events, and
   entities, plus embeddable snippet tables and configurable cross-registry

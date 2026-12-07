@@ -13,7 +13,7 @@ Attributes defined in the `myapp` namespace. Application developers are encourag
 
 | Key | Stability | Value Type | Description | Example Values |
 | --- | --- | --- | --- | --- |
-| <a id="myapp-job-id">`myapp.job.id`</a> | ![Stable](https://img.shields.io/badge/-stable-lightgreen) | string | Identifier of the job. | `job-42` |
+| <a id="myapp-job-id">`myapp.job.id`</a> | ![Stable](https://img.shields.io/badge/-stable-lightgreen) | string | Identifier of the job. | `job-42`; `""` |
 
 ## Deprecated
 

@@ -6,6 +6,9 @@
            preserves literal indentation (no &nbsp; needed) and renders monospaced.
            Escape HTML first, then turn newlines into <br> so it stays one row. -#}
 <pre>{{ value | replace('&', '&amp;') | replace('<', '&lt;') | replace('>', '&gt;') | replace('\n', '<br>') }}</pre>
+    {%- elif value == "" -%}
+        {#- An empty code span (two backticks) pairs with backticks in later rows and breaks the table. -#}
+        `""`
     {%- else -%}
         `{{- value }}`
     {%- endif -%}

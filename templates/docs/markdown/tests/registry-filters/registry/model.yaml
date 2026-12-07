@@ -4,7 +4,7 @@ attributes:
     type: string
     stability: stable
     brief: Identifier of the job.
-    examples: ["job-42"]
+    examples: ["job-42", ""]
   # Excluded from code generation (its constant would collide with
   # `myapp.job.id`), but still documented.
   - key: myapp.job_id
