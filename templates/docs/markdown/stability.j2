@@ -1,11 +1,12 @@
 {% import 'table_cell.j2' as cell %}
 {# Status badges for any object with `stability` and `deprecated` (signal,
-   attribute or enum member), followed by what to do instead when deprecated.
+   attribute or enum member), followed by the deprecation note (weaver fills in
+   `Replaced by ...` for renames; other reasons require a note).
    Descriptions stay the same for deprecated and current objects. #}
 {% macro badge(obj) -%}
 {%- if obj.deprecated %}![Deprecated](https://img.shields.io/badge/-deprecated-red) {% endif %}
 {{- level_badge(obj.stability) }}
-{%- if obj.deprecated %}{% set text = deprecated_note(obj.deprecated) | trim %}{% if text %}<br>{{ cell.render(text) }}{% endif %}{% endif %}
+{%- if obj.deprecated %}{% set text = obj.deprecated.note | default('', true) | trim %}{% if text %}<br>{{ cell.render(text) }}{% endif %}{% endif %}
 {%- endmacro %}
 
 {# Stability and deprecation are independent: an attribute can be stable *and*
@@ -21,11 +22,4 @@
 {%- elif stability == "development" %}![Development](https://img.shields.io/badge/-development-blue)
 {%- else %}{{ "Unknown stability." }}
 {%- endif %}
-{%- endmacro %}
-
-{# What to do instead of a deprecated object: its note (weaver fills in
-   `Replaced by ...` for renames), or the reason when there is no note. #}
-{% macro deprecated_note(deprecated) -%}
-{%- set text = deprecated.note | default('', true) | trim -%}
-{{ text if text else deprecated.reason | default('', true) | replace("_", " ") | trim | capitalize }}
 {%- endmacro %}
