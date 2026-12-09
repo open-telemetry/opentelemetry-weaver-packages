@@ -9,6 +9,9 @@ change. See [CONTRIBUTING.md](CONTRIBUTING.md#changelog) for details.
 
 ### Templates
 
+- `docs/markdown`: Keep the note of deprecated attributes, and show what to do
+  instead in the stability column for every deprecated item, without the reason
+  label.
 - `docs/markdown`: Generates Markdown documentation for a semantic convention
   registry - namespace-first pages for attributes, spans, metrics, events, and
   entities, plus embeddable snippet tables and configurable cross-registry

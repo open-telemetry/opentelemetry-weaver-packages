@@ -42,11 +42,13 @@ Attributes defined in the `myapp` namespace. Application developers are encourag
 
 | Type | Stability | Description |
 | --- | --- | --- |
-| [`myapp.legacy.service`](/myapp/entities.md#myapplegacyservice) | ![Deprecated](https://img.shields.io/badge/-deprecated-red) ![Stable](https://img.shields.io/badge/-stable-lightgreen) | A deployed legacy service instance.<br>**Renamed:** Renamed to `myapp.service`. |
-| [`myapp.worker`](/myapp/entities.md#myappworker) | ![Deprecated](https://img.shields.io/badge/-deprecated-red) ![Stable](https://img.shields.io/badge/-stable-lightgreen) | A background worker process.<br>**Obsoleted:** Workers are no longer modeled as a separate entity. |
+| [`myapp.legacy.service`](/myapp/entities.md#myapplegacyservice) | ![Deprecated](https://img.shields.io/badge/-deprecated-red) ![Stable](https://img.shields.io/badge/-stable-lightgreen)<br>Renamed to `myapp.service`. | A deployed legacy service instance. |
+| [`myapp.worker`](/myapp/entities.md#myappworker) | ![Deprecated](https://img.shields.io/badge/-deprecated-red) ![Stable](https://img.shields.io/badge/-stable-lightgreen)<br>Workers are no longer modeled as a separate entity. | A background worker process. |
 
 ### Attributes
 
 | Key | Stability | Value Type | Description | Example Values |
 | --- | --- | --- | --- | --- |
-| <a id="myapp-service-identifier">`myapp.service.identifier`</a> | ![Deprecated](https://img.shields.io/badge/-deprecated-red) ![Stable](https://img.shields.io/badge/-stable-lightgreen) | string | Stable identifier of the service.<br>**Renamed:** Renamed to `myapp.service.id`. | `svc_42` |
+| <a id="myapp-service-identifier">`myapp.service.identifier`</a> | ![Deprecated](https://img.shields.io/badge/-deprecated-red) ![Stable](https://img.shields.io/badge/-stable-lightgreen)<br>Renamed to `myapp.service.id`. | string | Stable identifier of the service. [[2]](#note-2) | `svc_42` |
+
+<a id="note-2"></a>**[2] `myapp.service.identifier`:** Deprecated attributes keep their note: it can carry guidance that still applies to existing data, such as privacy or opt-in rules.
