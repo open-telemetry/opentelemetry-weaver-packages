@@ -13,7 +13,7 @@ Attributes defined in the `myapp` namespace. Application developers are encourag
 
 | Key | Stability | Value Type | Description | Example Values |
 | --- | --- | --- | --- | --- |
-| <a id="myapp-job-id">`myapp.job.id`</a> | ![Stable](https://img.shields.io/badge/-stable-lightgreen) | string | Identifier of the job. | `job-42`; `""` |
+| <a id="myapp.job.id">`myapp.job.id`</a> | ![Stable](https://img.shields.io/badge/-stable-lightgreen) | string | Identifier of the job. | `job-42`; `""` |
 
 ## Deprecated
 
@@ -21,4 +21,4 @@ Attributes defined in the `myapp` namespace. Application developers are encourag
 
 | Key | Stability | Value Type | Description | Example Values |
 | --- | --- | --- | --- | --- |
-| <a id="myapp-job-id">`myapp.job_id`</a> | ![Deprecated](https://img.shields.io/badge/-deprecated-red) ![Development](https://img.shields.io/badge/-development-blue) | string | Identifier of the job.<br>**Renamed:** Replaced by `myapp.job.id`. | `job-42` |
+| <a id="myapp.job_id">`myapp.job_id`</a> | ![Deprecated](https://img.shields.io/badge/-deprecated-red) ![Development](https://img.shields.io/badge/-development-blue)<br>Replaced by `myapp.job.id`. | string | Identifier of the job. | `job-42` |

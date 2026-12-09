@@ -13,10 +13,10 @@
 
 | Type | Stability | Description |
 | --- | --- | --- |
-| [`legacy.device`](/legacy/entities.md#legacydevice) | ![Deprecated](https://img.shields.io/badge/-deprecated-red) ![Development](https://img.shields.io/badge/-development-blue) | A legacy device.<br>**Obsoleted:** Legacy devices are no longer described. |
+| [`legacy.device`](/legacy/entities.md#legacydevice) | ![Deprecated](https://img.shields.io/badge/-deprecated-red) ![Development](https://img.shields.io/badge/-development-blue)<br>Legacy devices are no longer described. | A legacy device. |
 
 ### Attributes
 
 | Key | Stability | Value Type | Description | Example Values |
 | --- | --- | --- | --- | --- |
-| <a id="legacy-device-id">`legacy.device.id`</a> | ![Deprecated](https://img.shields.io/badge/-deprecated-red) ![Development](https://img.shields.io/badge/-development-blue) | string | Identifier of the legacy device.<br>**Obsoleted:** Legacy devices are no longer described. | `dev-1` |
+| <a id="legacy.device.id">`legacy.device.id`</a> | ![Deprecated](https://img.shields.io/badge/-deprecated-red) ![Development](https://img.shields.io/badge/-development-blue)<br>Legacy devices are no longer described. | string | Identifier of the legacy device. | `dev-1` |
