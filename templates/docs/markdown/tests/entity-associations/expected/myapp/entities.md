@@ -22,7 +22,7 @@ A host running the service.
 
 | Role | Key | Stability | [Requirement Level](https://opentelemetry.io/docs/specs/semconv/general/attribute-requirement-level/) | Value Type | Description | Example Values |
 | --- | --- | --- | --- | --- | --- | --- |
-| Identity | [`myapp.host.id`](/myapp/README.md#myapp-host-id) | ![Stable](https://img.shields.io/badge/-stable-lightgreen) | `Required` | string | Unique host identifier. | `i-0abc` |
+| Identity | [`myapp.host.id`](/myapp/README.md#myapp.host.id) | ![Stable](https://img.shields.io/badge/-stable-lightgreen) | `Required` | string | Unique host identifier. | `i-0abc` |
 
 ---
 
@@ -40,4 +40,4 @@ A deployed service.
 
 | Role | Key | Stability | [Requirement Level](https://opentelemetry.io/docs/specs/semconv/general/attribute-requirement-level/) | Value Type | Description | Example Values |
 | --- | --- | --- | --- | --- | --- | --- |
-| Identity | [`myapp.service.name`](/myapp/README.md#myapp-service-name) | ![Stable](https://img.shields.io/badge/-stable-lightgreen) | `Required` | string | Logical name of the service. | `checkout` |
+| Identity | [`myapp.service.name`](/myapp/README.md#myapp.service.name) | ![Stable](https://img.shields.io/badge/-stable-lightgreen) | `Required` | string | Logical name of the service. | `checkout` |

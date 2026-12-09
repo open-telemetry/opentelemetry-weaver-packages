@@ -23,6 +23,15 @@ attributes:
           brief: The task finished.
     stability: stable
     brief: Current state of the task.
+  # Old name of `myapp.task.id`, differing only in `_` vs `.`: the anchors must not collide.
+  - key: myapp.task_id
+    type: string
+    stability: development
+    brief: Unique identifier of the task.
+    examples: ["task_0001"]
+    deprecated:
+      reason: renamed
+      renamed_to: myapp.task.id
   - key: myapp.task.retries
     type: int
     stability: stable
