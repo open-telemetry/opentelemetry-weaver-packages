@@ -1,0 +1,7 @@
+name: imports-example
+schema_url: https://example.com/schemas/imports-example/1.0.0
+stability: development
+dependencies:
+  # Path is relative to the working directory weaver runs in (the test dir).
+  - schema_url: https://example.com/schemas/arbitrary-upstream/1.0.0
+    registry_path: ./_upstream

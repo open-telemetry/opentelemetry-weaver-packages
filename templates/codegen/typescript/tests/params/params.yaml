@@ -1,0 +1,13 @@
+# Exercises the selection, naming and header params against the same registry
+# as tests/attributes.
+params:
+  stable_only: true
+  exclude_deprecated: true
+  exclude_keys: ["myapp.task.cancelled"]
+  attribute_prefix: KEY_
+  header_lines:
+    - "Copyright Example Authors"
+    - ""
+    - "SPDX-License-Identifier: Apache-2.0"
+  package_name: "@example/semconv"
+  emphasize_rfc2119: true
