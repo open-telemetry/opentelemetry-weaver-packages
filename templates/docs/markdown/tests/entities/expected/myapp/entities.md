@@ -42,12 +42,12 @@ Identified by a stable id that survives restarts.
 
 | Type | Stability | Description |
 | --- | --- | --- |
-| [`myapp.legacy.service`](#myapplegacyservice) | ![Deprecated](https://img.shields.io/badge/-deprecated-red) ![Stable](https://img.shields.io/badge/-stable-lightgreen) | A deployed legacy service instance.<br>**Renamed:** Renamed to `myapp.service`. |
-| [`myapp.worker`](#myappworker) | ![Deprecated](https://img.shields.io/badge/-deprecated-red) ![Stable](https://img.shields.io/badge/-stable-lightgreen) | A background worker process.<br>**Obsoleted:** Workers are no longer modeled as a separate entity. |
+| [`myapp.legacy.service`](#myapplegacyservice) | ![Deprecated](https://img.shields.io/badge/-deprecated-red) ![Stable](https://img.shields.io/badge/-stable-lightgreen)<br>Renamed to `myapp.service`. | A deployed legacy service instance. |
+| [`myapp.worker`](#myappworker) | ![Deprecated](https://img.shields.io/badge/-deprecated-red) ![Stable](https://img.shields.io/badge/-stable-lightgreen)<br>Workers are no longer modeled as a separate entity. | A background worker process. |
 
 ### `myapp.legacy.service`
 
-**Status:** ![Deprecated](https://img.shields.io/badge/-deprecated-red) ![Stable](https://img.shields.io/badge/-stable-lightgreen)<br>**Renamed:** Renamed to `myapp.service`.
+**Status:** ![Deprecated](https://img.shields.io/badge/-deprecated-red) ![Stable](https://img.shields.io/badge/-stable-lightgreen)<br>Renamed to `myapp.service`.
 
 A deployed legacy service instance.
 
@@ -59,13 +59,15 @@ A deployed legacy service instance.
 
 | Role | Key | Stability | [Requirement Level](https://opentelemetry.io/docs/specs/semconv/general/attribute-requirement-level/) | Value Type | Description | Example Values |
 | --- | --- | --- | --- | --- | --- | --- |
-| Identity | [`myapp.service.identifier`](/myapp/README.md#myapp.service.identifier) | ![Deprecated](https://img.shields.io/badge/-deprecated-red) ![Stable](https://img.shields.io/badge/-stable-lightgreen) | `Required` | string | Stable identifier of the service.<br>**Renamed:** Renamed to `myapp.service.id`. | `svc_42` |
+| Identity | [`myapp.service.identifier`](/myapp/README.md#myapp.service.identifier) | ![Deprecated](https://img.shields.io/badge/-deprecated-red) ![Stable](https://img.shields.io/badge/-stable-lightgreen)<br>Renamed to `myapp.service.id`. | `Required` | string | Stable identifier of the service. [[1]](#entity.myapp.legacy.service-note-1) | `svc_42` |
+
+<a id="entity.myapp.legacy.service-note-1"></a>**[1] `myapp.service.identifier`:** Deprecated attributes keep their note: it can carry guidance that still applies to existing data, such as privacy or opt-in rules.
 
 ---
 
 ### `myapp.worker`
 
-**Status:** ![Deprecated](https://img.shields.io/badge/-deprecated-red) ![Stable](https://img.shields.io/badge/-stable-lightgreen)<br>**Obsoleted:** Workers are no longer modeled as a separate entity.
+**Status:** ![Deprecated](https://img.shields.io/badge/-deprecated-red) ![Stable](https://img.shields.io/badge/-stable-lightgreen)<br>Workers are no longer modeled as a separate entity.
 
 A background worker process.
 
@@ -77,4 +79,6 @@ A background worker process.
 
 | Role | Key | Stability | [Requirement Level](https://opentelemetry.io/docs/specs/semconv/general/attribute-requirement-level/) | Value Type | Description | Example Values |
 | --- | --- | --- | --- | --- | --- | --- |
-| Identity | [`myapp.service.identifier`](/myapp/README.md#myapp.service.identifier) | ![Deprecated](https://img.shields.io/badge/-deprecated-red) ![Stable](https://img.shields.io/badge/-stable-lightgreen) | `Required` | string | Stable identifier of the service.<br>**Renamed:** Renamed to `myapp.service.id`. | `svc_42` |
+| Identity | [`myapp.service.identifier`](/myapp/README.md#myapp.service.identifier) | ![Deprecated](https://img.shields.io/badge/-deprecated-red) ![Stable](https://img.shields.io/badge/-stable-lightgreen)<br>Renamed to `myapp.service.id`. | `Required` | string | Stable identifier of the service. [[1]](#entity.myapp.worker-note-1) | `svc_42` |
+
+<a id="entity.myapp.worker-note-1"></a>**[1] `myapp.service.identifier`:** Deprecated attributes keep their note: it can carry guidance that still applies to existing data, such as privacy or opt-in rules.

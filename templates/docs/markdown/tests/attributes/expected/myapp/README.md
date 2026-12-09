@@ -41,4 +41,4 @@ Attributes defined in the `myapp` namespace. Application developers are encourag
 
 | Key | Stability | Value Type | Description | Example Values |
 | --- | --- | --- | --- | --- |
-| <a id="myapp.task_id">`myapp.task_id`</a> | ![Deprecated](https://img.shields.io/badge/-deprecated-red) ![Development](https://img.shields.io/badge/-development-blue) | string | Unique identifier of the task.<br>**Renamed:** Replaced by `myapp.task.id`. | `task_0001` |
+| <a id="myapp.task_id">`myapp.task_id`</a> | ![Deprecated](https://img.shields.io/badge/-deprecated-red) ![Development](https://img.shields.io/badge/-development-blue)<br>Replaced by `myapp.task.id`. | string | Unique identifier of the task. | `task_0001` |
