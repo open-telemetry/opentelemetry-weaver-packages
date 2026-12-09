@@ -20,9 +20,9 @@ not collide even though each snippet restarts at [1].
 
 | Key | Stability | [Requirement Level](https://opentelemetry.io/docs/specs/semconv/general/attribute-requirement-level/) | Value Type | Description | Example Values |
 | --- | --- | --- | --- | --- | --- |
-| [`myapp.job.queue`](/myapp/README.md#myapp-job-queue) | ![Stable](https://img.shields.io/badge/-stable-lightgreen) | `Required` | string | Name of the queue the job was taken from. Case-sensitive. | `default` |
-| [`myapp.job.id`](/myapp/README.md#myapp-job-id) | ![Stable](https://img.shields.io/badge/-stable-lightgreen) | `Conditionally Required` [[2]](#metric.myapp.job.duration-note-2) | string | Identifier of the job. [[2]](#metric.myapp.job.duration-note-2) | `job-42` |
-| [`myapp.job.attempt`](/myapp/README.md#myapp-job-attempt) | ![Development](https://img.shields.io/badge/-development-blue) | `Recommended` | int | Attempt number, starting at 1. [[3]](#metric.myapp.job.duration-note-3) | `1`; `3` |
+| [`myapp.job.queue`](/myapp/README.md#myapp.job.queue) | ![Stable](https://img.shields.io/badge/-stable-lightgreen) | `Required` | string | Name of the queue the job was taken from. Case-sensitive. | `default` |
+| [`myapp.job.id`](/myapp/README.md#myapp.job.id) | ![Stable](https://img.shields.io/badge/-stable-lightgreen) | `Conditionally Required` [[2]](#metric.myapp.job.duration-note-2) | string | Identifier of the job. [[2]](#metric.myapp.job.duration-note-2) | `job-42` |
+| [`myapp.job.attempt`](/myapp/README.md#myapp.job.attempt) | ![Development](https://img.shields.io/badge/-development-blue) | `Recommended` | int | Attempt number, starting at 1. [[3]](#metric.myapp.job.duration-note-3) | `1`; `3` |
 
 <a id="metric.myapp.job.duration-note-2"></a>**[2] `myapp.job.id`:**
 
@@ -51,8 +51,8 @@ not collide even though each snippet restarts at [1].
 
 | Key | Stability | [Requirement Level](https://opentelemetry.io/docs/specs/semconv/general/attribute-requirement-level/) | Value Type | Description | Example Values |
 | --- | --- | --- | --- | --- | --- |
-| [`myapp.job.attempt`](/myapp/README.md#myapp-job-attempt) | ![Development](https://img.shields.io/badge/-development-blue) | `Recommended` | int | Attempt number, starting at 1. [[1]](#metric.myapp.job.count-note-1) | `1`; `3` |
-| [`myapp.job.priority`](/myapp/README.md#myapp-job-priority) | ![Development](https://img.shields.io/badge/-development-blue) | `Recommended` [[2]](#metric.myapp.job.count-note-2) | string | Priority of the job. [[2]](#metric.myapp.job.count-note-2) | `high` |
+| [`myapp.job.attempt`](/myapp/README.md#myapp.job.attempt) | ![Development](https://img.shields.io/badge/-development-blue) | `Recommended` | int | Attempt number, starting at 1. [[1]](#metric.myapp.job.count-note-1) | `1`; `3` |
+| [`myapp.job.priority`](/myapp/README.md#myapp.job.priority) | ![Development](https://img.shields.io/badge/-development-blue) | `Recommended` [[2]](#metric.myapp.job.count-note-2) | string | Priority of the job. [[2]](#metric.myapp.job.count-note-2) | `high` |
 
 <a id="metric.myapp.job.count-note-1"></a>**[1] `myapp.job.attempt`:** Instrumentations that cannot see retries done by the scheduler report 1 for every attempt.
 
@@ -89,8 +89,8 @@ A job run.
 
 | Key | Stability | [Requirement Level](https://opentelemetry.io/docs/specs/semconv/general/attribute-requirement-level/) | Value Type | Description | Example Values |
 | --- | --- | --- | --- | --- | --- |
-| [`myapp.job.id`](/myapp/README.md#myapp-job-id) | ![Stable](https://img.shields.io/badge/-stable-lightgreen) | `Conditionally Required` [[1]](#span.myapp.job.run-note-1) | string | Identifier of the job. [[1]](#span.myapp.job.run-note-1) | `job-42` |
-| [`myapp.job.attempt`](/myapp/README.md#myapp-job-attempt) | ![Development](https://img.shields.io/badge/-development-blue) | `Recommended` | int | Attempt number, starting at 1. [[2]](#span.myapp.job.run-note-2) | `1`; `3` |
+| [`myapp.job.id`](/myapp/README.md#myapp.job.id) | ![Stable](https://img.shields.io/badge/-stable-lightgreen) | `Conditionally Required` [[1]](#span.myapp.job.run-note-1) | string | Identifier of the job. [[1]](#span.myapp.job.run-note-1) | `job-42` |
+| [`myapp.job.attempt`](/myapp/README.md#myapp.job.attempt) | ![Development](https://img.shields.io/badge/-development-blue) | `Recommended` | int | Attempt number, starting at 1. [[2]](#span.myapp.job.run-note-2) | `1`; `3` |
 
 <a id="span.myapp.job.run-note-1"></a>**[1] `myapp.job.id`:**
 
@@ -121,7 +121,7 @@ A job run.
 
 | Role | Key | Stability | [Requirement Level](https://opentelemetry.io/docs/specs/semconv/general/attribute-requirement-level/) | Value Type | Description | Example Values |
 | --- | --- | --- | --- | --- | --- | --- |
-| Identity | [`myapp.job.id`](/myapp/README.md#myapp-job-id) | ![Stable](https://img.shields.io/badge/-stable-lightgreen) | `Required` | string | Identifier of the job. [[1]](#entity.myapp.job.run-note-1) | `job-42` |
+| Identity | [`myapp.job.id`](/myapp/README.md#myapp.job.id) | ![Stable](https://img.shields.io/badge/-stable-lightgreen) | `Required` | string | Identifier of the job. [[1]](#entity.myapp.job.run-note-1) | `job-42` |
 
 <a id="entity.myapp.job.run-note-1"></a>**[1] `myapp.job.id`:** The identifier is assigned by the scheduler and stays the same across retries of the same job.
 
@@ -146,7 +146,7 @@ Emitted when a job run fails.
 
 | Key | Stability | [Requirement Level](https://opentelemetry.io/docs/specs/semconv/general/attribute-requirement-level/) | Value Type | Description | Example Values |
 | --- | --- | --- | --- | --- | --- |
-| [`myapp.job.attempt`](/myapp/README.md#myapp-job-attempt) | ![Development](https://img.shields.io/badge/-development-blue) | `Recommended` | int | Attempt number, starting at 1. [[1]](#event.myapp.job.failed-note-1) | `1`; `3` |
+| [`myapp.job.attempt`](/myapp/README.md#myapp.job.attempt) | ![Development](https://img.shields.io/badge/-development-blue) | `Recommended` | int | Attempt number, starting at 1. [[1]](#event.myapp.job.failed-note-1) | `1`; `3` |
 
 <a id="event.myapp.job.failed-note-1"></a>**[1] `myapp.job.attempt`:** Instrumentations that cannot see retries done by the scheduler report 1 for every attempt.
 
@@ -169,8 +169,8 @@ Attributes describing a job.
 
 | Key | Stability | [Requirement Level](https://opentelemetry.io/docs/specs/semconv/general/attribute-requirement-level/) | Value Type | Description | Example Values |
 | --- | --- | --- | --- | --- | --- |
-| [`myapp.job.attempt`](/myapp/README.md#myapp-job-attempt) | ![Development](https://img.shields.io/badge/-development-blue) | `Recommended` | int | Attempt number, starting at 1. [[1]](#attribute_group.myapp.job-note-1) | `1`; `3` |
-| [`myapp.job.id`](/myapp/README.md#myapp-job-id) | ![Stable](https://img.shields.io/badge/-stable-lightgreen) | `Recommended` | string | Identifier of the job. [[2]](#attribute_group.myapp.job-note-2) | `job-42` |
+| [`myapp.job.attempt`](/myapp/README.md#myapp.job.attempt) | ![Development](https://img.shields.io/badge/-development-blue) | `Recommended` | int | Attempt number, starting at 1. [[1]](#attribute_group.myapp.job-note-1) | `1`; `3` |
+| [`myapp.job.id`](/myapp/README.md#myapp.job.id) | ![Stable](https://img.shields.io/badge/-stable-lightgreen) | `Recommended` | string | Identifier of the job. [[2]](#attribute_group.myapp.job-note-2) | `job-42` |
 
 <a id="attribute_group.myapp.job-note-1"></a>**[1] `myapp.job.attempt`:** Instrumentations that cannot see retries done by the scheduler report 1 for every attempt.
 
@@ -195,7 +195,7 @@ Attributes describing a job.
 
 | Key | Stability | [Requirement Level](https://opentelemetry.io/docs/specs/semconv/general/attribute-requirement-level/) | Value Type | Description | Example Values |
 | --- | --- | --- | --- | --- | --- |
-| [`myapp.job.id`](/myapp/README.md#myapp-job-id) | ![Stable](https://img.shields.io/badge/-stable-lightgreen) | `Required` | string | Identifier of the job. [[1]](#metric.myapp.jobs-run-note-1) | `job-42` |
+| [`myapp.job.id`](/myapp/README.md#myapp.job.id) | ![Stable](https://img.shields.io/badge/-stable-lightgreen) | `Required` | string | Identifier of the job. [[1]](#metric.myapp.jobs-run-note-1) | `job-42` |
 
 <a id="metric.myapp.jobs-run-note-1"></a>**[1] `myapp.job.id`:** The identifier is assigned by the scheduler and stays the same across retries of the same job.
 
@@ -218,7 +218,7 @@ Attributes describing a job.
 
 | Key | Stability | [Requirement Level](https://opentelemetry.io/docs/specs/semconv/general/attribute-requirement-level/) | Value Type | Description | Example Values |
 | --- | --- | --- | --- | --- | --- |
-| [`myapp.job.id`](/myapp/README.md#myapp-job-id) | ![Stable](https://img.shields.io/badge/-stable-lightgreen) | `Required` | string | Identifier of the job. [[1]](#metric.myapp.jobs.run-note-1) | `job-42` |
+| [`myapp.job.id`](/myapp/README.md#myapp.job.id) | ![Stable](https://img.shields.io/badge/-stable-lightgreen) | `Required` | string | Identifier of the job. [[1]](#metric.myapp.jobs.run-note-1) | `job-42` |
 
 <a id="metric.myapp.jobs.run-note-1"></a>**[1] `myapp.job.id`:** The identifier is assigned by the scheduler and stays the same across retries of the same job.
 
@@ -241,7 +241,7 @@ Attributes describing a job.
 
 | Key | Stability | [Requirement Level](https://opentelemetry.io/docs/specs/semconv/general/attribute-requirement-level/) | Value Type | Description | Example Values |
 | --- | --- | --- | --- | --- | --- |
-| [`myapp.job.id`](/myapp/README.md#myapp-job-id) | ![Stable](https://img.shields.io/badge/-stable-lightgreen) | `Required` | string | Identifier of the job. [[1]](#metric.myapp.jobs-.run-note-1) | `job-42` |
+| [`myapp.job.id`](/myapp/README.md#myapp.job.id) | ![Stable](https://img.shields.io/badge/-stable-lightgreen) | `Required` | string | Identifier of the job. [[1]](#metric.myapp.jobs-.run-note-1) | `job-42` |
 
 <a id="metric.myapp.jobs-.run-note-1"></a>**[1] `myapp.job.id`:** The identifier is assigned by the scheduler and stays the same across retries of the same job.
 
@@ -264,7 +264,7 @@ Attributes describing a job.
 
 | Key | Stability | [Requirement Level](https://opentelemetry.io/docs/specs/semconv/general/attribute-requirement-level/) | Value Type | Description | Example Values |
 | --- | --- | --- | --- | --- | --- |
-| [`myapp.job.id`](/myapp/README.md#myapp-job-id) | ![Stable](https://img.shields.io/badge/-stable-lightgreen) | `Required` | string | Identifier of the job. [[1]](#metric.myapp.jobs.-run-note-1) | `job-42` |
+| [`myapp.job.id`](/myapp/README.md#myapp.job.id) | ![Stable](https://img.shields.io/badge/-stable-lightgreen) | `Required` | string | Identifier of the job. [[1]](#metric.myapp.jobs.-run-note-1) | `job-42` |
 
 <a id="metric.myapp.jobs.-run-note-1"></a>**[1] `myapp.job.id`:** The identifier is assigned by the scheduler and stays the same across retries of the same job.
 

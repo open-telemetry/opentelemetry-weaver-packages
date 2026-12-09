@@ -9,6 +9,8 @@ change. See [CONTRIBUTING.md](CONTRIBUTING.md#changelog) for details.
 
 ### Templates
 
+- `docs/markdown`: Anchor attributes by their key as-is (`#http.request.method`),
+  so keys that differ only in `_` vs `.` don't share an anchor.
 - `docs/markdown`: Keep the note of deprecated attributes, and show what to do
   instead in the stability column for every deprecated item, without the reason
   label.

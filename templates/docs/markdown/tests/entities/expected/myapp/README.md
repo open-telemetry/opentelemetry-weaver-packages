@@ -21,9 +21,9 @@ Attributes defined in the `myapp` namespace. Application developers are encourag
 
 | Key | Stability | Value Type | Description | Example Values |
 | --- | --- | --- | --- | --- |
-| <a id="myapp-service-id">`myapp.service.id`</a> | ![Stable](https://img.shields.io/badge/-stable-lightgreen) | string | Stable identifier of the service. | `svc_42` |
-| <a id="myapp-service-name">`myapp.service.name`</a> | ![Stable](https://img.shields.io/badge/-stable-lightgreen) | string | Human-readable service name. [[1]](#note-1) | `checkout` |
-| <a id="myapp-service-tier">`myapp.service.tier`</a> | ![Stable](https://img.shields.io/badge/-stable-lightgreen) | string | Service tier. | `free`; `pro` [(see more)](#myapp-service-tier-values) |
+| <a id="myapp.service.id">`myapp.service.id`</a> | ![Stable](https://img.shields.io/badge/-stable-lightgreen) | string | Stable identifier of the service. | `svc_42` |
+| <a id="myapp.service.name">`myapp.service.name`</a> | ![Stable](https://img.shields.io/badge/-stable-lightgreen) | string | Human-readable service name. [[1]](#note-1) | `checkout` |
+| <a id="myapp.service.tier">`myapp.service.tier`</a> | ![Stable](https://img.shields.io/badge/-stable-lightgreen) | string | Service tier. | `free`; `pro` [(see more)](#myapp-service-tier-values) |
 
 <a id="note-1"></a>**[1] `myapp.service.name`:** Defaults to the executable name when the service does not set one explicitly.
 
@@ -49,6 +49,6 @@ Attributes defined in the `myapp` namespace. Application developers are encourag
 
 | Key | Stability | Value Type | Description | Example Values |
 | --- | --- | --- | --- | --- |
-| <a id="myapp-service-identifier">`myapp.service.identifier`</a> | ![Deprecated](https://img.shields.io/badge/-deprecated-red) ![Stable](https://img.shields.io/badge/-stable-lightgreen)<br>Renamed to `myapp.service.id`. | string | Stable identifier of the service. [[2]](#note-2) | `svc_42` |
+| <a id="myapp.service.identifier">`myapp.service.identifier`</a> | ![Deprecated](https://img.shields.io/badge/-deprecated-red) ![Stable](https://img.shields.io/badge/-stable-lightgreen)<br>Renamed to `myapp.service.id`. | string | Stable identifier of the service. [[2]](#note-2) | `svc_42` |
 
 <a id="note-2"></a>**[2] `myapp.service.identifier`:** Deprecated attributes keep their note: it can carry guidance that still applies to existing data, such as privacy or opt-in rules.
