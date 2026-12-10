@@ -52,7 +52,7 @@ removal_suppressed(signal_type, signal_name, exception_key) if {
 #   - [x] events cannot be removed
 #   - [x] Stable events cannot become unstable
 #   - [x] Stable attributes cannot be dropped from stable event
-# - Spans - no enforcement yet since id format is not finalized
+# - Spans
 #   - [x] spans cannot be removed
 #   - [x] Stable spans cannot become unstable
 #   - [x] Stable attributes cannot be dropped from stable span

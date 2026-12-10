@@ -25,4 +25,4 @@ Attributes defined in the `cicd` namespace. Application developers are encourage
 
 | Key | Stability | Value Type | Description | Example Values |
 | --- | --- | --- | --- | --- |
-| <a id="cicd-pipeline-name">`cicd.pipeline.name`</a> | ![Stable](https://img.shields.io/badge/-stable-lightgreen) | string | Name of the pipeline. | `build-and-test` |
+| <a id="cicd.pipeline.name">`cicd.pipeline.name`</a> | ![Stable](https://img.shields.io/badge/-stable-lightgreen) | string | Name of the pipeline. | `build-and-test` |

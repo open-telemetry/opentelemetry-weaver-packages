@@ -32,8 +32,8 @@ Span with several templates, object and string form.
 
 | Key | Stability | [Requirement Level](https://opentelemetry.io/docs/specs/semconv/general/attribute-requirement-level/) | Value Type | Description | Example Values |
 | --- | --- | --- | --- | --- | --- |
-| [`myapp.operation.name`](/myapp/README.md#myapp-operation-name) | ![Development](https://img.shields.io/badge/-development-blue) | `Required` | string | The operation name. | `fetch` |
-| [`myapp.target`](/myapp/README.md#myapp-target) | ![Development](https://img.shields.io/badge/-development-blue) | `Recommended` | string | The operation target. | `users` |
+| [`myapp.operation.name`](/myapp/README.md#myapp.operation.name) | ![Development](https://img.shields.io/badge/-development-blue) | `Required` | string | The operation name. | `fetch` |
+| [`myapp.target`](/myapp/README.md#myapp.target) | ![Development](https://img.shields.io/badge/-development-blue) | `Recommended` | string | The operation target. | `users` |
 
 ---
 
@@ -60,8 +60,8 @@ Instrumentations MAY use a lower-cardinality name.
 
 | Key | Stability | [Requirement Level](https://opentelemetry.io/docs/specs/semconv/general/attribute-requirement-level/) | Value Type | Description | Example Values |
 | --- | --- | --- | --- | --- | --- |
-| [`myapp.operation.name`](/myapp/README.md#myapp-operation-name) | ![Development](https://img.shields.io/badge/-development-blue) | `Required` | string | The operation name. | `fetch` |
-| [`myapp.target`](/myapp/README.md#myapp-target) | ![Development](https://img.shields.io/badge/-development-blue) | `Recommended` | string | The operation target. | `users` |
+| [`myapp.operation.name`](/myapp/README.md#myapp.operation.name) | ![Development](https://img.shields.io/badge/-development-blue) | `Required` | string | The operation name. | `fetch` |
+| [`myapp.target`](/myapp/README.md#myapp.target) | ![Development](https://img.shields.io/badge/-development-blue) | `Recommended` | string | The operation target. | `users` |
 
 ---
 
@@ -84,7 +84,7 @@ Span with a note only.
 
 | Key | Stability | [Requirement Level](https://opentelemetry.io/docs/specs/semconv/general/attribute-requirement-level/) | Value Type | Description | Example Values |
 | --- | --- | --- | --- | --- | --- |
-| [`myapp.operation.name`](/myapp/README.md#myapp-operation-name) | ![Development](https://img.shields.io/badge/-development-blue) | `Required` | string | The operation name. | `fetch` |
+| [`myapp.operation.name`](/myapp/README.md#myapp.operation.name) | ![Development](https://img.shields.io/badge/-development-blue) | `Required` | string | The operation name. | `fetch` |
 
 ---
 
@@ -106,8 +106,8 @@ Span with one string template.
 
 | Key | Stability | [Requirement Level](https://opentelemetry.io/docs/specs/semconv/general/attribute-requirement-level/) | Value Type | Description | Example Values |
 | --- | --- | --- | --- | --- | --- |
-| [`myapp.operation.name`](/myapp/README.md#myapp-operation-name) | ![Development](https://img.shields.io/badge/-development-blue) | `Required` | string | The operation name. | `fetch` |
-| [`myapp.target`](/myapp/README.md#myapp-target) | ![Development](https://img.shields.io/badge/-development-blue) | `Recommended` | string | The operation target. | `users` |
+| [`myapp.operation.name`](/myapp/README.md#myapp.operation.name) | ![Development](https://img.shields.io/badge/-development-blue) | `Required` | string | The operation name. | `fetch` |
+| [`myapp.target`](/myapp/README.md#myapp.target) | ![Development](https://img.shields.io/badge/-development-blue) | `Recommended` | string | The operation target. | `users` |
 
 ---
 
@@ -130,4 +130,4 @@ Instrumentations MAY use a lower-cardinality name.
 
 | Key | Stability | [Requirement Level](https://opentelemetry.io/docs/specs/semconv/general/attribute-requirement-level/) | Value Type | Description | Example Values |
 | --- | --- | --- | --- | --- | --- |
-| [`myapp.operation.name`](/myapp/README.md#myapp-operation-name) | ![Development](https://img.shields.io/badge/-development-blue) | `Required` | string | The operation name. | `fetch` |
+| [`myapp.operation.name`](/myapp/README.md#myapp.operation.name) | ![Development](https://img.shields.io/badge/-development-blue) | `Required` | string | The operation name. | `fetch` |

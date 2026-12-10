@@ -5,6 +5,7 @@ attributes:
     type:
       members:
         - id: old_val
+          stability: stable
           value: "old"
           brief: old value
           deprecated:
@@ -12,6 +13,7 @@ attributes:
             renamed_to: non_existent_val
             note: renamed to non-existent
         - id: new_val
+          stability: stable
           value: "new"
           brief: new value
     stability: stable

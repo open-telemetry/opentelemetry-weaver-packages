@@ -7,9 +7,12 @@
 {%- set omit = enum.annotations is defined and enum.annotations is mapping and enum.annotations.markdown is defined and enum.annotations.markdown.omit_enum_table -%}
 {%- if not omit and is_fallback_only(enum) == "False" %}True{% else %}False{% endif -%}
 {%- endmacro %}
-{% macro anchor(enum) %}{{ enum.key | kebab_case }}-values{% endmacro %}
+{#- Scoped to the current definition (see notes.scoped_id) so the same enum on several
+   definitions of one page gets distinct anchors. Uses the raw key and a `:` boundary so
+   hyphens in the scope or key cannot make distinct anchors collide. -#}
+{% macro anchor(enum, notes=none) %}{% set id = enum.key ~ "-values" %}{{ notes.scoped_id(id, ":") if notes else id }}{% endmacro %}
 {% macro table(enum, notes) %}
-<a id="{{ anchor(enum) }}"></a>
+<a id="{{ anchor(enum, notes) }}"></a>
 
 `{{ enum.key }}` has the following list of well-known values. If one of them applies, then the respective value MUST be used; otherwise, a custom value MAY be used.
 

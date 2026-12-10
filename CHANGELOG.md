@@ -9,6 +9,19 @@ change. See [CONTRIBUTING.md](CONTRIBUTING.md#changelog) for details.
 
 ### Templates
 
+- `docs/markdown`: Scope footnote and enum value table anchors to the refinement a
+  snippet selects, so several refinements of one signal on a page don't share
+  anchors.
+- `docs/markdown`: Document attributes and signals excluded from code generation
+  (`ignore_code_generation_annotations`, on by default), skip namespace pages
+  with nothing on an enabled page, and drop the empty overview table on signal
+  pages where every signal is deprecated. The registry index only mentions the
+  pages it generates, and empty-string examples render as `""`.
+- `docs/markdown`: Anchor attributes by their key as-is (`#http.request.method`),
+  so keys that differ only in `_` vs `.` don't share an anchor.
+- `docs/markdown`: Keep the note of deprecated attributes, and show what to do
+  instead in the stability column for every deprecated item, without the reason
+  label.
 - `docs/markdown`: Generates Markdown documentation for a semantic convention
   registry - namespace-first pages for attributes, spans, metrics, events, and
   entities, plus embeddable snippet tables and configurable cross-registry
@@ -52,6 +65,8 @@ change. See [CONTRIBUTING.md](CONTRIBUTING.md#changelog) for details.
   base attribute.
 - `check/stability`: Enforces stability rules for attribute definition and
   usage.
+- `check/stability`: Flag enum members that are more stable than their
+  attribute.
 - `check/entity_associations`: Checks that entity associations in a registry are
   well formed. Skips the current materialized form, whose referential integrity
   weaver already validates during resolution, and stays a back-compatible check

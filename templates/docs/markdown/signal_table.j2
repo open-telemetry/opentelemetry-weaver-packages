@@ -1,3 +1,4 @@
+{%- import 'table_cell.j2' as cell -%}
 {%- import 'links.j2' as links -%}
 {%- import 'stability.j2' as stability -%}
 {#- Overview table of signals, one row per signal linking to its section.
@@ -8,6 +9,6 @@
 {% macro render(signals, id_attr, page_url="") %}
 | {{ id_attr | capitalize }} | Stability | Description |
 | --- | --- | --- |
-{% for signal in signals | sort(attribute=id_attr) %}| [`{{ signal[id_attr] }}`]({{ page_url }}#{{ links.signal_anchor(signal[id_attr]) }}) | {{ stability.badge(signal, include_note=false) | trim }} | {{ stability.description(signal) }} |
+{% for signal in signals | sort(attribute=id_attr) %}| [`{{ signal[id_attr] }}`]({{ page_url }}#{{ links.signal_anchor(signal[id_attr]) }}) | {{ stability.badge(signal) | trim }} | {{ cell.render(signal.brief) }} |
 {% endfor %}
 {%- endmacro %}

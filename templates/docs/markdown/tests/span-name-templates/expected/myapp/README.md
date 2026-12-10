@@ -22,5 +22,5 @@ Attributes defined in the `myapp` namespace. Application developers are encourag
 
 | Key | Stability | Value Type | Description | Example Values |
 | --- | --- | --- | --- | --- |
-| <a id="myapp-operation-name">`myapp.operation.name`</a> | ![Development](https://img.shields.io/badge/-development-blue) | string | The operation name. | `fetch` |
-| <a id="myapp-target">`myapp.target`</a> | ![Development](https://img.shields.io/badge/-development-blue) | string | The operation target. | `users` |
+| <a id="myapp.operation.name">`myapp.operation.name`</a> | ![Development](https://img.shields.io/badge/-development-blue) | string | The operation name. | `fetch` |
+| <a id="myapp.target">`myapp.target`</a> | ![Development](https://img.shields.io/badge/-development-blue) | string | The operation target. | `users` |
