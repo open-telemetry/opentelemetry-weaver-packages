@@ -26,7 +26,7 @@ TBD
 
 | Key | Stability | [Requirement Level](https://opentelemetry.io/docs/specs/semconv/general/attribute-requirement-level/) | Value Type | Description | Example Values |
 | --- | --- | --- | --- | --- | --- |
-| [`myapp.request.method`](/myapp/README.md#myapp.request.method) | ![Stable](https://img.shields.io/badge/-stable-lightgreen) | `Required` | string | Application-level request method.<br>Uppercase. | `GET`; `POST` [(see more)](#span.myapp.request-myapp-request-method-values) |
+| [`myapp.request.method`](/myapp/README.md#myapp.request.method) | ![Stable](https://img.shields.io/badge/-stable-lightgreen) | `Required` | string | Application-level request method.<br>Uppercase. | `GET`; `POST` [(see more)](#span.myapp.request:myapp.request.method-values) |
 | [`myapp.request.header.<key>`](/myapp/README.md#myapp.request.header) | ![Development](https://img.shields.io/badge/-development-blue) | `Conditionally Required` [[1]](#span.myapp.request-note-1) | string[] | Application request headers, `<key>` being the normalized header name. [[1]](#span.myapp.request-note-1) | `["application/json"]` |
 | [`myapp.session.id`](/myapp/README.md#myapp.session.id) | ![Development](https://img.shields.io/badge/-development-blue) | `Recommended` | string | Unique identifier of the application session. | `sess_5j66Up` |
 | [`myapp.request.body`](/myapp/README.md#myapp.request.body) | ![Development](https://img.shields.io/badge/-development-blue) | `Opt-In` | string | The full request body. [[2]](#span.myapp.request-note-2) | `{"id": 1}` |
@@ -44,7 +44,7 @@ TBD
 
 Captured value MAY be truncated.
 
-<a id="span.myapp.request-myapp-request-method-values"></a>
+<a id="span.myapp.request:myapp.request.method-values"></a>
 
 `myapp.request.method` has the following list of well-known values. If one of them applies, then the respective value MUST be used; otherwise, a custom value MAY be used.
 

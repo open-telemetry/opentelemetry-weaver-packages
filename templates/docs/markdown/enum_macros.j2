@@ -8,8 +8,9 @@
 {%- if not omit and is_fallback_only(enum) == "False" %}True{% else %}False{% endif -%}
 {%- endmacro %}
 {#- Scoped to the current definition (see notes.scoped_id) so the same enum on several
-   definitions of one page gets distinct anchors. -#}
-{% macro anchor(enum, notes=none) %}{% set id = (enum.key | kebab_case) ~ "-values" %}{{ notes.scoped_id(id) if notes else id }}{% endmacro %}
+   definitions of one page gets distinct anchors. Uses the raw key and a `:` boundary so
+   hyphens in the scope or key cannot make distinct anchors collide. -#}
+{% macro anchor(enum, notes=none) %}{% set id = enum.key ~ "-values" %}{{ notes.scoped_id(id, ":") if notes else id }}{% endmacro %}
 {% macro table(enum, notes) %}
 <a id="{{ anchor(enum, notes) }}"></a>
 
