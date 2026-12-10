@@ -12,6 +12,7 @@ attributes:
     type: 
       members:
         - id: valid_member
+          stability: stable
           value: 1
     brief: Enum with valid member id
     stability: stable

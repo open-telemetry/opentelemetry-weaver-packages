@@ -104,7 +104,7 @@ SHOULD be associated with *{{ association_mode(entity_types) }} of* the followin
 
 {#- Render a single row on the entity table. -#}
 {% macro attribute_row(attribute, notes, role) -%}
-| {{ role_tag(role) | trim }} | {{ attrs.name_with_link(attribute) }} | {{ stability.badge(attribute, include_note=false) | trim }} | {{ requirement.render({"level": ("required" if role == "identity" else attribute.requirement_level), "name": attrs.display_key(attribute)}, notes) | trim }} | {{ attrs.type(attribute) }} | {{ attrs.description(attribute, notes) }} | {{ examples.format(attribute, notes) }}|
+| {{ role_tag(role) | trim }} | {{ attrs.name_with_link(attribute) }} | {{ stability.badge(attribute) | trim }} | {{ requirement.render({"level": ("required" if role == "identity" else attribute.requirement_level), "name": attrs.display_key(attribute)}, notes) | trim }} | {{ attrs.type(attribute) }} | {{ attrs.description(attribute, notes) }} | {{ examples.format(attribute, notes) }}|
 {%- endmacro %}
 
 {#- Render attribute tables for entities. -#}

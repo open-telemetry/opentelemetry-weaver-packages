@@ -8,6 +8,7 @@ attributes:
     type: 
       members:
         - id: Invalid_Member
+          stability: stable
           value: 1
     brief: Enum with invalid member id
     stability: stable

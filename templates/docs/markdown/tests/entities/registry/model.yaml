@@ -32,6 +32,9 @@ attributes:
       renamed_to: myapp.service.id
       note: Renamed to `myapp.service.id`.
     brief: Stable identifier of the service.
+    note: >
+      Deprecated attributes keep their note: it can carry guidance that still
+      applies to existing data, such as privacy or opt-in rules.
     examples: ["svc_42"]
 entities:
   - type: myapp.service

@@ -1,5 +1,13 @@
 {%- import 'links.j2' as links -%}
 {%- import 'titles.j2' as titles -%}
+{#- Mention only the page kinds this registry generates. -#}
+{%- set pages = [] -%}
+{%- if params.generate_span_registry %}{% set pages = pages + ["spans"] %}{% endif -%}
+{%- if params.generate_metric_registry %}{% set pages = pages + ["metrics"] %}{% endif -%}
+{%- if params.generate_event_registry %}{% set pages = pages + ["events"] %}{% endif -%}
+{%- if params.generate_entity_registry %}{% set pages = pages + ["entities"] %}{% endif -%}
+{%- set listed = (pages + (["attributes"] if params.generate_attribute_registry else [])) -%}
+{%- macro join_and(items) %}{{ items[:-1] | join(", ") }}{{ " and " if items | length > 1 }}{{ items[-1] }}{% endmacro %}
 <!--- Hugo front matter used to generate the website version of this page:
 weight: -2
 --->
@@ -11,9 +19,9 @@ weight: -2
 
 This is an automatically generated registry of available semantic conventions.
 
-Conventions are organized by namespace. Each namespace documents its spans, metrics,
-events, and entities on its own pages. List of all signals and attributes available
-in a namespace are also available on the namespace page.
+Conventions are organized by namespace.
+{%- if pages %} Each namespace documents its {{ join_and(pages) }} on their own pages.{% endif %}
+{%- if listed %} The namespace page lists its {{ join_and(listed) }}.{% endif %}
 
 Currently, the following namespaces exist:
 

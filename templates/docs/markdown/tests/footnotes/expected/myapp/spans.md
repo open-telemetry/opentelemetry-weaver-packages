@@ -26,8 +26,8 @@ A job run.
 
 | Key | Stability | [Requirement Level](https://opentelemetry.io/docs/specs/semconv/general/attribute-requirement-level/) | Value Type | Description | Example Values |
 | --- | --- | --- | --- | --- | --- |
-| [`myapp.job.id`](/myapp/README.md#myapp-job-id) | ![Stable](https://img.shields.io/badge/-stable-lightgreen) | `Conditionally Required` [[1]](#span.myapp.job.run-note-1) | string | Identifier of the job. [[1]](#span.myapp.job.run-note-1) | `job-42` |
-| [`myapp.job.attempt`](/myapp/README.md#myapp-job-attempt) | ![Development](https://img.shields.io/badge/-development-blue) | `Recommended` | int | Attempt number, starting at 1. [[2]](#span.myapp.job.run-note-2) | `1`; `3` |
+| [`myapp.job.id`](/myapp/README.md#myapp.job.id) | ![Stable](https://img.shields.io/badge/-stable-lightgreen) | `Conditionally Required` [[1]](#span.myapp.job.run-note-1) | string | Identifier of the job. [[1]](#span.myapp.job.run-note-1) | `job-42` |
+| [`myapp.job.attempt`](/myapp/README.md#myapp.job.attempt) | ![Development](https://img.shields.io/badge/-development-blue) | `Recommended` | int | Attempt number, starting at 1. [[2]](#span.myapp.job.run-note-2) | `1`; `3` |
 
 <a id="span.myapp.job.run-note-1"></a>**[1] `myapp.job.id`:**
 

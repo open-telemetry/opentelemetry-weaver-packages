@@ -25,6 +25,7 @@ attributes:
     type:
       members:
         - id: val1
+          stability: stable
           value: "one"
           brief: value one
     stability: stable

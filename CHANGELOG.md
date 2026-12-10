@@ -12,6 +12,16 @@ change. See [CONTRIBUTING.md](CONTRIBUTING.md#changelog) for details.
 - `docs/markdown`: Scope footnote and enum value table anchors to the refinement a
   snippet selects, so several refinements of one signal on a page don't share
   anchors.
+- `docs/markdown`: Document attributes and signals excluded from code generation
+  (`ignore_code_generation_annotations`, on by default), skip namespace pages
+  with nothing on an enabled page, and drop the empty overview table on signal
+  pages where every signal is deprecated. The registry index only mentions the
+  pages it generates, and empty-string examples render as `""`.
+- `docs/markdown`: Anchor attributes by their key as-is (`#http.request.method`),
+  so keys that differ only in `_` vs `.` don't share an anchor.
+- `docs/markdown`: Keep the note of deprecated attributes, and show what to do
+  instead in the stability column for every deprecated item, without the reason
+  label.
 - `docs/markdown`: Generates Markdown documentation for a semantic convention
   registry - namespace-first pages for attributes, spans, metrics, events, and
   entities, plus embeddable snippet tables and configurable cross-registry
@@ -44,12 +54,17 @@ change. See [CONTRIBUTING.md](CONTRIBUTING.md#changelog) for details.
   for breaking changes.
 - `check/naming_conventions`: Enforces OpenTelemetry semantic convention naming
   rules.
+- `check/naming_conventions`: Report generated-constant collisions between span
+  types, the same way metric, event, and entity collisions are already reported.
+  ([#80](https://github.com/open-telemetry/opentelemetry-weaver-packages/pull/80))
 - `check/naming_conventions`: Require the counterpart of a `_ref` attribute to
   set `annotations.value.unbounded_size: true`, and require spans, events,
   entities, and refinements that include a `_ref` attribute to also include its
   base attribute.
 - `check/stability`: Enforces stability rules for attribute definition and
   usage.
+- `check/stability`: Flag enum members that are more stable than their
+  attribute.
 - `check/entity_associations`: Checks that entity associations in a registry are
   well formed. Skips the current materialized form, whose referential integrity
   weaver already validates during resolution, and stays a back-compatible check
