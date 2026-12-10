@@ -1,0 +1,72 @@
+file_format: definition/2
+attributes:
+  - key: myapp.operation.name
+    type: string
+    stability: development
+    brief: The operation name.
+    examples: ["fetch"]
+  - key: myapp.target
+    type: string
+    stability: development
+    brief: The operation target.
+    examples: ["users"]
+spans:
+  - type: myapp.single
+    kind: client
+    name:
+      templates:
+        - "{myapp.operation.name} {myapp.target}"
+    stability: development
+    brief: Span with one string template.
+    attributes:
+      - ref: myapp.operation.name
+        requirement_level: required
+      - ref: myapp.target
+        requirement_level: recommended
+  - type: myapp.multi
+    kind: client
+    name:
+      templates:
+        - pattern: "{myapp.operation.name} {myapp.target}"
+        - "{myapp.operation.name}"
+    stability: development
+    brief: Span with several templates, object and string form.
+    attributes:
+      - ref: myapp.operation.name
+        requirement_level: required
+      - ref: myapp.target
+        requirement_level: recommended
+  - type: myapp.single_with_note
+    kind: server
+    name:
+      templates:
+        - pattern: "{myapp.operation.name}"
+      note: Instrumentations MAY use a lower-cardinality name.
+    stability: development
+    brief: Span with one template and a note.
+    attributes:
+      - ref: myapp.operation.name
+        requirement_level: required
+  - type: myapp.multi_with_note
+    kind: server
+    name:
+      templates:
+        - "{myapp.operation.name} {myapp.target}"
+        - "{myapp.operation.name}"
+      note: Instrumentations MAY use a lower-cardinality name.
+    stability: development
+    brief: Span with several templates and a note.
+    attributes:
+      - ref: myapp.operation.name
+        requirement_level: required
+      - ref: myapp.target
+        requirement_level: recommended
+  - type: myapp.note_only
+    kind: internal
+    name:
+      note: "**Span name** SHOULD be `{myapp.operation.name}`."
+    stability: development
+    brief: Span with a note only.
+    attributes:
+      - ref: myapp.operation.name
+        requirement_level: required

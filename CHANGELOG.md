@@ -47,6 +47,8 @@ change. See [CONTRIBUTING.md](CONTRIBUTING.md#changelog) for details.
   and note share one labeled footnote, single-line notes of 50 characters or
   less are shown inline, footnote markers link to their footnote, and `---`
   separates definitions instead of preceding enum value tables.
+- `docs/markdown`: Render span `name.templates` (weaver 0.28+) after the span
+  name guidelines, followed by `name.note` if set.
 
 ### Policies
 
