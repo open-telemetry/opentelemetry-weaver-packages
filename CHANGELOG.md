@@ -9,6 +9,11 @@ change. See [CONTRIBUTING.md](CONTRIBUTING.md#changelog) for details.
 
 ### Templates
 
+- `docs/markdown`: Document attributes and signals excluded from code generation
+  (`ignore_code_generation_annotations`, on by default), skip namespace pages
+  with nothing on an enabled page, and drop the empty overview table on signal
+  pages where every signal is deprecated. The registry index only mentions the
+  pages it generates, and empty-string examples render as `""`.
 - `docs/markdown`: Anchor attributes by their key as-is (`#http.request.method`),
   so keys that differ only in `_` vs `.` don't share an anchor.
 - `docs/markdown`: Keep the note of deprecated attributes, and show what to do

@@ -1,0 +1,8 @@
+# Attribute and entity pages only. Namespaces that only define spans, metrics or
+# events get no page.
+params:
+  registry_base_url: ""
+  exclude_deprecated: false
+  generate_span_registry: false
+  generate_metric_registry: false
+  generate_event_registry: false
