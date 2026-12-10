@@ -21,11 +21,21 @@ Attributes defined in the `myapp` namespace. Application developers are encourag
 
 | Key | Stability | Value Type | Description | Example Values |
 | --- | --- | --- | --- | --- |
+| <a id="myapp-service-error-type">`myapp.service.error.type`</a> | ![Stable](https://img.shields.io/badge/-stable-lightgreen) | string | Describes a class of error the service last ended with. | `_OTHER` [(see more)](#myapp-service-error-type-values) |
 | <a id="myapp-service-id">`myapp.service.id`</a> | ![Stable](https://img.shields.io/badge/-stable-lightgreen) | string | Stable identifier of the service. | `svc_42` |
 | <a id="myapp-service-name">`myapp.service.name`</a> | ![Stable](https://img.shields.io/badge/-stable-lightgreen) | string | Human-readable service name. [[1]](#note-1) | `checkout` |
 | <a id="myapp-service-tier">`myapp.service.tier`</a> | ![Stable](https://img.shields.io/badge/-stable-lightgreen) | string | Service tier. | `free`; `pro` [(see more)](#myapp-service-tier-values) |
 
 <a id="note-1"></a>**[1] `myapp.service.name`:** Defaults to the executable name when the service does not set one explicitly.
+
+<a id="myapp-service-error-type-values"></a>
+
+`myapp.service.error.type` has the following list of well-known values. If one of them applies, then the respective value MUST be used; otherwise, a custom value MAY be used.
+
+| Value | Description | Stability |
+| --- | --- | --- |
+| `_OTHER` | A fallback error value to be used when the instrumentation doesn't define a custom value. | ![Stable](https://img.shields.io/badge/-stable-lightgreen) |
+| `timeout` | The service timed out. | ![Deprecated](https://img.shields.io/badge/-deprecated-red) ![Stable](https://img.shields.io/badge/-stable-lightgreen)<br>**Obsoleted:** Timeouts report the raw error class. |
 
 <a id="myapp-service-tier-values"></a>
 

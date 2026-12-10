@@ -24,10 +24,20 @@ Identified by a stable id that survives restarts.
 | Role | Key | Stability | [Requirement Level](https://opentelemetry.io/docs/specs/semconv/general/attribute-requirement-level/) | Value Type | Description | Example Values |
 | --- | --- | --- | --- | --- | --- | --- |
 | Identity | [`myapp.service.id`](/myapp/README.md#myapp-service-id) | ![Stable](https://img.shields.io/badge/-stable-lightgreen) | `Required` | string | Stable identifier of the service. | `svc_42` |
+| Description | [`myapp.service.error.type`](/myapp/README.md#myapp-service-error-type) | ![Stable](https://img.shields.io/badge/-stable-lightgreen) | `Recommended` | string | Describes a class of error the service last ended with. | `_OTHER` [(see more)](#myapp-service-error-type-values) |
 | Description | [`myapp.service.name`](/myapp/README.md#myapp-service-name) | ![Stable](https://img.shields.io/badge/-stable-lightgreen) | `Recommended` | string | Human-readable service name. [[1]](#entity.myapp.service-note-1) | `checkout` |
 | Description | [`myapp.service.tier`](/myapp/README.md#myapp-service-tier) | ![Stable](https://img.shields.io/badge/-stable-lightgreen) | `Recommended` | string | Service tier. | `free`; `pro` [(see more)](#myapp-service-tier-values) |
 
 <a id="entity.myapp.service-note-1"></a>**[1] `myapp.service.name`:** Defaults to the executable name when the service does not set one explicitly.
+
+<a id="myapp-service-error-type-values"></a>
+
+`myapp.service.error.type` has the following list of well-known values. If one of them applies, then the respective value MUST be used; otherwise, a custom value MAY be used.
+
+| Value | Description | Stability |
+| --- | --- | --- |
+| `_OTHER` | A fallback error value to be used when the instrumentation doesn't define a custom value. | ![Stable](https://img.shields.io/badge/-stable-lightgreen) |
+| `timeout` | The service timed out. | ![Deprecated](https://img.shields.io/badge/-deprecated-red) ![Stable](https://img.shields.io/badge/-stable-lightgreen)<br>**Obsoleted:** Timeouts report the raw error class. |
 
 <a id="myapp-service-tier-values"></a>
 
