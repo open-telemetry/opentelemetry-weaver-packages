@@ -41,7 +41,7 @@ Attributes defined in the `myapp` namespace. Application developers are encourag
 | --- | --- | --- | --- | --- |
 | <a id="myapp.request.body">`myapp.request.body`</a> | ![Development](https://img.shields.io/badge/-development-blue) | string | The full request body. [[1]](#note-1) | `{"id": 1}` |
 | <a id="myapp.request.header">`myapp.request.header.<key>`</a> | ![Development](https://img.shields.io/badge/-development-blue) | string[] | Application request headers, `<key>` being the normalized header name. [[2]](#note-2) | `["application/json"]` |
-| <a id="myapp.request.method">`myapp.request.method`</a> | ![Stable](https://img.shields.io/badge/-stable-lightgreen) | string | Application-level request method.<br>Uppercase. | `GET`; `POST` [(see more)](#myapp-request-method-values) |
+| <a id="myapp.request.method">`myapp.request.method`</a> | ![Stable](https://img.shields.io/badge/-stable-lightgreen) | string | Application-level request method.<br>Uppercase. | `GET`; `POST` [(see more)](#myapp.request.method-values) |
 | <a id="myapp.session.id">`myapp.session.id`</a> | ![Development](https://img.shields.io/badge/-development-blue) | string | Unique identifier of the application session. | `sess_5j66Up` |
 
 <a id="note-1"></a>**[1] `myapp.request.body`:**
@@ -53,7 +53,7 @@ Captured value MAY be truncated.
 
 <a id="note-2"></a>**[2] `myapp.request.header.<key>`:** Instrumentations SHOULD require an explicit configuration of which headers are to be captured.
 
-<a id="myapp-request-method-values"></a>
+<a id="myapp.request.method-values"></a>
 
 `myapp.request.method` has the following list of well-known values. If one of them applies, then the respective value MUST be used; otherwise, a custom value MAY be used.
 

@@ -9,6 +9,9 @@ change. See [CONTRIBUTING.md](CONTRIBUTING.md#changelog) for details.
 
 ### Templates
 
+- `docs/markdown`: Scope footnote and enum value table anchors to the refinement a
+  snippet selects, so several refinements of one signal on a page don't share
+  anchors.
 - `docs/markdown`: Document attributes and signals excluded from code generation
   (`ignore_code_generation_annotations`, on by default), skip namespace pages
   with nothing on an enabled page, and drop the empty overview table on signal

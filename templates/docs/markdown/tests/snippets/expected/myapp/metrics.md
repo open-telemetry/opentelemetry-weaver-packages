@@ -19,9 +19,9 @@
 
 | Key | Stability | [Requirement Level](https://opentelemetry.io/docs/specs/semconv/general/attribute-requirement-level/) | Value Type | Description | Example Values |
 | --- | --- | --- | --- | --- | --- |
-| [`myapp.request.method`](/myapp/README.md#myapp.request.method) | ![Stable](https://img.shields.io/badge/-stable-lightgreen) | `Required` | string | Application-level request method.<br>Uppercase. | `GET`; `POST` [(see more)](#myapp-request-method-values) |
+| [`myapp.request.method`](/myapp/README.md#myapp.request.method) | ![Stable](https://img.shields.io/badge/-stable-lightgreen) | `Required` | string | Application-level request method.<br>Uppercase. | `GET`; `POST` [(see more)](#metric.myapp.request.duration:myapp.request.method-values) |
 
-<a id="myapp-request-method-values"></a>
+<a id="metric.myapp.request.duration:myapp.request.method-values"></a>
 
 `myapp.request.method` has the following list of well-known values. If one of them applies, then the respective value MUST be used; otherwise, a custom value MAY be used.
 

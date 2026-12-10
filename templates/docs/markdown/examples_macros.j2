@@ -16,7 +16,7 @@
 {% macro print_examples(examples) %}{%- for e in examples %}{%if loop.first == false %}; {% endif %}{{ escape_multiline_markdown_cell(e | trim) }}{%- endfor %}{% endmacro %}
 
 {#- Enums whose values table is rendered link to it with `(see more)`. -#}
-{% macro format(item) %}{% if item.examples or item.type == "enum" or item.type is mapping %}{{formatText(item) | trim }}{% if item.type is mapping and enums.has_table(item) == "True" %} [(see more)](#{{ enums.anchor(item) }}){% endif %} {% endif %}{% endmacro %}
+{% macro format(item, notes=none) %}{% if item.examples or item.type == "enum" or item.type is mapping %}{{formatText(item) | trim }}{% if item.type is mapping and enums.has_table(item) == "True" %} [(see more)](#{{ enums.anchor(item, notes) }}){% endif %} {% endif %}{% endmacro %}
 
 {% macro formatText(item) %}{%- if item.examples %}
 {%- if "[]" in item.type and "template" not in item.type and item.examples | select("sequence") | length == 0 %}`{{ item.examples | trim }}`
