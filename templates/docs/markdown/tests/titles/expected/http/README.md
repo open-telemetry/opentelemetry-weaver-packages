@@ -18,4 +18,4 @@ Attributes defined in the `http` namespace. Application developers are encourage
 
 | Key | Stability | Value Type | Description | Example Values |
 | --- | --- | --- | --- | --- |
-| <a id="http-request-method">`http.request.method`</a> | ![Stable](https://img.shields.io/badge/-stable-lightgreen) | string | HTTP request method. | `GET` |
+| <a id="http.request.method">`http.request.method`</a> | ![Stable](https://img.shields.io/badge/-stable-lightgreen) | string | HTTP request method. | `GET` |

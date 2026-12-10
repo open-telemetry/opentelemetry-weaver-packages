@@ -9,6 +9,19 @@ change. See [CONTRIBUTING.md](CONTRIBUTING.md#changelog) for details.
 
 ### Templates
 
+- `docs/markdown`: Scope footnote and enum value table anchors to the refinement a
+  snippet selects, so several refinements of one signal on a page don't share
+  anchors.
+- `docs/markdown`: Document attributes and signals excluded from code generation
+  (`ignore_code_generation_annotations`, on by default), skip namespace pages
+  with nothing on an enabled page, and drop the empty overview table on signal
+  pages where every signal is deprecated. The registry index only mentions the
+  pages it generates, and empty-string examples render as `""`.
+- `docs/markdown`: Anchor attributes by their key as-is (`#http.request.method`),
+  so keys that differ only in `_` vs `.` don't share an anchor.
+- `docs/markdown`: Keep the note of deprecated attributes, and show what to do
+  instead in the stability column for every deprecated item, without the reason
+  label.
 - `docs/markdown`: Generates Markdown documentation for a semantic convention
   registry - namespace-first pages for attributes, spans, metrics, events, and
   entities, plus embeddable snippet tables and configurable cross-registry
@@ -34,6 +47,8 @@ change. See [CONTRIBUTING.md](CONTRIBUTING.md#changelog) for details.
   and note share one labeled footnote, single-line notes of 50 characters or
   less are shown inline, footnote markers link to their footnote, and `---`
   separates definitions instead of preceding enum value tables.
+- `docs/markdown`: Render span `name.templates` (weaver 0.28+) after the span
+  name guidelines, followed by `name.note` if set.
 - `docs/markdown`: Keep deprecated enum members in values tables when
   `exclude_deprecated` is `false`, marked deprecated with their note.
 

@@ -21,30 +21,30 @@ Attributes defined in the `myapp` namespace. Application developers are encourag
 
 | Key | Stability | Value Type | Description | Example Values |
 | --- | --- | --- | --- | --- |
-| <a id="myapp-service-error-type">`myapp.service.error.type`</a> | ![Stable](https://img.shields.io/badge/-stable-lightgreen) | string | Describes a class of error the service last ended with. | `_OTHER` [(see more)](#myapp-service-error-type-values) |
-| <a id="myapp-service-id">`myapp.service.id`</a> | ![Stable](https://img.shields.io/badge/-stable-lightgreen) | string | Stable identifier of the service. | `svc_42` |
-| <a id="myapp-service-name">`myapp.service.name`</a> | ![Stable](https://img.shields.io/badge/-stable-lightgreen) | string | Human-readable service name. [[1]](#note-1) | `checkout` |
-| <a id="myapp-service-tier">`myapp.service.tier`</a> | ![Stable](https://img.shields.io/badge/-stable-lightgreen) | string | Service tier. | `free`; `pro` [(see more)](#myapp-service-tier-values) |
+| <a id="myapp.service.error.type">`myapp.service.error.type`</a> | ![Stable](https://img.shields.io/badge/-stable-lightgreen) | string | Describes a class of error the service last ended with. | `_OTHER` [(see more)](#myapp.service.error.type-values) |
+| <a id="myapp.service.id">`myapp.service.id`</a> | ![Stable](https://img.shields.io/badge/-stable-lightgreen) | string | Stable identifier of the service. | `svc_42` |
+| <a id="myapp.service.name">`myapp.service.name`</a> | ![Stable](https://img.shields.io/badge/-stable-lightgreen) | string | Human-readable service name. [[1]](#note-1) | `checkout` |
+| <a id="myapp.service.tier">`myapp.service.tier`</a> | ![Stable](https://img.shields.io/badge/-stable-lightgreen) | string | Service tier. | `free`; `pro` [(see more)](#myapp.service.tier-values) |
 
 <a id="note-1"></a>**[1] `myapp.service.name`:** Defaults to the executable name when the service does not set one explicitly.
 
-<a id="myapp-service-error-type-values"></a>
+<a id="myapp.service.error.type-values"></a>
 
 `myapp.service.error.type` has the following list of well-known values. If one of them applies, then the respective value MUST be used; otherwise, a custom value MAY be used.
 
 | Value | Description | Stability |
 | --- | --- | --- |
 | `_OTHER` | A fallback error value to be used when the instrumentation doesn't define a custom value. | ![Stable](https://img.shields.io/badge/-stable-lightgreen) |
-| `timeout` | The service timed out. | ![Deprecated](https://img.shields.io/badge/-deprecated-red) ![Stable](https://img.shields.io/badge/-stable-lightgreen)<br>**Obsoleted:** Timeouts report the raw error class. |
+| `timeout` | The service timed out. | ![Deprecated](https://img.shields.io/badge/-deprecated-red) ![Stable](https://img.shields.io/badge/-stable-lightgreen)<br>Timeouts report the raw error class. |
 
-<a id="myapp-service-tier-values"></a>
+<a id="myapp.service.tier-values"></a>
 
 `myapp.service.tier` has the following list of well-known values. If one of them applies, then the respective value MUST be used; otherwise, a custom value MAY be used.
 
 | Value | Description | Stability |
 | --- | --- | --- |
 | `free` | Free tier. | ![Stable](https://img.shields.io/badge/-stable-lightgreen) |
-| `legacy` | Legacy tier. | ![Deprecated](https://img.shields.io/badge/-deprecated-red) ![Stable](https://img.shields.io/badge/-stable-lightgreen)<br>**Obsoleted:** Legacy accounts moved to `pro`. |
+| `legacy` | Legacy tier. | ![Deprecated](https://img.shields.io/badge/-deprecated-red) ![Stable](https://img.shields.io/badge/-stable-lightgreen)<br>Legacy accounts moved to `pro`. |
 | `pro` | Pro tier. | ![Stable](https://img.shields.io/badge/-stable-lightgreen) |
 
 ## Deprecated
@@ -53,11 +53,13 @@ Attributes defined in the `myapp` namespace. Application developers are encourag
 
 | Type | Stability | Description |
 | --- | --- | --- |
-| [`myapp.legacy.service`](/myapp/entities.md#myapplegacyservice) | ![Deprecated](https://img.shields.io/badge/-deprecated-red) ![Stable](https://img.shields.io/badge/-stable-lightgreen) | A deployed legacy service instance.<br>**Renamed:** Renamed to `myapp.service`. |
-| [`myapp.worker`](/myapp/entities.md#myappworker) | ![Deprecated](https://img.shields.io/badge/-deprecated-red) ![Stable](https://img.shields.io/badge/-stable-lightgreen) | A background worker process.<br>**Obsoleted:** Workers are no longer modeled as a separate entity. |
+| [`myapp.legacy.service`](/myapp/entities.md#myapplegacyservice) | ![Deprecated](https://img.shields.io/badge/-deprecated-red) ![Stable](https://img.shields.io/badge/-stable-lightgreen)<br>Renamed to `myapp.service`. | A deployed legacy service instance. |
+| [`myapp.worker`](/myapp/entities.md#myappworker) | ![Deprecated](https://img.shields.io/badge/-deprecated-red) ![Stable](https://img.shields.io/badge/-stable-lightgreen)<br>Workers are no longer modeled as a separate entity. | A background worker process. |
 
 ### Attributes
 
 | Key | Stability | Value Type | Description | Example Values |
 | --- | --- | --- | --- | --- |
-| <a id="myapp-service-identifier">`myapp.service.identifier`</a> | ![Deprecated](https://img.shields.io/badge/-deprecated-red) ![Stable](https://img.shields.io/badge/-stable-lightgreen) | string | Stable identifier of the service.<br>**Renamed:** Renamed to `myapp.service.id`. | `svc_42` |
+| <a id="myapp.service.identifier">`myapp.service.identifier`</a> | ![Deprecated](https://img.shields.io/badge/-deprecated-red) ![Stable](https://img.shields.io/badge/-stable-lightgreen)<br>Renamed to `myapp.service.id`. | string | Stable identifier of the service. [[2]](#note-2) | `svc_42` |
+
+<a id="note-2"></a>**[2] `myapp.service.identifier`:** Deprecated attributes keep their note: it can carry guidance that still applies to existing data, such as privacy or opt-in rules.

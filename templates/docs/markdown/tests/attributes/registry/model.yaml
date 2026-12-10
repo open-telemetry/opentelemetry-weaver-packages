@@ -30,26 +30,35 @@ attributes:
             note: Cancelled tasks report `done`.
     stability: stable
     brief: Current state of the task.
+  # Old name of `myapp.task.id`, differing only in `_` vs `.`: the anchors must not collide.
+  - key: myapp.task_id
+    type: string
+    stability: development
+    brief: Unique identifier of the task.
+    examples: ["task_0001"]
+    deprecated:
+      reason: renamed
+      renamed_to: myapp.task.id
   - key: myapp.task.retries
     type: int
     stability: stable
     brief: Number of times the task was retried.
-    examples: 42
+    examples: [42]
   - key: myapp.task.priority
     type: int
     stability: stable
     brief: Priority of the task.
-    examples: 0
+    examples: [0]
   - key: myapp.task.owner
     type: string
     stability: stable
     brief: Owner of the task.
-    examples: solo
+    examples: ["solo"]
   - key: myapp.task.cancelled
     type: boolean
     stability: stable
     brief: Whether the task was cancelled.
-    examples: false
+    examples: [false]
   - key: myapp.task.tags
     type: string[]
     stability: stable

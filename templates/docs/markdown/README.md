@@ -80,7 +80,8 @@ your project's `.weaver.toml`.
 ### Output toggles
 
 Pick which signal types the generated registry covers. Turn them all off and
-nothing is generated.
+nothing is generated. A namespace gets a page only if it has something on an
+enabled page.
 
 | Param | Default | Effect |
 | --- | --- | --- |
@@ -103,6 +104,7 @@ snippets.
 | `exclude_deprecated` | `true` | Drop deprecated attributes, signals and enum members. Set to `false` to document them - deprecated attributes and signals move to a `Deprecated` section at the end of the page instead of appearing inline, and deprecated enum members stay in their values table, marked deprecated. |
 | `stable_only` | `false` | Keep only stable attributes, signals and enum members. |
 | `exclude_root_namespace` | `[]` | Namespaces to drop, e.g. `["foo", "bar"]`. |
+| `ignore_code_generation_annotations` | `true` | Document attributes and signals marked `annotations.code_generation.exclude: true`. Set to `false` to drop them like code generators do. Generated pages only: snippets render whatever their marker selects. |
 
 ### Links
 
@@ -171,6 +173,13 @@ package your project uses:
 acronyms = ["API", "HTTP", "SDK", "MyProduct"]
 text_maps = { namespace_mapping = { cicd = "CI/CD" } }
 ```
+
+### Span names
+
+The span name line renders `name.templates` (weaver 0.28+), then `name.note`.
+One template renders inline (`It SHOULD be ...`); several render as a numbered
+list, where instrumentation uses the first template whose attributes are all
+available. A span with only `name.note` renders the note as is.
 
 ### Unbounded attribute values
 
