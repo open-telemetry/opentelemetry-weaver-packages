@@ -58,4 +58,4 @@ A request handled by the service.
 
 | Key | Stability | [Requirement Level](https://opentelemetry.io/docs/specs/semconv/general/attribute-requirement-level/) | Value Type | Description | Example Values |
 | --- | --- | --- | --- | --- | --- |
-| [`myapp.request.size`](/myapp/README.md#myapp-request-size) | ![Stable](https://img.shields.io/badge/-stable-lightgreen) | `Recommended` | int | Request size in bytes. | `1024` |
+| [`myapp.request.size`](/myapp/README.md#myapp.request.size) | ![Stable](https://img.shields.io/badge/-stable-lightgreen) | `Recommended` | int | Request size in bytes. | `1024` |

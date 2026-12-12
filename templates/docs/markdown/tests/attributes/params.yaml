@@ -2,3 +2,5 @@
 # these tests keep links root-absolute but drop the repo-specific prefix.
 params:
   registry_base_url: ""
+  # Shows the deprecated `myapp.task_id` next to `myapp.task.id`.
+  exclude_deprecated: false

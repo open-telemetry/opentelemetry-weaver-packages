@@ -16,8 +16,35 @@ attributes:
           value: POST
           stability: stable
           brief: POST method.
+        # Deprecated members are hidden by default (`exclude_deprecated: true`).
+        - id: head
+          value: HEAD
+          stability: stable
+          brief: HEAD method.
+          deprecated:
+            reason: obsoleted
+            note: HEAD requests are not reported.
     stability: stable
     brief: Application-level request method.
+  # Fallback-only once deprecated members are excluded: no values table by default.
+  - key: myapp.request.error.type
+    type:
+      members:
+        - id: other
+          value: "_OTHER"
+          stability: stable
+          brief: A fallback error value to be used when the instrumentation doesn't define a custom value.
+        - id: timeout
+          value: timeout
+          stability: stable
+          brief: The request timed out.
+          deprecated:
+            reason: obsoleted
+            note: Timeouts report the raw error class.
+    stability: stable
+    annotations:
+      enum_fallback: other
+    brief: Describes a class of error the request ended with.
   - key: auth.user.id
     type: string
     stability: stable

@@ -43,6 +43,6 @@ Attributes defined in the `myapp` namespace. Application developers are encourag
 
 | Key | Stability | Value Type | Description | Example Values |
 | --- | --- | --- | --- | --- |
-| <a id="myapp-host-id">`myapp.host.id`</a> | ![Stable](https://img.shields.io/badge/-stable-lightgreen) | string | Unique host identifier. | `i-0abc` |
-| <a id="myapp-request-size">`myapp.request.size`</a> | ![Stable](https://img.shields.io/badge/-stable-lightgreen) | int | Request size in bytes. | `1024` |
-| <a id="myapp-service-name">`myapp.service.name`</a> | ![Stable](https://img.shields.io/badge/-stable-lightgreen) | string | Logical name of the service. | `checkout` |
+| <a id="myapp.host.id">`myapp.host.id`</a> | ![Stable](https://img.shields.io/badge/-stable-lightgreen) | string | Unique host identifier. | `i-0abc` |
+| <a id="myapp.request.size">`myapp.request.size`</a> | ![Stable](https://img.shields.io/badge/-stable-lightgreen) | int | Request size in bytes. | `1024` |
+| <a id="myapp.service.name">`myapp.service.name`</a> | ![Stable](https://img.shields.io/badge/-stable-lightgreen) | string | Logical name of the service. | `checkout` |

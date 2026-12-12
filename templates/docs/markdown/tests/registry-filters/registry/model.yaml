@@ -1,0 +1,49 @@
+file_format: definition/2
+attributes:
+  - key: myapp.job.id
+    type: string
+    stability: stable
+    brief: Identifier of the job.
+    examples: ["job-42", ""]
+  # Excluded from code generation (its constant would collide with
+  # `myapp.job.id`), but still documented.
+  - key: myapp.job_id
+    type: string
+    stability: development
+    brief: Identifier of the job.
+    examples: ["job-42"]
+    deprecated:
+      reason: renamed
+      renamed_to: myapp.job.id
+    annotations:
+      code_generation:
+        exclude: true
+  - key: legacy.device.id
+    type: string
+    stability: development
+    brief: Identifier of the legacy device.
+    examples: ["dev-1"]
+    deprecated:
+      reason: obsoleted
+      note: Legacy devices are no longer described.
+spans:
+  # `worker` defines only a span: no page when span pages are off.
+  - type: worker.run
+    kind: internal
+    stability: development
+    brief: A worker run.
+    name:
+      note: "{job}"
+    attributes:
+      - ref: myapp.job.id
+entities:
+  # `legacy` has only a deprecated entity: its page has no overview table for
+  # current entities, just the Deprecated section.
+  - type: legacy.device
+    stability: development
+    brief: A legacy device.
+    deprecated:
+      reason: obsoleted
+      note: Legacy devices are no longer described.
+    identity:
+      - ref: legacy.device.id

@@ -32,3 +32,9 @@ not collide even though each snippet restarts at [1].
 
 <!-- weaver .registry.metrics[] | select(.name == "myapp.jobs.-run") -->
 <!-- endweaver -->
+
+<!-- weaver .refinements.spans[] | select(.id == "myapp.job.run.batch") -->
+<!-- endweaver -->
+
+<!-- weaver .refinements.spans[] | select(.id == "myapp.job.run.cron") -->
+<!-- endweaver -->

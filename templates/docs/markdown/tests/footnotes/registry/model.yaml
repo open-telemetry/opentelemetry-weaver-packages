@@ -140,3 +140,12 @@ attribute_groups:
     attributes:
       - ref: myapp.job.id
       - ref: myapp.job.attempt
+
+# Two refinements of one span on the same page: footnote ids use the refinement id.
+span_refinements:
+  - id: myapp.job.run.batch
+    ref: myapp.job.run
+    brief: A batch job run.
+  - id: myapp.job.run.cron
+    ref: myapp.job.run
+    brief: A scheduled job run.

@@ -13,6 +13,9 @@ params:
   exclude_deprecated: true
   stable_only: false
   exclude_root_namespace: []
+  # Docs list everything, including attributes and signals excluded from code
+  # generation (`annotations.code_generation.exclude`).
+  ignore_code_generation_annotations: true
 
   # Headings
   humanize_headings: false
@@ -44,7 +47,7 @@ templates:
   - template: registry_readme.md.j2
     when: $generate_attribute_registry or $generate_entity_registry or $generate_span_registry or $generate_metric_registry or $generate_event_registry
     filter: &combined_filter |-
-      {v2: true, exclude_deprecated: $exclude_deprecated, stable_only: $stable_only, exclude_root_namespace: $exclude_root_namespace} as $opts
+      ({v2: true, exclude_deprecated: $exclude_deprecated, stable_only: $stable_only, exclude_root_namespace: $exclude_root_namespace} + (if $ignore_code_generation_annotations then {ignore_code_generation_annotations: true} else {} end)) as $opts
       | {
         spans:      (semconv_grouped_spans($opts)      | map({key: .root_namespace, value: .spans})    | from_entries),
         metrics:    (semconv_grouped_metrics($opts)    | map({key: .root_namespace, value: .metrics})  | from_entries),
@@ -52,7 +55,14 @@ templates:
         entities:   (semconv_signal("entity"; $opts) | group_by(.root_namespace) | map({key: .[0].root_namespace, value: (. | sort_by(.type))}) | from_entries),
         attributes: (semconv_grouped_attributes($opts) | map({key: .root_namespace, value: .attributes}) | from_entries)
       } as $byns
-      | ([$byns.spans, $byns.metrics, $byns.events, $byns.entities, $byns.attributes] | map(keys) | add | unique)
+      # Only namespaces with something on an enabled page; others would get an empty README.
+      | ([
+          (if $generate_span_registry      then $byns.spans      else {} end),
+          (if $generate_metric_registry    then $byns.metrics    else {} end),
+          (if $generate_event_registry     then $byns.events     else {} end),
+          (if $generate_entity_registry    then $byns.entities   else {} end),
+          (if $generate_attribute_registry then $byns.attributes else {} end)
+        ] | map(keys) | add | unique)
       | map({
           root_namespace: .,
           spans:      ($byns.spans[.]      // []),
@@ -75,28 +85,28 @@ templates:
   - template: span_namespace.md.j2
     when: $generate_span_registry
     filter: |-
-      semconv_grouped_spans({v2: true, exclude_deprecated: $exclude_deprecated, stable_only: $stable_only, exclude_root_namespace: $exclude_root_namespace})
+      semconv_grouped_spans(({v2: true, exclude_deprecated: $exclude_deprecated, stable_only: $stable_only, exclude_root_namespace: $exclude_root_namespace} + (if $ignore_code_generation_annotations then {ignore_code_generation_annotations: true} else {} end)))
     application_mode: each
     file_name: "{{ ctx.root_namespace | kebab_case }}/spans.md"
 
   - template: metric_namespace.md.j2
     when: $generate_metric_registry
     filter: |-
-      semconv_grouped_metrics({v2: true, exclude_deprecated: $exclude_deprecated, stable_only: $stable_only, exclude_root_namespace: $exclude_root_namespace})
+      semconv_grouped_metrics(({v2: true, exclude_deprecated: $exclude_deprecated, stable_only: $stable_only, exclude_root_namespace: $exclude_root_namespace} + (if $ignore_code_generation_annotations then {ignore_code_generation_annotations: true} else {} end)))
     application_mode: each
     file_name: "{{ ctx.root_namespace | kebab_case }}/metrics.md"
 
   - template: event_namespace.md.j2
     when: $generate_event_registry
     filter: |-
-      semconv_grouped_events({v2: true, exclude_deprecated: $exclude_deprecated, stable_only: $stable_only, exclude_root_namespace: $exclude_root_namespace})
+      semconv_grouped_events(({v2: true, exclude_deprecated: $exclude_deprecated, stable_only: $stable_only, exclude_root_namespace: $exclude_root_namespace} + (if $ignore_code_generation_annotations then {ignore_code_generation_annotations: true} else {} end)))
     application_mode: each
     file_name: "{{ ctx.root_namespace | kebab_case }}/events.md"
 
   - template: entity_namespace.md.j2
     when: $generate_entity_registry
     filter: |-
-      semconv_signal("entity"; {v2: true, exclude_deprecated: $exclude_deprecated, stable_only: $stable_only, exclude_root_namespace: $exclude_root_namespace})
+      semconv_signal("entity"; ({v2: true, exclude_deprecated: $exclude_deprecated, stable_only: $stable_only, exclude_root_namespace: $exclude_root_namespace} + (if $ignore_code_generation_annotations then {ignore_code_generation_annotations: true} else {} end)))
       | group_by(.root_namespace)
       | map({ root_namespace: .[0].root_namespace, entities: (. | sort_by(.type)) })
     application_mode: each

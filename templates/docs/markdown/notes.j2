@@ -13,7 +13,7 @@
    anchor prefix: HTML ids allow `.` and `-`, and any rewriting of them can make
    distinct ids collide. -#}
 {%- macro scope(id) %}{% if ns %}{% if (id or "") != ns.scope %}{% set ns.index = 0 %}{% endif %}{% set ns.scope = id or "" %}{% endif %}{% endmacro %}
-{%- macro scoped_id(suffix) %}{{ ns.scope ~ "-" if ns.scope }}{{ suffix }}{% endmacro %}
+{%- macro scoped_id(suffix, sep="-") %}{{ ns.scope ~ sep if ns.scope }}{{ suffix }}{% endmacro %}
 {%- macro anchor(n) %}{{ scoped_id("note-" ~ n) }}{% endmacro %}
 {#- Notes for the same `name` share one entry; entries are namespaces so a part is
    added in place instead of copying the list. -#}

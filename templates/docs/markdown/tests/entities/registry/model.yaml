@@ -22,8 +22,33 @@ attributes:
           value: pro
           stability: stable
           brief: Pro tier.
+        - id: legacy
+          value: legacy
+          stability: stable
+          brief: Legacy tier.
+          deprecated:
+            reason: obsoleted
+            note: Legacy accounts moved to `pro`.
     stability: stable
     brief: Service tier.
+  - key: myapp.service.error.type
+    type:
+      members:
+        - id: other
+          value: "_OTHER"
+          stability: stable
+          brief: A fallback error value to be used when the instrumentation doesn't define a custom value.
+        - id: timeout
+          value: timeout
+          stability: stable
+          brief: The service timed out.
+          deprecated:
+            reason: obsoleted
+            note: Timeouts report the raw error class.
+    stability: stable
+    annotations:
+      enum_fallback: other
+    brief: Describes a class of error the service last ended with.
   - key: myapp.service.identifier
     type: string
     stability: stable
@@ -32,6 +57,9 @@ attributes:
       renamed_to: myapp.service.id
       note: Renamed to `myapp.service.id`.
     brief: Stable identifier of the service.
+    note: >
+      Deprecated attributes keep their note: it can carry guidance that still
+      applies to existing data, such as privacy or opt-in rules.
     examples: ["svc_42"]
 entities:
   - type: myapp.service
@@ -44,6 +72,7 @@ entities:
     description:
       - ref: myapp.service.name
       - ref: myapp.service.tier
+      - ref: myapp.service.error.type
   - type: myapp.legacy.service
     stability: stable
     deprecated:

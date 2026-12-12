@@ -52,7 +52,8 @@
    Local attributes -- defined in this registry -- carry `provenance.path` (the
    model file they live in) and link to the attribute's row in its namespace
    README under `registry_base_url` (`{ns}/README.md#{attribute-key}`); the
-   README's Attributes section anchors each key by its kebab-cased id.
+   README's Attributes section anchors each key by the key itself: HTML ids allow
+   `.` and `_`, and normalizing them would make `a.b_c` and `a.b.c` collide.
    Imported attributes come from a dependency and have no `provenance.path`
    (provenance is either null or `{source: <schema_url>}`); they link to that
    dependency's own docs.
@@ -68,7 +69,7 @@
 {% macro attribute_doc_url(attribute) -%}
 {%- set ns = attribute.key | split_id | first | kebab_case -%}
 {%- if attribute.provenance and attribute.provenance.path -%}
-{{ params.registry_base_url }}/{{ ns }}/README.md#{{ attribute.key | kebab_case }}
+{{ params.registry_base_url }}/{{ ns }}/README.md#{{ attribute.key }}
 {%- else -%}
 {%- set schema_url = attribute.provenance.source if attribute.provenance else "" -%}
 {{ schema_url | map_text("upstream_docs", "") | replace('{namespace}', ns) }}
