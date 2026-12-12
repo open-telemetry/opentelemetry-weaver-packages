@@ -15,7 +15,7 @@ Attributes defined in the `myapp` namespace. Application developers are encourag
 | --- | --- | --- | --- | --- |
 | <a id="myapp.task.cancelled">`myapp.task.cancelled`</a> | ![Stable](https://img.shields.io/badge/-stable-lightgreen) | boolean | Whether the task was cancelled. | `false` |
 | <a id="myapp.task.config">`myapp.task.config`</a> | ![Stable](https://img.shields.io/badge/-stable-lightgreen) | string | Serialized task configuration. | <pre>{<br>  "retries": 3<br>}</pre> |
-| <a id="myapp.task.error.type">`myapp.task.error.type`</a> | ![Stable](https://img.shields.io/badge/-stable-lightgreen) | string | Describes a class of error the task ended with. | `_OTHER` |
+| <a id="myapp.task.error.type">`myapp.task.error.type`</a> | ![Stable](https://img.shields.io/badge/-stable-lightgreen) | string | Describes a class of error the task ended with. | `_OTHER` [(see more)](#myapp.task.error.type-values) |
 | <a id="myapp.task.id">`myapp.task.id`</a> | ![Stable](https://img.shields.io/badge/-stable-lightgreen) | string | Unique identifier of the task. [[1]](#note-1) | `task_0001`; `task_0042` |
 | <a id="myapp.task.owner">`myapp.task.owner`</a> | ![Stable](https://img.shields.io/badge/-stable-lightgreen) | string | Owner of the task. | `solo` |
 | <a id="myapp.task.priority">`myapp.task.priority`</a> | ![Stable](https://img.shields.io/badge/-stable-lightgreen) | int | Priority of the task. | `0` |
@@ -25,12 +25,22 @@ Attributes defined in the `myapp` namespace. Application developers are encourag
 
 <a id="note-1"></a>**[1] `myapp.task.id`:** The identifier is assigned by the scheduler and stays stable across retries.
 
+<a id="myapp.task.error.type-values"></a>
+
+`myapp.task.error.type` has the following list of well-known values. If one of them applies, then the respective value MUST be used; otherwise, a custom value MAY be used.
+
+| Value | Description | Stability |
+| --- | --- | --- |
+| `_OTHER` | A fallback error value to be used when the instrumentation doesn't define a custom value. | ![Stable](https://img.shields.io/badge/-stable-lightgreen) |
+| `timeout` | The task timed out. | ![Deprecated](https://img.shields.io/badge/-deprecated-red) ![Stable](https://img.shields.io/badge/-stable-lightgreen)<br>Timeouts report the raw error class. |
+
 <a id="myapp.task.state-values"></a>
 
 `myapp.task.state` has the following list of well-known values. If one of them applies, then the respective value MUST be used; otherwise, a custom value MAY be used.
 
 | Value | Description | Stability |
 | --- | --- | --- |
+| `cancelled` | The task was cancelled. | ![Deprecated](https://img.shields.io/badge/-deprecated-red) ![Stable](https://img.shields.io/badge/-stable-lightgreen)<br>Cancelled tasks report `done`. |
 | `done` | The task finished. | ![Stable](https://img.shields.io/badge/-stable-lightgreen) |
 | `queued` | The task is waiting to run. | ![Stable](https://img.shields.io/badge/-stable-lightgreen) |
 | `running` | The task is running. | ![Stable](https://img.shields.io/badge/-stable-lightgreen) |

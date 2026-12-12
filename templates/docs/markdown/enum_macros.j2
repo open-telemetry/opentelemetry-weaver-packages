@@ -1,7 +1,7 @@
 {% import 'stability.j2' as stability %}
 {% import 'table_cell.j2' as cell %}
-{#- True when the enum's only non-deprecated member is its annotated fallback value. -#}
-{% macro is_fallback_only(enum) %}{% set ns = namespace(active=[]) %}{% for m in enum.type.members if not m.deprecated %}{% set ns.active = [ns.active, [m]] | flatten %}{% endfor %}{% set fallback = enum.annotations.enum_fallback if (enum.annotations is defined and enum.annotations.enum_fallback is defined) else none %}{% if (ns.active | length == 1) and fallback and (ns.active[0].id == fallback) %}{{ "True" }}{% else %}{{ "False" }}{% endif %}{% endmacro %}
+{#- True when the enum's only documented member is its annotated fallback value. -#}
+{% macro is_fallback_only(enum) %}{% set ns = namespace(active=[]) %}{% for m in enum.type.members if not (m.deprecated and params.exclude_deprecated) %}{% set ns.active = [ns.active, [m]] | flatten %}{% endfor %}{% set fallback = enum.annotations.enum_fallback if (enum.annotations is defined and enum.annotations.enum_fallback is defined) else none %}{% if (ns.active | length == 1) and fallback and (ns.active[0].id == fallback) %}{{ "True" }}{% else %}{{ "False" }}{% endif %}{% endmacro %}
 {#- True when `tables` renders a values table for this enum. -#}
 {% macro has_table(enum) -%}
 {%- set omit = enum.annotations is defined and enum.annotations is mapping and enum.annotations.markdown is defined and enum.annotations.markdown.omit_enum_table -%}
@@ -18,7 +18,7 @@
 
 | Value | Description | Stability |
 | --- | --- | --- |
-{% for espec in enum.type.members | sort(attribute='value') if not espec.deprecated -%}
+{% for espec in enum.type.members | sort(attribute='value') if not (espec.deprecated and params.exclude_deprecated) -%}
 | `{{ espec.value }}` | {{ cell.render(espec.brief or espec.id) }}{{ notes.add({"note": espec.note}) }} | {{ stability.badge(espec) }} |
 {% endfor %}{{ notes.render() }}{% endmacro %}
 {#- `omit_enum_table` drops the table where the signal pins the attribute to one value. -#}

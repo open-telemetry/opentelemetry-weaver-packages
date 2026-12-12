@@ -21,6 +21,13 @@ attributes:
           value: done
           stability: stable
           brief: The task finished.
+        - id: cancelled
+          value: cancelled
+          stability: stable
+          brief: The task was cancelled.
+          deprecated:
+            reason: obsoleted
+            note: Cancelled tasks report `done`.
     stability: stable
     brief: Current state of the task.
   # Old name of `myapp.task.id`, differing only in `_` vs `.`: the anchors must not collide.
@@ -75,6 +82,13 @@ attributes:
           value: "_OTHER"
           stability: stable
           brief: A fallback error value to be used when the instrumentation doesn't define a custom value.
+        - id: timeout
+          value: timeout
+          stability: stable
+          brief: The task timed out.
+          deprecated:
+            reason: obsoleted
+            note: Timeouts report the raw error class.
     stability: stable
     annotations:
       enum_fallback: other
