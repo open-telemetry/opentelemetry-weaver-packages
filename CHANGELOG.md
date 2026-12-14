@@ -9,6 +9,10 @@ change. See [CONTRIBUTING.md](CONTRIBUTING.md#changelog) for details.
 
 ### Templates
 
+- `codegen/typescript`: Generates TypeScript constants for a semantic
+  convention registry's attributes: key constants, template-attribute key
+  builders and enum member constants, with JSDoc from each definition.
+  ([#106](https://github.com/open-telemetry/opentelemetry-weaver-packages/issues/106))
 - `docs/markdown`: Scope footnote and enum value table anchors to the refinement a
   snippet selects, so several refinements of one signal on a page don't share
   anchors.

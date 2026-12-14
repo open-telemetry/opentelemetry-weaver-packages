@@ -1,0 +1,21 @@
+{%- import 'docstring.ts.j2' as d -%}
+{%- import 'header.ts.j2' as h -%}
+{{ h.header("attributes.ts.j2") }}
+
+{% for attribute in ctx.attributes %}
+{% set name = params.attribute_prefix ~ (attribute.key | screaming_snake_case) %}
+{{ d.docstring(attribute, "attribute") }}
+{% if attribute.type is string and attribute.type.startswith("template[") %}
+export const {{ name }} = (key: string) => `{{ attribute.key }}.${key}`;
+{% else %}
+export const {{ name }} = '{{ attribute.key }}' as const;
+{% endif %}
+
+{% if attribute.type is mapping %}
+{% for member in attribute.type.members | sort(attribute="value") if not (params.exclude_deprecated and member.deprecated) and not (params.stable_only and member.stability != "stable") %}
+{{ d.docstring_enum_value(member, attribute) }}
+export const {{ attribute.key | screaming_snake_case }}_VALUE_{{ member.id | screaming_snake_case }} = {{ member.value | print_member_value }} as const;
+
+{% endfor %}
+{% endif %}
+{% endfor %}

@@ -1,0 +1,22 @@
+file_format: definition/2
+imports:
+  attribute_groups:
+    - "server"
+attributes:
+  - key: myapp.session.id
+    type: string
+    stability: stable
+    brief: Unique identifier of the application session.
+    examples: ["sess_5j66Up"]
+spans:
+  - type: myapp.request
+    kind: client
+    name:
+      note: "{method}"
+    stability: development
+    brief: An application request to a server.
+    attributes:
+      - ref: myapp.session.id
+        requirement_level: recommended
+      - ref: server.address
+        requirement_level: required

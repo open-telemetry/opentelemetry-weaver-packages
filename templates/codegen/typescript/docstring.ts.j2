@@ -1,0 +1,43 @@
+{#- JSDoc blocks for generated constants. Tags follow opentelemetry-js's generated
+    semantic conventions (`@example`, `@note`, `@experimental`, `@deprecated`). -#}
+{% macro rfc2119(text) -%}
+{%- if params.emphasize_rfc2119 -%}
+{{ text | regex_replace("\\b(MUST NOT|MUST|REQUIRED|SHALL NOT|SHALL|SHOULD NOT|SHOULD|RECOMMENDED|MAY|OPTIONAL)\\b", "**$1**") }}
+{%- else -%}
+{{ text }}
+{%- endif -%}
+{%- endmacro %}
+
+{% macro experimental(kind) -%}
+@experimental This {{ kind }} is experimental and is subject to breaking changes in minor releases{% if params.package_name %} of `{{ params.package_name }}`{% endif %}.
+{%- endmacro %}
+
+{#- Sections are separated by a blank line: brief, examples, note, stability,
+    deprecation. -#}
+{% macro docstring(obj, kind) -%}
+{%- if obj.examples is sequence and obj.examples is not string and obj.examples | length > 0 -%}
+{%- set examples_jsdoc = "@example " ~ (obj.examples | join("\n@example ")) -%}
+{%- elif obj.examples is defined and obj.examples is not none and obj.examples is not sequence -%}
+{%- set examples_jsdoc = "@example " ~ (obj.examples | print_member_value) -%}
+{%- elif obj.examples is string -%}
+{%- set examples_jsdoc = "@example " ~ (obj.examples | print_member_value) -%}
+{%- else -%}
+{%- set examples_jsdoc = none -%}
+{%- endif -%}
+{{ [
+  rfc2119(obj.brief) | trim,
+  examples_jsdoc,
+  ("@note " ~ rfc2119(obj.note | trim)) if obj.note else none,
+  experimental(kind) if obj.stability != "stable" else none,
+  ("@deprecated " ~ rfc2119(obj.deprecated.note or "Deprecated.")) if obj.deprecated else none,
+] | reject("none") | join("\n\n") | comment }}
+{%- endmacro %}
+
+{% macro docstring_enum_value(member, attribute) -%}
+{{ [
+  "Enum value " ~ (member.value | print_member_value) ~ " for attribute {@link " ~ params.attribute_prefix ~ (attribute.key | screaming_snake_case) ~ "}.",
+  rfc2119(member.brief | trim) if member.brief else none,
+  experimental("enum value") if member.stability != "stable" else none,
+  ("@deprecated " ~ rfc2119(member.deprecated.note or "Deprecated.")) if member.deprecated else none,
+] | reject("none") | join("\n\n") | comment }}
+{%- endmacro %}

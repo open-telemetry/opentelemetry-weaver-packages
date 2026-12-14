@@ -1,0 +1,45 @@
+# TypeScript constants for a semantic convention registry.
+# See README.md for what this package generates and full parameter docs.
+# Override params per registry via `--param key=value` or `--params <file>`.
+params:
+  # Selection
+  stable_only: false
+  exclude_deprecated: false
+  exclude_root_namespace: []
+  include_keys: []
+  exclude_keys: []
+
+  # Naming
+  attribute_prefix: ATTR_
+
+  # Doc comments
+  header_lines: []
+  package_name: ""
+  emphasize_rfc2119: false
+
+templates:
+  - template: attributes.ts.j2
+    filter: |-
+      semconv_attributes({v2: true, stable_only: $stable_only, exclude_deprecated: $exclude_deprecated, exclude_root_namespace: $exclude_root_namespace})
+      | map(select(.key as $key | ($include_keys | length) == 0 or ($include_keys | any(. == $key))))
+      | map(select(.key as $key | $exclude_keys | any(. == $key) | not))
+      | sort_by(.key)
+      | {attributes: .}
+    application_mode: single
+    file_name: attributes.ts
+
+# https://github.com/open-telemetry/weaver/blob/main/crates/weaver_forge/README.md#comment-filter
+comment_formats:
+  jsdoc:
+    format: markdown
+    header: '/**'
+    prefix: ' * '
+    footer: ' */'
+    trim: true
+    indent_first_level_list_items: true
+    escape_backslashes: true
+default_comment_format: jsdoc
+
+whitespace_control:
+  trim_blocks: true
+  lstrip_blocks: true

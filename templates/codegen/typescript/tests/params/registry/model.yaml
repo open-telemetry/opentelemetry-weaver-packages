@@ -1,0 +1,63 @@
+file_format: definition/2
+attributes:
+  - key: myapp.task.id
+    type: string
+    stability: stable
+    brief: Identifier of the task.
+    note: The scheduler assigns the identifier, and it MUST stay the same across retries.
+    examples: ["task_0001", "task_0042"]
+  - key: myapp.task.retries
+    type: int
+    stability: development
+    brief: Number of times the task was retried.
+    examples: 3
+  - key: myapp.task.cancelled
+    type: boolean
+    stability: stable
+    brief: Whether the task was cancelled.
+  - key: myapp.task.state
+    type:
+      members:
+        - id: queued
+          value: queued
+          stability: stable
+          brief: The task is waiting to run.
+        - id: running
+          value: running
+          stability: development
+          brief: The task is running.
+        - id: paused
+          value: paused
+          stability: stable
+          brief: The task is paused.
+          deprecated:
+            reason: obsoleted
+            note: Paused tasks report `queued`.
+    stability: stable
+    brief: Current state of the task.
+  - key: myapp.task.exit_code
+    type:
+      members:
+        - id: success
+          value: 0
+          stability: stable
+          brief: The task succeeded.
+        - id: failure
+          value: 1
+          stability: stable
+          brief: The task failed.
+    stability: stable
+    brief: Exit code of the task.
+  - key: myapp.task.label
+    type: template[string]
+    stability: development
+    brief: Labels attached to the task, the `<key>` being the label name.
+    examples: ["nightly"]
+  - key: myapp.task.identifier
+    type: string
+    stability: development
+    brief: Identifier of the task.
+    deprecated:
+      reason: renamed
+      renamed_to: myapp.task.id
+      note: Replaced by `myapp.task.id`.

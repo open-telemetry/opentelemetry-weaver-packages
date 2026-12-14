@@ -1,0 +1,4 @@
+# Generates only the listed keys, for a consumer that takes a few constants from
+# a registry and defines the rest itself.
+params:
+  include_keys: ["myapp.task.id", "myapp.task.state"]
