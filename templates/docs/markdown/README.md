@@ -5,7 +5,7 @@ Generates Markdown documentation for a semantic convention registry.
 Stability: Development
 Owners: @open-telemetry/weaver-package-maintainers
 
-> **Requires weaver 0.25.0 or later.**
+> **Requires weaver 0.28.0 or later.**
 
 ## Usage
 
