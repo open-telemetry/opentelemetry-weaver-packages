@@ -1,12 +1,14 @@
 {% import 'table_cell.j2' as cell %}
 {# Status badges for any object with `stability` and `deprecated` (signal,
-   attribute or enum member), followed by the deprecation note (weaver fills in
-   `Replaced by ...` for renames; other reasons require a note).
+   attribute or enum member), followed by the deprecation note. Only `renamed`
+   can omit the note; it falls back to `Replaced by ...`.
    Descriptions stay the same for deprecated and current objects. #}
 {% macro badge(obj) -%}
 {%- if obj.deprecated %}![Deprecated](https://img.shields.io/badge/-deprecated-red) {% endif %}
 {{- level_badge(obj.stability) }}
-{%- if obj.deprecated %}{% set text = obj.deprecated.note | default('', true) | trim %}{% if text %}<br>{{ cell.render(text) }}{% endif %}{% endif %}
+{%- if obj.deprecated %}{% set text = obj.deprecated.note | default('', true) | trim %}
+{%- if not text and obj.deprecated.reason == "renamed" %}{% set text = "Replaced by `" ~ obj.deprecated.renamed_to ~ "`." %}{% endif %}
+{%- if text %}<br>{{ cell.render(text) }}{% endif %}{% endif %}
 {%- endmacro %}
 
 {# Stability and deprecation are independent: an attribute can be stable *and*
