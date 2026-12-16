@@ -185,7 +185,7 @@ available. A span with only `name.note` renders the note as is.
 
 Spans, metrics and entities with `annotations.advisory.opt_in: true` render
 their requirement level as `Opt-In`, others as `Recommended`. Events don't
-support it.
+render a requirement level.
 
 ```yaml
 metrics:
