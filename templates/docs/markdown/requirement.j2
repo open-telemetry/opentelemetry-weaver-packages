@@ -8,12 +8,13 @@
 {%- endif %}
 {% endmacro %}
 
-{# Signal-level requirement (span/metric/event/entity): `Opt-In` when the signal
-   sets `annotations.advisory.opt_in`, or the legacy `requirement_level: opt_in`
-   (no longer supported by weaver), `Recommended` otherwise. #}
-{% macro signal_level(signal) -%}
+{# Signal-level requirement (span/metric/entity/event): `Opt-In` when the signal
+   sets the legacy `requirement_level: opt_in` (no longer supported by weaver)
+   or, unless `allow_opt_in_annotation` is false, `annotations.advisory.opt_in`.
+   `Recommended` otherwise. #}
+{% macro signal_level(signal, allow_opt_in_annotation=true) -%}
 {%- set advisory = (signal.annotations or {}).advisory or {} -%}
-{%- if advisory.opt_in or signal.requirement_level == "opt_in" %}`Opt-In`
+{%- if (allow_opt_in_annotation and advisory.opt_in) or signal.requirement_level == "opt_in" %}`Opt-In`
 {%- else %}`Recommended`
 {%- endif %}
 {%- endmacro %}

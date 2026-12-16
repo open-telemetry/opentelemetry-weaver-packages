@@ -15,7 +15,7 @@
 
 Emitted when a task starts.
 
-**Requirement Level:** `Opt-In`
+**Requirement Level:** `Recommended`
 
 **Attributes:**
 

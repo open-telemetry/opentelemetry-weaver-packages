@@ -124,18 +124,12 @@ metrics:
 events:
   - name: myapp.session.started
     stability: development
-    annotations:
-      advisory:
-        opt_in: true
     brief: Emitted when an application session starts.
     attributes:
       - ref: myapp.session.id
         requirement_level: required
   - name: myapp.session.ended
     stability: development
-    annotations:
-      advisory:
-        opt_in: true
     deprecated:
       reason: obsoleted
       note: Sessions no longer emit an explicit end event.

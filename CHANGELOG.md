@@ -9,7 +9,7 @@ change. See [CONTRIBUTING.md](CONTRIBUTING.md#changelog) for details.
 
 ### Templates
 
-- `docs/markdown`: Render a signal as `Opt-In` when it sets
+- `docs/markdown`: Render spans, metrics and entities as `Opt-In` when they set
   `annotations.advisory.opt_in: true`. The legacy signal-level
   `requirement_level: opt_in`, removed in weaver
   (https://github.com/open-telemetry/weaver/issues/1955), is still supported.

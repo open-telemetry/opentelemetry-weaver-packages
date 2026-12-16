@@ -15,7 +15,7 @@
 
 Emitted when an application session starts.
 
-**Requirement Level:** `Opt-In`
+**Requirement Level:** `Recommended`
 
 **Attributes:**
 
