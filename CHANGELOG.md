@@ -9,6 +9,11 @@ change. See [CONTRIBUTING.md](CONTRIBUTING.md#changelog) for details.
 
 ### Templates
 
+- `docs/markdown`: Render spans, metrics and entities as `Opt-In` when they set
+  `annotations.advisory.opt_in: true`. The legacy signal-level
+  `requirement_level: opt_in`, removed in weaver
+  (https://github.com/open-telemetry/weaver/issues/1955), is still supported.
+  Events no longer render a requirement level.
 - `docs/markdown`: Render ``Replaced by `<renamed_to>`.`` for `renamed`
   deprecations without a `note`; weaver no longer fills it in since
   https://github.com/open-telemetry/weaver/pull/1929.

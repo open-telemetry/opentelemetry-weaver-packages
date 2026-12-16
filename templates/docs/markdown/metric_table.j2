@@ -14,5 +14,5 @@
 | -------- | --------------- | ----------- | -------------- | --------- | ------ |
 | `{{ group.name }}` | {{ metrics.instrument(group.instrument) | trim }} | `{{ group.unit }}` | {{ cell.render(group.brief) }}{{ notes.add({"note": group.note}) }} | {{ stability.badge(group) | trim }} | {{ entities.associations_cell(group.entity_associations, notes) }} |
 
-**Requirement Level:** {{ requirement.signal_level(group.requirement_level) }}
+**Requirement Level:** {{ requirement.signal_level(group) }}
 {{ notes.render() }}{% endmacro %}

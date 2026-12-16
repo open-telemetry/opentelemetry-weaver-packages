@@ -15,8 +15,6 @@
 
 Emitted when a task starts.
 
-**Requirement Level:** `Opt-In`
-
 **Attributes:**
 
 | Key | Stability | [Requirement Level](https://opentelemetry.io/docs/specs/semconv/general/attribute-requirement-level/) | Value Type | Description | Example Values |
