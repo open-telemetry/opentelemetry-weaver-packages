@@ -102,8 +102,6 @@ A background job run by the service.
 
 Emitted when the service starts.
 
-**Requirement Level:** `Recommended`
-
 **Entity Associations:** SHOULD be associated with *one of* the following entities:
 
 - [`myapp.service`](/myapp/entities.md#myappservice)
