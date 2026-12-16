@@ -9,6 +9,9 @@ change. See [CONTRIBUTING.md](CONTRIBUTING.md#changelog) for details.
 
 ### Templates
 
+- `docs/markdown`: Render ``Replaced by `<renamed_to>`.`` for `renamed`
+  deprecations without a `note`; weaver no longer fills it in since
+  https://github.com/open-telemetry/weaver/pull/1929.
 - `docs/markdown`: Scope footnote and enum value table anchors to the refinement a
   snippet selects, so several refinements of one signal on a page don't share
   anchors.
