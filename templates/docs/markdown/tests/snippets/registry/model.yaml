@@ -97,7 +97,9 @@ metrics:
     instrument: counter
     unit: "{attempt}"
     stability: stable
-    requirement_level: opt_in
+    annotations:
+      advisory:
+        opt_in: true
     brief: Number of authentication attempts.
     attributes:
       - ref: auth.user.id
@@ -118,14 +120,18 @@ metrics:
 events:
   - name: myapp.session.started
     stability: development
-    requirement_level: opt_in
+    annotations:
+      advisory:
+        opt_in: true
     brief: Emitted when an application session starts.
     attributes:
       - ref: myapp.session.id
         requirement_level: required
   - name: myapp.session.ended
     stability: development
-    requirement_level: opt_in
+    annotations:
+      advisory:
+        opt_in: true
     deprecated:
       reason: obsoleted
       note: Sessions no longer emit an explicit end event.

@@ -12,7 +12,7 @@
 
 {{ event.note | trim }}{% endif %}
 
-**Requirement Level:** {{ requirement.signal_level(event.requirement_level) }}
+**Requirement Level:** {{ requirement.signal_level(event) }}
 {{- entities.associations(event.entity_associations) }}
 
 {% endmacro %}

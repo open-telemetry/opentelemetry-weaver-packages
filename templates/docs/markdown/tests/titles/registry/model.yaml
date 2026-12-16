@@ -45,7 +45,9 @@ metrics:
 events:
   - name: myapp.task.started
     stability: development
-    requirement_level: opt_in
+    annotations:
+      advisory:
+        opt_in: true
     brief: Emitted when a task starts.
     attributes:
       - ref: myapp.task.id

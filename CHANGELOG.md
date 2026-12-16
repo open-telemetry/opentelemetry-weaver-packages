@@ -9,6 +9,10 @@ change. See [CONTRIBUTING.md](CONTRIBUTING.md#changelog) for details.
 
 ### Templates
 
+- `docs/markdown`: Render a signal as `Opt-In` when it sets
+  `annotations.advisory.opt_in: true`. The legacy signal-level
+  `requirement_level: opt_in`, removed in weaver
+  (https://github.com/open-telemetry/weaver/issues/1955), is still supported.
 - `docs/markdown`: Scope footnote and enum value table anchors to the refinement a
   snippet selects, so several refinements of one signal on a page don't share
   anchors.
