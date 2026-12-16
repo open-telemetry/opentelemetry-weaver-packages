@@ -12,6 +12,11 @@ Hand-written prose the generator must leave alone.
 <!-- weaver .registry.metrics[] | select(.name == "myapp.request.duration") -->
 <!-- endweaver -->
 
+## Auth attempts metric
+
+<!-- weaver .registry.metrics[] | select(.name == "auth.attempts") -->
+<!-- endweaver -->
+
 ## Session started event
 
 <!-- weaver .registry.events[] | select(.name == "myapp.session.started") -->
