@@ -179,6 +179,23 @@ One template renders inline (`It SHOULD be ...`); several render as a numbered
 list, where instrumentation uses the first template whose attributes are all
 available. A span with only `name.note` renders the note as is.
 
+### Opt-in signals
+
+Spans, metrics and entities with `annotations.advisory.opt_in: true` render
+their requirement level as `Opt-In`, others as `Recommended`. Events don't
+render a requirement level.
+
+```yaml
+metrics:
+  - name: auth.attempts
+    annotations:
+      advisory:
+        opt_in: true
+```
+
+The legacy signal-level `requirement_level: opt_in` is still read, for weaver
+versions that support it.
+
 ### Unbounded attribute values
 
 Attributes with `annotations.value.unbounded_size: true` get a warning in their
