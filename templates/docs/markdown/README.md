@@ -122,8 +122,11 @@ Links between generated pages come from params:
 #### Upstream docs
 
 Where a *dependency's* attributes are documented is the `upstream_docs` text
-map, keyed by the `schema_url` you declared for that dependency. Values are url
-templates with `{namespace}` substituted:
+map. The lookup key is the schema url the *dependency itself* declares in its
+own manifest (`attribute.provenance.source` at render time) -- not necessarily
+the schema url your `dependencies` entry names for it; the two can drift after
+a dependency bump if nobody updates the pin here. Values are url templates with
+`{namespace}` substituted:
 
 ```toml
 [template.text_maps.upstream_docs]
@@ -133,9 +136,15 @@ templates with `{namespace}` substituted:
 
 Like the title settings below this goes in your `.weaver.toml`, not `--param`.
 
-Attributes from a dependency you don't list render
-unlinked - the docs say the attribute is there without claiming to know where it
-is documented. 
+The lookup tries the exact schema url first, then -- if that misses -- the
+same url with its trailing version segment dropped. Key by the unversioned
+form (`"https://example.com/schemas/platform"`, no `/2.0.0`) and the link
+survives a dependency bump without a `.weaver.toml` edit; key by the exact,
+versioned form when a site actually publishes separate docs per version.
+
+Attributes from a dependency you don't list under either form of its schema
+url render unlinked - the docs say the attribute is there without claiming to
+know where it is documented.
 
 ### Section headings in registry
 
