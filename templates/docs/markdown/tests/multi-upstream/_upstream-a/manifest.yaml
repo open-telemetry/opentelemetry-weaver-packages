@@ -1,3 +1,6 @@
 name: upstream-a
-schema_url: https://example.com/schemas/upstream-a/1.0.0
+# Deliberately a version ahead of the schema_url the consumer registry's
+# `dependencies` entry pins (1.0.0, see ../registry/manifest.yaml) -- exercises
+# the unversioned `upstream_docs` fallback key.
+schema_url: https://example.com/schemas/upstream-a/2.0.0
 stability: stable

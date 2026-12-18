@@ -4,6 +4,10 @@ stability: development
 dependencies:
   # Three upstreams, each with its own docs site. Paths are relative to the
   # working directory weaver runs in (the test dir).
+  # Deliberately a version behind upstream-a's own manifest (2.0.0, see
+  # _upstream-a/manifest.yaml) -- the realistic "dependency bumped, the
+  # `dependencies` pin here wasn't updated" case `upstream_docs` must survive
+  # via its unversioned key in .weaver.toml.
   - schema_url: https://example.com/schemas/upstream-a/1.0.0
     registry_path: ./_upstream-a
   - schema_url: https://example.com/schemas/upstream-b/2.0.0
