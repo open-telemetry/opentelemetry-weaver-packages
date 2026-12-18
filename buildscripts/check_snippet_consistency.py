@@ -8,7 +8,7 @@ definition must come out byte for byte identical - `snippet.md.j2` and the
 `*_namespace.md.j2` pages differing in, say, a blank line is a bug that two
 independent expected trees cannot catch on their own.
 
-Usage: check_snippet_consistency.py <expected-markdown-dir> <expected-dir>
+Usage: check_snippet_consistency.py <expected-markdown-dir> <expected-dir> <registry-dir>
 """
 
 import pathlib
@@ -35,10 +35,41 @@ BODY = re.compile(
     r"<!-- prettier-ignore-start -->\n(?P<body>.*?)<!-- prettier-ignore-end -->",
     re.DOTALL,
 )
-# Only the `select(.<field> == "<id>")` shape can be traced back to a page.
+HELPER_COLLECTIONS = {
+    "span": "spans",
+    "metric": "metrics",
+    "event": "events",
+    "entity": "entities",
+    "attribute_group": "attribute_groups",
+}
+# Matches either raw `.registry.<col>[] | select(...)` or helper `<kind>("<id>")`.
 FILTER = re.compile(
     r'\.(?P<section>registry|refinements)\.(?P<collection>\w+)\[\]\s*\|\s*select\(\.\w+\s*==\s*"(?P<id>[^"]+)"\)'
 )
+HELPER = re.compile(
+    r'^(?P<helper>span|metric|event|entity|attribute_group)\("(?P<id>[^"]+)"\)$'
+)
+REFINEMENT_SECTIONS = {
+    "span_refinements": "spans",
+    "metric_refinements": "metrics",
+    "event_refinements": "events",
+    "entity_refinements": "entities",
+}
+
+
+def load_refinement_ids(registry_dir):
+    """Collect (collection, id) pairs for refinements defined under registry_dir."""
+    refinements = set()
+    for path in sorted(registry_dir.rglob("*.yaml")):
+        collection = None
+        for line in path.read_text().splitlines():
+            if line and not line[0].isspace() and not line.startswith("#"):
+                collection = REFINEMENT_SECTIONS.get(line.split(":", 1)[0].strip())
+            elif collection:
+                m = re.match(r"^\s*-\s+id:\s*(\S+)", line)
+                if m:
+                    refinements.add((collection, m.group(1).strip("\"'")))
+    return refinements
 
 
 def generated_section(pages_dir, collection, definition_id):
@@ -64,8 +95,10 @@ def generated_section(pages_dir, collection, definition_id):
     return body, None
 
 
-def main(snippets_dir, pages_dir):
-    snippets_dir, pages_dir = pathlib.Path(snippets_dir), pathlib.Path(pages_dir)
+def main(snippets_dir, pages_dir, registry_dir):
+    snippets_dir = pathlib.Path(snippets_dir)
+    pages_dir = pathlib.Path(pages_dir)
+    refinement_ids = load_refinement_ids(pathlib.Path(registry_dir))
     compared = skipped = 0
     failures = []
 
@@ -73,12 +106,23 @@ def main(snippets_dir, pages_dir):
         for block in BLOCK.finditer(doc.read_text()):
             jq = block.group("filter").strip()
             match = FILTER.search(jq)
-            if not match:
+            helper_match = HELPER.match(jq) if not match else None
+            if match:
+                section_kind = match.group("section")
+                collection, definition_id = match.group("collection"), match.group("id")
+            elif helper_match:
+                section_kind = "helper"
+                collection = HELPER_COLLECTIONS[helper_match.group("helper")]
+                definition_id = helper_match.group("id")
+            else:
                 failures.append(f"{doc}: cannot map filter to a page: {jq}")
                 continue
-            collection, definition_id = match.group("collection"), match.group("id")
             # Refinements have no generated page, so there is nothing to compare.
-            if match.group("section") == "refinements" or collection in SNIPPET_ONLY:
+            if (
+                section_kind == "refinements"
+                or collection in SNIPPET_ONLY
+                or (collection, definition_id) in refinement_ids
+            ):
                 skipped += 1
                 continue
             if collection not in PAGES:
@@ -129,6 +173,6 @@ def _diff(page, snippet):
 
 
 if __name__ == "__main__":
-    if len(sys.argv) != 3:
+    if len(sys.argv) != 4:
         sys.exit(__doc__)
-    sys.exit(main(sys.argv[1], sys.argv[2]))
+    sys.exit(main(sys.argv[1], sys.argv[2], sys.argv[3]))
