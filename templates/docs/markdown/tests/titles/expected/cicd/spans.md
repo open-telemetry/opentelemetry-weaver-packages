@@ -13,6 +13,8 @@
 
 Span describing a pipeline run.
 
+**Type:** `cicd.pipeline.run`
+
 **Span name:** MUST follow the overall [guidelines for span names](https://opentelemetry.io/docs/specs/otel/trace/api/#span).
 TBD
 

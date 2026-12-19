@@ -17,6 +17,8 @@
 
 Span with several templates, object and string form.
 
+**Type:** `myapp.multi`
+
 **Span name:** MUST follow the overall [guidelines for span names](https://opentelemetry.io/docs/specs/otel/trace/api/#span). It SHOULD be the first of the following for which all attributes are available:
 
 1. `{myapp.operation.name} {myapp.target}`
@@ -42,6 +44,8 @@ Span with several templates, object and string form.
 **Status:** ![Development](https://img.shields.io/badge/-development-blue)
 
 Span with several templates and a note.
+
+**Type:** `myapp.multi_with_note`
 
 **Span name:** MUST follow the overall [guidelines for span names](https://opentelemetry.io/docs/specs/otel/trace/api/#span). It SHOULD be the first of the following for which all attributes are available:
 
@@ -71,6 +75,8 @@ Instrumentations MAY use a lower-cardinality name.
 
 Span with a note only.
 
+**Type:** `myapp.note_only`
+
 **Span name:** MUST follow the overall [guidelines for span names](https://opentelemetry.io/docs/specs/otel/trace/api/#span).
 **Span name** SHOULD be `{myapp.operation.name}`.
 
@@ -94,6 +100,8 @@ Span with a note only.
 
 Span with one string template.
 
+**Type:** `myapp.single`
+
 **Span name:** MUST follow the overall [guidelines for span names](https://opentelemetry.io/docs/specs/otel/trace/api/#span). It SHOULD be `{myapp.operation.name} {myapp.target}`.
 
 **Requirement Level:** `Recommended`
@@ -116,6 +124,8 @@ Span with one string template.
 **Status:** ![Development](https://img.shields.io/badge/-development-blue)
 
 Span with one template and a note.
+
+**Type:** `myapp.single_with_note`
 
 **Span name:** MUST follow the overall [guidelines for span names](https://opentelemetry.io/docs/specs/otel/trace/api/#span). It SHOULD be `{myapp.operation.name}`.
 Instrumentations MAY use a lower-cardinality name.

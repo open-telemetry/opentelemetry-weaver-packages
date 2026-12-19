@@ -13,6 +13,8 @@
 
 A job run.
 
+**Type:** `myapp.job.run`
+
 **Span name:** MUST follow the overall [guidelines for span names](https://opentelemetry.io/docs/specs/otel/trace/api/#span).
 {queue}
 

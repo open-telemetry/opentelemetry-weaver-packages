@@ -14,6 +14,8 @@
 
 A background job run by the service.
 
+**Type:** `myapp.job`
+
 **Span name:** MUST follow the overall [guidelines for span names](https://opentelemetry.io/docs/specs/otel/trace/api/#span).
 {job}
 
@@ -39,6 +41,8 @@ A background job run by the service.
 **Status:** ![Stable](https://img.shields.io/badge/-stable-lightgreen)
 
 A request handled by the service.
+
+**Type:** `myapp.request`
 
 **Span name:** MUST follow the overall [guidelines for span names](https://opentelemetry.io/docs/specs/otel/trace/api/#span).
 {method}
