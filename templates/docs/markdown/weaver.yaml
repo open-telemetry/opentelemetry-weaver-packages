@@ -31,14 +31,19 @@ params:
 # Acronyms interpreted by the `acronym` filter when title-casing namespaces.
 # acronyms: please specify in weaver.toml
 
-# Where each dependency's attributes are documented, keyed by its schema url.
-# Values are url templates with `{namespace}` substituted. No defaults: schema
-# urls are versioned, so only your registry knows them. Specify in weaver.toml:
+# Where each dependency's attributes are documented, keyed by its schema url
+# as the dependency itself declares it. The lookup tries the exact, versioned
+# url first, then the same url with its trailing version segment dropped --
+# key by the unversioned form so the link survives a dependency bump without
+# editing this file. Values are url templates with `{namespace}` substituted.
+# No defaults: schema urls are versioned, so only your registry knows them.
+# Specify in weaver.toml:
 #
 #   [template.text_maps.upstream_docs]
 #   "https://opentelemetry.io/schemas/1.39.0" = "https://github.com/open-telemetry/semantic-conventions/blob/main/docs/registry/attributes/{namespace}.md"
 #
-# Attributes from an unlisted dependency are rendered without a link.
+# Attributes from a dependency unlisted under either form of its schema url
+# are rendered without a link.
 
 templates:
   # Registry index (top-level README) and one README per namespace. Both share the

@@ -9,6 +9,13 @@ change. See [CONTRIBUTING.md](CONTRIBUTING.md#changelog) for details.
 
 ### Templates
 
+- `docs/markdown`: `upstream_docs` now also matches a dependency's unversioned
+  schema url (the url with its trailing version segment dropped) when the
+  exact, versioned url isn't in the map. Fixes imported attributes silently
+  rendering unlinked after a dependency bump moves the schema url the
+  dependency declares for itself out of sync with the `dependencies` entry
+  pin in the consumer's own manifest.
+
 - `docs/markdown`: Render spans, metrics and entities as `Opt-In` when they set
   `annotations.advisory.opt_in: true`. The legacy signal-level
   `requirement_level: opt_in`, removed in weaver

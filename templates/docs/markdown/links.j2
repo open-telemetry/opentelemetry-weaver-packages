@@ -58,20 +58,36 @@
    (provenance is either null or `{source: <schema_url>}`); they link to that
    dependency's own docs.
 
-   Their url template comes from the `upstream_docs` text map, keyed by the
-   dependency's schema url. One dependency or ten, it is the same lookup.
+   `provenance.source` is the schema url the *dependency* declares for itself,
+   in its own manifest -- not necessarily the schema url your own manifest's
+   `dependencies` entry names for it. The two usually match, but can drift: a
+   dependency bump can leave your `dependencies` entry pointing at an older
+   version than the one actually resolved, and in that gap the exact-url key
+   below would miss even though the right docs site is known.
 
-   A dependency missing from the map yields an empty url rather than a guessed
-   one -- callers render the attribute unlinked. There is nothing sound to guess:
-   schema urls are versioned, so any built-in fallback would keep pointing at
-   whichever upstream it was written for, silently, for every dependency the map
-   does not cover. #}
+   Their url template comes from the `upstream_docs` text map, tried two ways:
+   first the exact, version-pinned schema url (`.../name/1.2.3`), then -- if
+   that misses -- the same url with its trailing version segment dropped
+   (`.../name`). The unversioned key is what survives a dependency bump without
+   `.weaver.toml` edits; keep the exact key too for a site that publishes
+   per-version docs.
+
+   A dependency missing from the map (under both keys) yields an empty url
+   rather than a guessed one -- callers render the attribute unlinked. There is
+   nothing sound to guess: schema urls are versioned, so any built-in fallback
+   would keep pointing at whichever upstream it was written for, silently, for
+   every dependency the map does not cover. #}
 {% macro attribute_doc_url(attribute) -%}
 {%- set ns = attribute.key | split_id | first | kebab_case -%}
 {%- if attribute.provenance and attribute.provenance.path -%}
 {{ params.registry_base_url }}/{{ ns }}/README.md#{{ attribute.key }}
 {%- else -%}
 {%- set schema_url = attribute.provenance.source if attribute.provenance else "" -%}
-{{ schema_url | map_text("upstream_docs", "") | replace('{namespace}', ns) }}
+{%- set url = schema_url | map_text("upstream_docs", "") -%}
+{%- if url == "" and schema_url != "" -%}
+{%- set unversioned_schema_url = schema_url | regex_replace("/[^/]+$", "") -%}
+{%- set url = unversioned_schema_url | map_text("upstream_docs", "") -%}
+{%- endif -%}
+{{ url | replace('{namespace}', ns) }}
 {%- endif -%}
 {%- endmacro %}
