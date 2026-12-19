@@ -76,6 +76,8 @@ Omit otherwise.
 
 A job run.
 
+**Type:** `myapp.job.run`
+
 **Span name:** MUST follow the overall [guidelines for span names](https://opentelemetry.io/docs/specs/otel/trace/api/#span).
 {queue}
 
@@ -279,6 +281,8 @@ Attributes describing a job.
 
 A batch job run.
 
+**Type:** `myapp.job.run`
+
 **Span name:** MUST follow the overall [guidelines for span names](https://opentelemetry.io/docs/specs/otel/trace/api/#span).
 {queue}
 
@@ -315,6 +319,8 @@ A batch job run.
 **Status:** ![Stable](https://img.shields.io/badge/-stable-lightgreen)
 
 A scheduled job run.
+
+**Type:** `myapp.job.run`
 
 **Span name:** MUST follow the overall [guidelines for span names](https://opentelemetry.io/docs/specs/otel/trace/api/#span).
 {queue}
