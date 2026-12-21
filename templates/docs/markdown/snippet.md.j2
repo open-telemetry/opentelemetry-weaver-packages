@@ -39,7 +39,7 @@
 
 {{ entity.all_attribute_table(entity_obj) | trim }}
 {% elif _name and _attrs -%}
-{%- set event = {"name": _name, "stability": _stability, "deprecated": _deprecated, "brief": _brief, "note": _note, "requirement_level": _requirement_level, "annotations": _annotations, "entity_associations": (entity_associations | default(none))} -%}
+{%- set event = {"id": _id, "name": _name, "stability": _stability, "deprecated": _deprecated, "brief": _brief, "note": _note, "requirement_level": _requirement_level, "annotations": _annotations, "entity_associations": (entity_associations | default(none))} -%}
 {{ ev.header(event) }}{{ at.generate(_attrs, none, "event." ~ (_id or _name)) }}
 {%- elif _id and _attrs -%}
 {%- set group = {"id": _id, "stability": _stability, "deprecated": _deprecated, "brief": _brief, "note": _note} -%}

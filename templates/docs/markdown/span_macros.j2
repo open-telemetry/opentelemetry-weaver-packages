@@ -11,6 +11,7 @@
    fields and are always emitted -- the general `note` must not restate them. #}
 {% macro header(span) -%}
 **Status:** {{ stability.badge(span) }}
+{{- links.refines_line(span.id, span.type, "spans.md") }}
 
 {{ span.brief | trim }}
 {%- if span.note %}

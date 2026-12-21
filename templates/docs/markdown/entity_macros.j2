@@ -90,6 +90,7 @@ SHOULD be associated with *{{ association_mode(entity_types) }} of* the followin
 {#- Header for snippets. -#}
 {% macro header(entity) -%}
 **Status:** {{ stability.badge(entity) | trim }}
+{{- links.refines_line(entity.id, entity.type, "entities.md") }}
 
 {{ entity.brief | trim }}
 {%- if entity.note %}
