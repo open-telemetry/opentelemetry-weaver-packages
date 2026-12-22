@@ -5,6 +5,8 @@
 <!-- generated with open-telemetry/opentelemetry-weaver-packages templates/docs/markdown/snippet.md.j2 -->
 <!-- prettier-ignore-start -->
 
+**Type:** `myapp.request`
+
 **Status:** ![Development](https://img.shields.io/badge/-development-blue)
 
 Span describing an application request to a server.

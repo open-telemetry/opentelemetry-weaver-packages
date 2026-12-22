@@ -9,11 +9,11 @@
 
 ## CI/CD Worker
 
+**Type:** `cicd.worker`
+
 **Status:** ![Development](https://img.shields.io/badge/-development-blue)
 
 A worker executing pipeline runs.
-
-**Type:** `cicd.worker`
 
 **Requirement Level:** `Recommended`
 

@@ -72,6 +72,8 @@ Omit otherwise.
 <!-- generated with open-telemetry/opentelemetry-weaver-packages templates/docs/markdown/snippet.md.j2 -->
 <!-- prettier-ignore-start -->
 
+**Type:** `myapp.job.run`
+
 **Status:** ![Stable](https://img.shields.io/badge/-stable-lightgreen)
 
 A job run.
@@ -109,11 +111,11 @@ A job run.
 <!-- generated with open-telemetry/opentelemetry-weaver-packages templates/docs/markdown/snippet.md.j2 -->
 <!-- prettier-ignore-start -->
 
+**Type:** `myapp.job.run`
+
 **Status:** ![Stable](https://img.shields.io/badge/-stable-lightgreen)
 
 A job run.
-
-**Type:** `myapp.job.run`
 
 **Requirement Level:** `Recommended`
 
@@ -275,8 +277,9 @@ Attributes describing a job.
 <!-- generated with open-telemetry/opentelemetry-weaver-packages templates/docs/markdown/snippet.md.j2 -->
 <!-- prettier-ignore-start -->
 
+**Extends:** [`myapp.job.run`](/myapp/spans.md#myappjobrun) span.
+
 **Status:** ![Stable](https://img.shields.io/badge/-stable-lightgreen)
-**Refines:** [`myapp.job.run`](/myapp/spans.md#myappjobrun)
 
 A batch job run.
 
@@ -313,8 +316,9 @@ A batch job run.
 <!-- generated with open-telemetry/opentelemetry-weaver-packages templates/docs/markdown/snippet.md.j2 -->
 <!-- prettier-ignore-start -->
 
+**Extends:** [`myapp.job.run`](/myapp/spans.md#myappjobrun) span.
+
 **Status:** ![Stable](https://img.shields.io/badge/-stable-lightgreen)
-**Refines:** [`myapp.job.run`](/myapp/spans.md#myappjobrun)
 
 A scheduled job run.
 
@@ -409,12 +413,11 @@ Emitted when a batch job run fails.
 <!-- generated with open-telemetry/opentelemetry-weaver-packages templates/docs/markdown/snippet.md.j2 -->
 <!-- prettier-ignore-start -->
 
+**Extends:** [`myapp.job.run`](/myapp/entities.md#myappjobrun) entity.
+
 **Status:** ![Stable](https://img.shields.io/badge/-stable-lightgreen)
-**Refines:** [`myapp.job.run`](/myapp/entities.md#myappjobrun)
 
 A batch job run entity.
-
-**Type:** `myapp.job.run`
 
 **Requirement Level:** `Recommended`
 

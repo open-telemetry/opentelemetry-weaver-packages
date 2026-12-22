@@ -89,16 +89,15 @@ SHOULD be associated with *{{ association_mode(entity_types) }} of* the followin
 
 {#- Header for snippets. -#}
 {% macro header(entity) -%}
+{{ links.type_line(entity.id, entity.type, "entities.md", "entity") }}
+
 **Status:** {{ stability.badge(entity) | trim }}
-{{- links.refines_line(entity.id, entity.type, "entities.md") }}
 
 {{ entity.brief | trim }}
 {%- if entity.note %}
 
 {{ entity.note | trim }}
 {%- endif %}
-
-**Type:** `{{ entity.type }}`
 
 **Requirement Level:** {{ requirement.signal_level(entity) }}
 {%- endmacro %}

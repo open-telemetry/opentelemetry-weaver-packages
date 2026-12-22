@@ -9,6 +9,15 @@ change. See [CONTRIBUTING.md](CONTRIBUTING.md#changelog) for details.
 
 ### Templates
 
+- `docs/markdown`: Render a span's type at the top of its doc body, the way
+  entities already show theirs (`**Type:** `myapp.request``). The type was
+  otherwise only visible in the page anchor. Moved the entity Type line to the
+  same position for consistency between the two. A refinement (`type`/`name`
+  equal to its base, not its own `id`) instead renders **Extends:** with a
+  link to the base signal's own section, so refinement pages don't show the
+  same unqualified type as their base with no indication they're a variant
+  (fixes https://github.com/open-telemetry/opentelemetry-weaver-packages/issues/110).
+
 - `docs/markdown`: Render a **Refines** link on span/metric/event/entity
   refinements (`span_refinements`, `metric_refinements`, `event_refinements`,
   `entity_refinements`), pointing back to the base signal's own page and

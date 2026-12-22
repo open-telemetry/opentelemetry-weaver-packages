@@ -72,6 +72,20 @@
 {%- endif %}
 {%- endmacro %}
 
+{# --- Type/Extends line ---
+   Spans and entities show their type up front, the same id used for the
+   page anchor. A refinement's `type`/`name` is the *base* signal's id (see
+   `refines_line` above), so showing it unqualified as "Type: X" would read
+   identically to the base signal itself -- no indication this is a variant.
+   `kind_word` is the noun to read naturally after the link ("span" / "entity"). #}
+{% macro type_line(id, base_id, filename, kind_word) -%}
+{%- if id and id != base_id -%}
+**Extends:** [`{{ base_id }}`]({{ signal_doc_url(base_id, filename) }}) {{ kind_word }}.
+{%- else -%}
+**Type:** `{{ base_id }}`
+{%- endif -%}
+{%- endmacro %}
+
 {# --- Attribute documentation URL ---
    Local attributes -- defined in this registry -- carry `provenance.path` (the
    model file they live in) and link to the attribute's row in its namespace

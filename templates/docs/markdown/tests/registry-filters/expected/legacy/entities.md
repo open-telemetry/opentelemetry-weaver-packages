@@ -11,11 +11,11 @@
 
 ### `legacy.device`
 
+**Type:** `legacy.device`
+
 **Status:** ![Deprecated](https://img.shields.io/badge/-deprecated-red) ![Development](https://img.shields.io/badge/-development-blue)<br>Legacy devices are no longer described.
 
 A legacy device.
-
-**Type:** `legacy.device`
 
 **Requirement Level:** `Recommended`
 

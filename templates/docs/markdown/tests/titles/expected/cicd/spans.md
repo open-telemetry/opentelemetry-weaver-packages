@@ -9,6 +9,8 @@
 
 ## CI/CD Pipeline Run
 
+**Type:** `cicd.pipeline.run`
+
 **Status:** ![Development](https://img.shields.io/badge/-development-blue)
 
 Span describing a pipeline run.

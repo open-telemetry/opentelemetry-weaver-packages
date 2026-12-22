@@ -9,6 +9,8 @@ Hand-written prose the generator must leave alone.
 <!-- generated with open-telemetry/opentelemetry-weaver-packages templates/docs/markdown/snippet.md.j2 -->
 <!-- prettier-ignore-start -->
 
+**Type:** `myapp.request`
+
 **Status:** ![Development](https://img.shields.io/badge/-development-blue)
 
 Span describing an application request to a server.
@@ -142,11 +144,11 @@ Emitted when an application session starts.
 <!-- generated with open-telemetry/opentelemetry-weaver-packages templates/docs/markdown/snippet.md.j2 -->
 <!-- prettier-ignore-start -->
 
+**Type:** `myapp.service`
+
 **Status:** ![Development](https://img.shields.io/badge/-development-blue)
 
 A deployed application service instance.
-
-**Type:** `myapp.service`
 
 **Requirement Level:** `Recommended`
 

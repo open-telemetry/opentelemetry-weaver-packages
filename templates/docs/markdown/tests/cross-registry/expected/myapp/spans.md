@@ -9,6 +9,8 @@
 
 ## `myapp.request`
 
+**Type:** `myapp.request`
+
 **Status:** ![Development](https://img.shields.io/badge/-development-blue)
 
 Span describing an application request to a server.

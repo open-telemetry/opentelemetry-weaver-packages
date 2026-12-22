@@ -13,6 +13,8 @@
 
 ## `myapp.multi`
 
+**Type:** `myapp.multi`
+
 **Status:** ![Development](https://img.shields.io/badge/-development-blue)
 
 Span with several templates, object and string form.
@@ -38,6 +40,8 @@ Span with several templates, object and string form.
 ---
 
 ## `myapp.multi_with_note`
+
+**Type:** `myapp.multi_with_note`
 
 **Status:** ![Development](https://img.shields.io/badge/-development-blue)
 
@@ -67,6 +71,8 @@ Instrumentations MAY use a lower-cardinality name.
 
 ## `myapp.note_only`
 
+**Type:** `myapp.note_only`
+
 **Status:** ![Development](https://img.shields.io/badge/-development-blue)
 
 Span with a note only.
@@ -90,6 +96,8 @@ Span with a note only.
 
 ## `myapp.single`
 
+**Type:** `myapp.single`
+
 **Status:** ![Development](https://img.shields.io/badge/-development-blue)
 
 Span with one string template.
@@ -112,6 +120,8 @@ Span with one string template.
 ---
 
 ## `myapp.single_with_note`
+
+**Type:** `myapp.single_with_note`
 
 **Status:** ![Development](https://img.shields.io/badge/-development-blue)
 
