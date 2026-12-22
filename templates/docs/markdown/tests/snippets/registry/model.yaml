@@ -168,3 +168,19 @@ attribute_groups:
     visibility: internal
     attributes:
       - ref: myapp.session.id
+span_refinements:
+  - id: myapp.request.batch
+    ref: myapp.request
+    brief: A batched application request.
+metric_refinements:
+  - id: myapp.request.duration.batch
+    ref: myapp.request.duration
+    brief: Duration of a batched application request.
+event_refinements:
+  - id: myapp.session.started.web
+    ref: myapp.session.started
+    brief: Emitted when a web application session starts.
+entity_refinements:
+  - id: myapp.service.worker
+    ref: myapp.service
+    brief: A background worker service instance.

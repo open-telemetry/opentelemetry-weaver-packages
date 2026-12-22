@@ -16,6 +16,10 @@ change. See [CONTRIBUTING.md](CONTRIBUTING.md#changelog) for details.
 
 ### Templates
 
+- `docs/markdown`: Add jq helpers for snippet markers: `span("<id>")`,
+  `metric("<id>")`, `event("<id>")`, `entity("<id>")`, `attribute_group("<id>")`
+  and `*_refinement("<id>")`. They fail when the id is not found. Requires
+  weaver 0.28.0 or later (was 0.25.0).
 - `docs/markdown`: Render spans, metrics and entities as `Opt-In` when they set
   `annotations.advisory.opt_in: true`. The legacy signal-level
   `requirement_level: opt_in`, removed in weaver

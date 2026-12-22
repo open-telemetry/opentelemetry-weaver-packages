@@ -5,7 +5,7 @@ Generates Markdown documentation for a semantic convention registry.
 Stability: Development
 Owners: @open-telemetry/weaver-package-maintainers
 
-> **Requires weaver 0.25.0 or later.**
+> **Requires weaver 0.28.0 or later.**
 
 ## Usage
 
@@ -52,21 +52,24 @@ your registry with imports and attribute references expanded into full
 definitions.
 
 The filter must resolve to a *single* object, and that object becomes the
-template context directly. Each entry under `.registry.spans`, `.metrics`,
-`.events`, `.entities` and `.attribute_groups` is already a whole definition from
-that schema, so selecting one is enough. `snippet.md.j2` then picks what to render by looking at
-which fields the object has, taking the first row that matches:
+template context directly. Use the built-in jq helpers from `jq/docs.jq` (each
+errors if nothing is found):
 
-| If the object has | You get | Example filter |
+| Helper | Looks up | Example |
 | --- | --- | --- |
-| `kind` | Span | `.registry.spans[] \| select(.type == "myapp.request")` |
-| `instrument` | Metric | `.registry.metrics[] \| select(.name == "myapp.request.duration")` |
-| `identity` or `description` | Entity | `.registry.entities[] \| select(.type == "myapp.service")` |
-| `name` and `attributes` | Event | `.registry.events[] \| select(.name == "myapp.session.started")` |
-| `id` and `attributes` | Public attribute group | `.registry.attribute_groups[] \| select(.id == "myapp.error")` |
+| `span("<type>")` | `.registry.spans` (`.type`) | `<!-- weaver span("myapp.request") -->` |
+| `metric("<name>")` | `.registry.metrics` (`.name`) | `<!-- weaver metric("myapp.request.duration") -->` |
+| `event("<name>")` | `.registry.events` (`.name`) | `<!-- weaver event("myapp.session.started") -->` |
+| `entity("<type>")` | `.registry.entities` (`.type`) | `<!-- weaver entity("myapp.service") -->` |
+| `attribute_group("<id>")` | `.registry.attribute_groups` (`.id`) | `<!-- weaver attribute_group("myapp.error") -->` |
+| `span_refinement("<id>")` | `.refinements.spans` (`.id`) | `<!-- weaver span_refinement("myapp.request.batch") -->` |
+| `metric_refinement("<id>")` | `.refinements.metrics` (`.id`) | `<!-- weaver metric_refinement("myapp.request.duration.batch") -->` |
+| `event_refinement("<id>")` | `.refinements.events` (`.id`) | `<!-- weaver event_refinement("myapp.session.started.web") -->` |
+| `entity_refinement("<id>")` | `.refinements.entities` (`.id`) | `<!-- weaver entity_refinement("myapp.service.worker") -->` |
 
-An object matching no row renders as empty. Attribute groups are snippet-only - the generated registry does not
-give them pages of their own.
+`*_refinement` helpers skip the base signal, which weaver also lists under `.refinements`.
+
+Raw jq expressions over `.registry.*` / `.refinements.*` also work. `snippet.md.j2` picks what to render by looking at which fields the object has (`kind` -> span, `instrument` -> metric, `identity`/`description` -> entity, `name`+`attributes` -> event, `id`+`attributes` -> attribute group). An object matching no row renders as empty. Attribute groups are snippet-only - the generated registry does not give them pages of their own.
 
 ## Configuration
 
