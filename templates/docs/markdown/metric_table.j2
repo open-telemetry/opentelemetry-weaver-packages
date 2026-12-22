@@ -11,10 +11,13 @@
    `notes` (shared with attribute_table) to keep footnote numbers unique. #}
 {% macro generate(group, shared_notes=none) %}{% if shared_notes %}{{ table(group, shared_notes) }}{% else %}{{ table(group, notes) }}{% endif %}{% endmacro %}
 
-{% macro table(group, notes) %}{{ notes.scope("metric." ~ (group.id or group.name)) }}| Name | Instrument Type | Unit (UCUM) | Description | Stability | Entity Associations |
+{% macro table(group, notes) %}{%- set refines = links.refines_line(group.id, group.name, "metrics.md", "metric") | trim -%}
+{%- if refines %}{{ refines }}
+
+{% endif -%}
+{{ notes.scope("metric." ~ (group.id or group.name)) }}| Name | Instrument Type | Unit (UCUM) | Description | Stability | Entity Associations |
 | -------- | --------------- | ----------- | -------------- | --------- | ------ |
 | `{{ group.name }}` | {{ metrics.instrument(group.instrument) | trim }} | `{{ group.unit }}` | {{ cell.render(group.brief) }}{{ notes.add({"note": group.note}) }} | {{ stability.badge(group) | trim }} | {{ entities.associations_cell(group.entity_associations, notes) }} |
-{{- links.refines_line(group.id, group.name, "metrics.md") }}
 
 **Requirement Level:** {{ requirement.signal_level(group) }}
 {{ notes.render() }}{% endmacro %}

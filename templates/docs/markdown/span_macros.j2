@@ -10,8 +10,12 @@
    after any templates. The span-name/kind/status lines come from structured
    fields and are always emitted -- the general `note` must not restate them. #}
 {% macro header(span) -%}
+{%- set extends = links.refines_line(span.id, span.type, "spans.md", "span") | trim -%}
+{%- if extends %}
+{{ extends }}
+
+{% endif -%}
 **Status:** {{ stability.badge(span) }}
-{{- links.refines_line(span.id, span.type, "spans.md") }}
 
 {{ span.brief | trim }}
 {%- if span.note %}
