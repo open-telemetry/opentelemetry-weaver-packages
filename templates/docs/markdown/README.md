@@ -57,10 +57,10 @@ errors if nothing is found):
 
 | Helper | Looks up | Example |
 | --- | --- | --- |
-| `span("<id>")` | `.registry.spans` (`.type`) | `<!-- weaver span("myapp.request") -->` |
-| `metric("<id>")` | `.registry.metrics` (`.name`) | `<!-- weaver metric("myapp.request.duration") -->` |
-| `event("<id>")` | `.registry.events` (`.name`) | `<!-- weaver event("myapp.session.started") -->` |
-| `entity("<id>")` | `.registry.entities` (`.type`) | `<!-- weaver entity("myapp.service") -->` |
+| `span("<type>")` | `.registry.spans` (`.type`) | `<!-- weaver span("myapp.request") -->` |
+| `metric("<name>")` | `.registry.metrics` (`.name`) | `<!-- weaver metric("myapp.request.duration") -->` |
+| `event("<name>")` | `.registry.events` (`.name`) | `<!-- weaver event("myapp.session.started") -->` |
+| `entity("<type>")` | `.registry.entities` (`.type`) | `<!-- weaver entity("myapp.service") -->` |
 | `attribute_group("<id>")` | `.registry.attribute_groups` (`.id`) | `<!-- weaver attribute_group("myapp.error") -->` |
 | `span_refinement("<id>")` | `.refinements.spans` (`.id`) | `<!-- weaver span_refinement("myapp.request.batch") -->` |
 | `metric_refinement("<id>")` | `.refinements.metrics` (`.id`) | `<!-- weaver metric_refinement("myapp.request.duration.batch") -->` |
