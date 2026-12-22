@@ -355,10 +355,11 @@ A scheduled job run.
 <!-- generated with open-telemetry/opentelemetry-weaver-packages templates/docs/markdown/snippet.md.j2 -->
 <!-- prettier-ignore-start -->
 
+**Extends:** [`myapp.job.duration`](/myapp/metrics.md#myappjobduration) metric.
+
 | Name | Instrument Type | Unit (UCUM) | Description | Stability | Entity Associations |
 | -------- | --------------- | ----------- | -------------- | --------- | ------ |
 | `myapp.job.duration` | Histogram | `s` | Duration of a batch job run. [[1]](#metric.myapp.job.duration.batch-note-1) | ![Stable](https://img.shields.io/badge/-stable-lightgreen) |  |
-**Refines:** [`myapp.job.duration`](/myapp/metrics.md#myappjobduration)
 
 **Requirement Level:** `Recommended`
 
@@ -389,8 +390,10 @@ A scheduled job run.
 <!-- generated with open-telemetry/opentelemetry-weaver-packages templates/docs/markdown/snippet.md.j2 -->
 <!-- prettier-ignore-start -->
 
+
+**Extends:** [`myapp.job.failed`](/myapp/events.md#myappjobfailed) event.
+
 **Status:** ![Stable](https://img.shields.io/badge/-stable-lightgreen)
-**Refines:** [`myapp.job.failed`](/myapp/events.md#myappjobfailed)
 
 **Event name:** MUST be `myapp.job.failed`.
 

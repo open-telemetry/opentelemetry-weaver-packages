@@ -66,9 +66,9 @@
    The base signal itself has no `id` at all -- only `type`/`name`. So
    `id` set and different from `base_id` is exactly "this is a refinement";
    that's the only signal to render anything, and what to link to. #}
-{% macro refines_line(id, base_id, filename) -%}
+{% macro refines_line(id, base_id, filename, kind_word) -%}
 {%- if id and id != base_id %}
-**Refines:** [`{{ base_id }}`]({{ signal_doc_url(base_id, filename) }})
+**Extends:** [`{{ base_id }}`]({{ signal_doc_url(base_id, filename) }}) {{ kind_word }}.
 {%- endif %}
 {%- endmacro %}
 

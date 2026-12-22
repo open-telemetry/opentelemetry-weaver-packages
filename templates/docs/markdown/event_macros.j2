@@ -3,8 +3,12 @@
 {% import 'entity_macros.j2' as entities %}
 {% import 'links.j2' as links %}
 {% macro header(event) -%}
+{%- set refines = links.refines_line(event.id, event.name, "events.md", "event") | trim -%}
+{%- if refines %}
+{{ refines }}
+
+{% endif -%}
 **Status:** {{ stability.badge(event) }}
-{{- links.refines_line(event.id, event.name, "events.md") }}
 
 **Event name:** MUST be `{{ event.name }}`.
 
