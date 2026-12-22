@@ -1,3 +1,5 @@
 name: upstream-a
-schema_url: https://example.com/schemas/upstream-a/1.0.0
+# Differs from the pin in ../registry/manifest.yaml (1.0.0): `upstream_docs`
+# is keyed by the url declared here.
+schema_url: https://example.com/schemas/upstream-a/2.0.0
 stability: stable

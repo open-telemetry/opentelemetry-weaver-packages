@@ -13,6 +13,9 @@ change. See [CONTRIBUTING.md](CONTRIBUTING.md#changelog) for details.
   `metric("<id>")`, `event("<id>")`, `entity("<id>")`, `attribute_group("<id>")`
   and `*_refinement("<id>")`. They fail when the id is not found. Requires
   weaver 0.28.0 or later (was 0.25.0).
+- `docs/markdown`: Document that `upstream_docs` is keyed by the schema url a
+  dependency declares in its own manifest, not the one in `dependencies`.
+  ([#129](https://github.com/open-telemetry/opentelemetry-weaver-packages/pull/129))
 - `docs/markdown`: Render spans, metrics and entities as `Opt-In` when they set
   `annotations.advisory.opt_in: true`. The legacy signal-level
   `requirement_level: opt_in`, removed in weaver

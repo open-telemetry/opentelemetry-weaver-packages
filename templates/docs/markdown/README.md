@@ -125,8 +125,9 @@ Links between generated pages come from params:
 #### Upstream docs
 
 Where a *dependency's* attributes are documented is the `upstream_docs` text
-map, keyed by the `schema_url` you declared for that dependency. Values are url
-templates with `{namespace}` substituted:
+map, keyed by the schema url the dependency declares in its own manifest. This
+can differ from the `schema_url` in your `dependencies` entry, so check the
+dependency's manifest. Values are url templates with `{namespace}` substituted:
 
 ```toml
 [template.text_maps.upstream_docs]
@@ -136,9 +137,8 @@ templates with `{namespace}` substituted:
 
 Like the title settings below this goes in your `.weaver.toml`, not `--param`.
 
-Attributes from a dependency you don't list render
-unlinked - the docs say the attribute is there without claiming to know where it
-is documented. 
+Attributes from a dependency you don't list render unlinked - the docs say the
+attribute is there without claiming to know where it is documented.
 
 ### Section headings in registry
 
