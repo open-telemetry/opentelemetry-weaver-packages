@@ -10,13 +10,6 @@ is_opt_in(level) if {
     level.opt_in
 }
 
-# Set of policy exceptions declared on a signal via
-# `annotations.stability.policy_exceptions`. This mirrors the mechanism used by
-# the naming_conventions package (`annotations.naming_conventions.policy_exceptions`):
-# each check package reads exceptions from its own annotation namespace, and the
-# exception keys are the finding ids with the leading `stability_` prefix dropped.
-stability_policy_exceptions(signal) := {policy | some policy in signal.annotations.stability.policy_exceptions}
-
 # Ranking of stability levels. Higher number == more stable.
 stability_rank := {
     "development": 1,
@@ -100,9 +93,6 @@ signal_attribute contains item if {
 # development attribute.
 deny contains finding if {
     some item in signal_attribute
-
-    exception_key := sprintf("%s_lower_stability_attribute", [item.signal_type])
-    not stability_policy_exceptions(item.signal)[exception_key]
 
     attr := item.attr
     not is_opt_in(attr.requirement_level)

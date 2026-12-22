@@ -7,6 +7,13 @@ change. See [CONTRIBUTING.md](CONTRIBUTING.md#changelog) for details.
 
 ## Unreleased
 
+### Policies
+
+- Remove `policy_exceptions` annotation support from `backwards-compatibility`,
+  `stability` and `naming_conventions`. Use `policy.finding_filters` in
+  `.weaver.toml` instead.
+  ([#82](https://github.com/open-telemetry/opentelemetry-weaver-packages/issues/82))
+
 ### Templates
 
 - `docs/markdown`: Render spans, metrics and entities as `Opt-In` when they set

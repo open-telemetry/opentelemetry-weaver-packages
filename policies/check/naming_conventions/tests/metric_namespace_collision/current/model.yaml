@@ -15,10 +15,6 @@ metrics:
     stability: stable
     instrument: counter
     unit: '1'
-    annotations:
-      naming_conventions:
-        policy_exceptions:
-          - metric_namespace_collision
   - name: hw.battery
     brief: A colliding metric.
     stability: stable

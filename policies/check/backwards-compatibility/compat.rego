@@ -18,16 +18,6 @@ registry_span_types := { span.type | some span in input.registry.spans }
 registry_attribute_group_ids := { group.id | some group in input.registry.attribute_groups }
 
 
-compatibility_policy_exceptions(signal) := {policy | some policy in signal.annotations.compatibility.policy_exceptions}
-
-removal_suppressed(signal_type, signal_name, exception_key) if {
-    collection := {"span": "spans", "metric": "metrics", "event": "events", "entity": "entities"}[signal_type]
-    some refinement in input.refinements[collection]
-    # V1 IDs can retain the signal prefix when converted to refinements.
-    refinement.id in {signal_name, sprintf("%s.%s", [signal_type, signal_name])}
-    compatibility_policy_exceptions(refinement)[exception_key]
-}
-
 # Rules we enforce:
 # - Attributes
 #   - [x] Attributes cannot be removed
@@ -289,7 +279,6 @@ deny contains finding if {
 
     # Enforce the policy
     not registry_metric_names[metric.name]
-    not removal_suppressed("metric", metric.name, "metric_missing")
     # Generate human readable error.
     finding := {
         "id": "compatibility_metric_missing",
@@ -461,7 +450,6 @@ deny contains finding if {
 
     # Enforce the policy
     not registry_entity_types[entity.type]
-    not removal_suppressed("entity", entity.type, "entity_missing")
 
     # Generate human readable error.
     finding := {
@@ -587,7 +575,6 @@ deny contains finding if {
     some event in data.registry.events
     # Enforce the policy
     not registry_event_names[event.name]
-    not removal_suppressed("event", event.name, "event_missing")
 
     # Generate human readable error.
     finding := {
@@ -672,7 +659,6 @@ deny contains finding if {
 
     # Enforce the policy
     not registry_span_types[span.type]
-    not removal_suppressed("span", span.type, "span_missing")
 
     # Generate human readable error.
     finding := {

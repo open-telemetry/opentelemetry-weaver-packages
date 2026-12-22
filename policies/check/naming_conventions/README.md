@@ -32,31 +32,15 @@ This package enforces naming and structural rules for OpenTelemetry semantic con
 
 ## Handling Naming Exceptions
 
-It is possible that exceptions to naming rules are needed. In this event, we support using `annotations` to supress
-naming enforcement.
+Suppress findings with `policy.finding_filters` in `.weaver.toml`:
 
-Example:
-
-```yaml
-metrics:
-  - name: hw.battery.charge
-    brief: A colliding metric.
-    stability: stable
-    instrument: counter
-    unit: "1"
-    annotations:
-      # Defines controls for naming_conventions policies
-      naming_conventions:
-        policy_exceptions:
-          # I should document why this exception is allowed.
-          - metric_namespace_collision
+```toml
+# Document why this exception is allowed.
+[[policy.finding_filters]]
+exclude = ["naming_convention_metric_namespace_collision"]
+signal_type = "metric"
+signal_names = ["hw.battery.charge"]
 ```
-
-All exceptions should be defined in the `naming_conventions.policy_exceptions` annotation for the signal causing the violation.
-
-Supported policy_exception strings:
-
-- `metric_namespace_collision`: For metrics which have namespace conflicts.
 
 The `attribute_constant_collision` policy violation can be resolved by letting code generation drop the conflciting attribute via the `code_generation` annotation, for example:
 
