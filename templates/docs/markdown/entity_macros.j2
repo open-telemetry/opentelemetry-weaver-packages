@@ -8,9 +8,11 @@
 {% import 'examples_macros.j2' as examples %}
 {% import 'links.j2' as links %}
 
-{#- Entities live at `{registry_base_url}/{namespace}/entities.md`, anchored per entity id. -#}
+{#- Entities live at `{registry_base_url}/{namespace}/entities.md`, anchored per entity id.
+   Delegates to `links.signal_doc_url` -- same URL shape as every other signal kind,
+   kept as its own name only because callers elsewhere still refer to it this way. -#}
 {% macro registry_url(id) -%}
-{{ params.registry_base_url }}/{{ id | split_id | list | first | kebab_case }}/entities.md#{{ links.signal_anchor(id) }}
+{{ links.signal_doc_url(id, "entities.md") }}
 {%- endmacro %}
 
 {#- One entity in an association. Since weaver 0.26 it is `{type, provenance}`
@@ -89,9 +91,9 @@ SHOULD be associated with *{{ association_mode(entity_types) }} of* the followin
 
 {#- Header for snippets. -#}
 {% macro header(entity) -%}
-{%- set extends = links.refines_line(entity.id, entity.type, "entities.md", "entity") | trim -%}
-{%- if extends %}
-{{ extends }}
+{%- set identity = links.identity_line(entity.id, entity.type, "entities.md", "entity", true, (entity.base_is_local if entity.base_is_local is defined else true)) | trim -%}
+{%- if identity %}
+{{ identity }}
 
 {% endif -%}
 **Status:** {{ stability.badge(entity) | trim }}
@@ -101,8 +103,6 @@ SHOULD be associated with *{{ association_mode(entity_types) }} of* the followin
 
 {{ entity.note | trim }}
 {%- endif %}
-
-**Type:** `{{ entity.type }}`
 
 **Requirement Level:** {{ requirement.signal_level(entity) }}
 {%- endmacro %}

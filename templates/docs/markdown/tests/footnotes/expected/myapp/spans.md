@@ -9,6 +9,8 @@
 
 ## `myapp.job.run`
 
+**Type:** `myapp.job.run`
+
 **Status:** ![Stable](https://img.shields.io/badge/-stable-lightgreen)
 
 A job run.

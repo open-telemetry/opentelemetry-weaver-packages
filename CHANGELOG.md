@@ -16,6 +16,15 @@ change. See [CONTRIBUTING.md](CONTRIBUTING.md#changelog) for details.
   it refines (fixes https://github.com/open-telemetry/opentelemetry-weaver-packages/issues/113).
   Fixed along the way: the `event` snippet template dropped the refinement's
   `id` entirely, so an event refinement rendered as if it were the base event.
+  One shared `links.identity_line` macro now renders the Type/Refines line for
+  all four signal kinds (previously two near-duplicate macros existed on
+  separate PRs, each repeating the base id alongside its own line).
+  `entity_macros.registry_url` now delegates to `links.signal_doc_url` instead
+  of duplicating its logic. A refinement whose base signal is defined in a
+  dependency (not this registry) renders unlinked rather than with a broken
+  same-registry link, mirroring `entity_macros.entity_link`'s existing
+  upstream-unlinked handling for entity associations
+  (see `tests/cross-registry`).
 - `docs/markdown`: Render spans, metrics and entities as `Opt-In` when they set
   `annotations.advisory.opt_in: true`. The legacy signal-level
   `requirement_level: opt_in`, removed in weaver

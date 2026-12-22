@@ -3,7 +3,7 @@
 {% import 'entity_macros.j2' as entities %}
 {% import 'links.j2' as links %}
 {% macro header(event) -%}
-{%- set refines = links.refines_line(event.id, event.name, "events.md", "event") | trim -%}
+{%- set refines = links.identity_line(event.id, event.name, "events.md", "event", false, (event.base_is_local if event.base_is_local is defined else true)) | trim -%}
 {%- if refines %}
 {{ refines }}
 

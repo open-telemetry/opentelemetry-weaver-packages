@@ -9,13 +9,13 @@
 
 ## `myapp.service`
 
+**Type:** `myapp.service`
+
 **Status:** ![Stable](https://img.shields.io/badge/-stable-lightgreen)
 
 A deployed service instance.
 
 Identified by a stable id that survives restarts.
-
-**Type:** `myapp.service`
 
 **Requirement Level:** `Recommended`
 
@@ -58,11 +58,11 @@ Identified by a stable id that survives restarts.
 
 ### `myapp.legacy.service`
 
+**Type:** `myapp.legacy.service`
+
 **Status:** ![Deprecated](https://img.shields.io/badge/-deprecated-red) ![Stable](https://img.shields.io/badge/-stable-lightgreen)<br>Renamed to `myapp.service`.
 
 A deployed legacy service instance.
-
-**Type:** `myapp.legacy.service`
 
 **Requirement Level:** `Recommended`
 
@@ -78,11 +78,11 @@ A deployed legacy service instance.
 
 ### `myapp.worker`
 
+**Type:** `myapp.worker`
+
 **Status:** ![Deprecated](https://img.shields.io/badge/-deprecated-red) ![Stable](https://img.shields.io/badge/-stable-lightgreen)<br>Workers are no longer modeled as a separate entity.
 
 A background worker process.
-
-**Type:** `myapp.worker`
 
 **Requirement Level:** `Recommended`
 

@@ -60,15 +60,37 @@
 {{ params.registry_base_url }}/{{ id | split_id | list | first | kebab_case }}/{{ filename }}#{{ signal_anchor(id) }}
 {%- endmacro %}
 
-{# --- Refinement link ---
-   A refinement's resolved object carries both its own `id` (unique to the
-   refinement) and the base signal's `type`/`name` (unchanged from the base).
-   The base signal itself has no `id` at all -- only `type`/`name`. So
-   `id` set and different from `base_id` is exactly "this is a refinement";
-   that's the only signal to render anything, and what to link to. #}
-{% macro refines_line(id, base_id, filename, kind_word) -%}
+{# --- Signal identity line ---
+   One line, same spot, for every signal kind (span/metric/event/entity),
+   covering both cases a reader needs to place a signal:
+
+   * Base signal (not a refinement): show its own type/name, e.g.
+     `**Type:** \`myapp.request\`` for spans/entities. Metrics and events
+     already show their name elsewhere (table row / "Event name: MUST be"),
+     so they render nothing here -- repeating it would just duplicate what's
+     already on the line above or below.
+   * Refinement (`id` set, different from `base_id`): show what it refines
+     instead, linked to the base's own page -- for every kind, since a
+     refinement's own name/type is the inherited base id, not its own.
+
+   `base_is_local` tells us whether the base signal is defined in this
+   registry or a dependency's -- a per-namespace page only has pages for
+   its own registry's signals, so a base from a dependency has no local URL
+   to link to (mirrors `entity_macros.entity_link`'s upstream-unlinked
+   case). Defaults to `true`: a bare snippet query (`.refinements.spans[] |
+   select(...)`) has no view of the whole registry to compute this itself,
+   so it renders linked like every snippet written before this param
+   existed; a query with root access can opt in, see
+   `snippet.md.j2`/`tests/cross-registry`. #}
+{% macro identity_line(id, base_id, filename, kind_word, show_base_type=false, base_is_local=true) -%}
 {%- if id and id != base_id %}
-**Extends:** [`{{ base_id }}`]({{ signal_doc_url(base_id, filename) }}) {{ kind_word }}.
+{%- if base_is_local %}
+**Refines:** [`{{ base_id }}`]({{ signal_doc_url(base_id, filename) }}) {{ kind_word }}.
+{%- else %}
+**Refines:** `{{ base_id }}` {{ kind_word }}.
+{%- endif %}
+{%- elif show_base_type %}
+**Type:** `{{ base_id }}`
 {%- endif %}
 {%- endmacro %}
 

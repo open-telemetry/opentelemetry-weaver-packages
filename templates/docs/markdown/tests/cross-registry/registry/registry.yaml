@@ -17,3 +17,7 @@ spans:
         requirement_level: recommended
       - ref: server.address
         requirement_level: required
+span_refinements:
+  - id: myapp.request.upstream_extension
+    ref: http.client
+    brief: My app's refinement of an upstream HTTP client span.

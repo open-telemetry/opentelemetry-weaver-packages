@@ -72,6 +72,9 @@ Omit otherwise.
 <!-- generated with open-telemetry/opentelemetry-weaver-packages templates/docs/markdown/snippet.md.j2 -->
 <!-- prettier-ignore-start -->
 
+
+**Type:** `myapp.job.run`
+
 **Status:** ![Stable](https://img.shields.io/badge/-stable-lightgreen)
 
 A job run.
@@ -109,11 +112,11 @@ A job run.
 <!-- generated with open-telemetry/opentelemetry-weaver-packages templates/docs/markdown/snippet.md.j2 -->
 <!-- prettier-ignore-start -->
 
+**Type:** `myapp.job.run`
+
 **Status:** ![Stable](https://img.shields.io/badge/-stable-lightgreen)
 
 A job run.
-
-**Type:** `myapp.job.run`
 
 **Requirement Level:** `Recommended`
 
@@ -276,7 +279,7 @@ Attributes describing a job.
 <!-- prettier-ignore-start -->
 
 
-**Extends:** [`myapp.job.run`](/myapp/spans.md#myappjobrun) span.
+**Refines:** [`myapp.job.run`](/myapp/spans.md#myappjobrun) span.
 
 **Status:** ![Stable](https://img.shields.io/badge/-stable-lightgreen)
 
@@ -316,7 +319,7 @@ A batch job run.
 <!-- prettier-ignore-start -->
 
 
-**Extends:** [`myapp.job.run`](/myapp/spans.md#myappjobrun) span.
+**Refines:** [`myapp.job.run`](/myapp/spans.md#myappjobrun) span.
 
 **Status:** ![Stable](https://img.shields.io/badge/-stable-lightgreen)
 
@@ -355,7 +358,7 @@ A scheduled job run.
 <!-- generated with open-telemetry/opentelemetry-weaver-packages templates/docs/markdown/snippet.md.j2 -->
 <!-- prettier-ignore-start -->
 
-**Extends:** [`myapp.job.duration`](/myapp/metrics.md#myappjobduration) metric.
+**Refines:** [`myapp.job.duration`](/myapp/metrics.md#myappjobduration) metric.
 
 | Name | Instrument Type | Unit (UCUM) | Description | Stability | Entity Associations |
 | -------- | --------------- | ----------- | -------------- | --------- | ------ |
@@ -391,7 +394,7 @@ A scheduled job run.
 <!-- prettier-ignore-start -->
 
 
-**Extends:** [`myapp.job.failed`](/myapp/events.md#myappjobfailed) event.
+**Refines:** [`myapp.job.failed`](/myapp/events.md#myappjobfailed) event.
 
 **Status:** ![Stable](https://img.shields.io/badge/-stable-lightgreen)
 
@@ -416,13 +419,11 @@ Emitted when a batch job run fails.
 <!-- generated with open-telemetry/opentelemetry-weaver-packages templates/docs/markdown/snippet.md.j2 -->
 <!-- prettier-ignore-start -->
 
-**Extends:** [`myapp.job.run`](/myapp/entities.md#myappjobrun) entity.
+**Refines:** [`myapp.job.run`](/myapp/entities.md#myappjobrun) entity.
 
 **Status:** ![Stable](https://img.shields.io/badge/-stable-lightgreen)
 
 A batch job run entity.
-
-**Type:** `myapp.job.run`
 
 **Requirement Level:** `Recommended`
 

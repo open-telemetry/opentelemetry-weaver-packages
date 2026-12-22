@@ -10,6 +10,8 @@
 
 ## `myapp.job`
 
+**Type:** `myapp.job`
+
 **Status:** ![Stable](https://img.shields.io/badge/-stable-lightgreen)
 
 A background job run by the service.
@@ -35,6 +37,8 @@ A background job run by the service.
 ---
 
 ## `myapp.request`
+
+**Type:** `myapp.request`
 
 **Status:** ![Stable](https://img.shields.io/badge/-stable-lightgreen)
 

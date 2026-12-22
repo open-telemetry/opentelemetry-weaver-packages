@@ -10,7 +10,8 @@
    after any templates. The span-name/kind/status lines come from structured
    fields and are always emitted -- the general `note` must not restate them. #}
 {% macro header(span) -%}
-{%- set extends = links.refines_line(span.id, span.type, "spans.md", "span") | trim -%}
+{%- set local = span.base_is_local if span.base_is_local is defined else true -%}
+{%- set extends = links.identity_line(span.id, span.type, "spans.md", "span", true, local) | trim -%}
 {%- if extends %}
 {{ extends }}
 

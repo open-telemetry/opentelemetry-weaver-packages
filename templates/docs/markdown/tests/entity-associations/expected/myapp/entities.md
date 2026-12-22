@@ -10,11 +10,11 @@
 
 ## `myapp.host`
 
+**Type:** `myapp.host`
+
 **Status:** ![Stable](https://img.shields.io/badge/-stable-lightgreen)
 
 A host running the service.
-
-**Type:** `myapp.host`
 
 **Requirement Level:** `Recommended`
 
@@ -28,11 +28,11 @@ A host running the service.
 
 ## `myapp.service`
 
+**Type:** `myapp.service`
+
 **Status:** ![Stable](https://img.shields.io/badge/-stable-lightgreen)
 
 A deployed service.
-
-**Type:** `myapp.service`
 
 **Requirement Level:** `Recommended`
 

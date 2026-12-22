@@ -11,7 +11,7 @@
    `notes` (shared with attribute_table) to keep footnote numbers unique. #}
 {% macro generate(group, shared_notes=none) %}{% if shared_notes %}{{ table(group, shared_notes) }}{% else %}{{ table(group, notes) }}{% endif %}{% endmacro %}
 
-{% macro table(group, notes) %}{%- set refines = links.refines_line(group.id, group.name, "metrics.md", "metric") | trim -%}
+{% macro table(group, notes) %}{%- set refines = links.identity_line(group.id, group.name, "metrics.md", "metric", false, (group.base_is_local if group.base_is_local is defined else true)) | trim -%}
 {%- if refines %}{{ refines }}
 
 {% endif -%}

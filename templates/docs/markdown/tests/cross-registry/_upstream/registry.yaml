@@ -5,3 +5,13 @@ attributes:
     stability: stable
     brief: Server domain name or IP address.
     examples: ["example.com", "10.1.2.80"]
+spans:
+  - type: http.client
+    kind: client
+    name:
+      note: TBD
+    stability: stable
+    brief: An HTTP client span.
+    attributes:
+      - ref: server.address
+        requirement_level: required

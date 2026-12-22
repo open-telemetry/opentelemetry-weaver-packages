@@ -9,6 +9,8 @@
 
 ## `myapp.query`
 
+**Type:** `myapp.query`
+
 **Status:** ![Development](https://img.shields.io/badge/-development-blue)
 
 Span describing an application query to a database.
