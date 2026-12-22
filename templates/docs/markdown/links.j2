@@ -58,8 +58,12 @@
    (provenance is either null or `{source: <schema_url>}`); they link to that
    dependency's own docs.
 
-   Their url template comes from the `upstream_docs` text map, keyed by the
-   dependency's schema url. One dependency or ten, it is the same lookup.
+   `provenance.source` is the schema url the *dependency* declares for itself,
+   in its own manifest -- not necessarily the schema url your own manifest's
+   `dependencies` entry names for it. Their url template comes from the
+   `upstream_docs` text map, keyed by the schema url the dependency declares
+   in its own manifest, not the `dependencies` pin. One dependency or ten, it
+   is the same lookup.
 
    A dependency missing from the map yields an empty url rather than a guessed
    one -- callers render the attribute unlinked. There is nothing sound to guess:
