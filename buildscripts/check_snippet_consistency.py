@@ -47,7 +47,7 @@ FILTER = re.compile(
     r'\.(?P<section>registry|refinements)\.(?P<collection>\w+)\[\]\s*\|\s*select\(\.\w+\s*==\s*"(?P<id>[^"]+)"\)'
 )
 HELPER = re.compile(
-    r'^(?P<helper>span|metric|event|entity|attribute_group)(?P<refinement>_refinement)?\("(?P<id>[^"]+)"\)$'
+    r'^(?P<helper>span|metric|event|entity|attribute_group)(?P<refinement>_refinement)?\(\s*"(?P<id>[^"]+)"\s*\)$'
 )
 
 
