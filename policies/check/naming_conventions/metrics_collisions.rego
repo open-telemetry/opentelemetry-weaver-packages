@@ -14,10 +14,6 @@ deny contains finding if {
     other_name := other_metric.name
     not other_metric.deprecated
 
-    # Allow exceptions on annotations from either metric.
-    exceptions := { policy | some policy in metric.annotations.naming_conventions.policy_exceptions } | { policy | some policy in other_metric.annotations.naming_conventions.policy_exceptions }
-    not exceptions["metric_namespace_collision"]
-
     name != other_name
     startswith(other_name, prefix)
 

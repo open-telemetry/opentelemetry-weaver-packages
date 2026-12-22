@@ -1,0 +1,4 @@
+[[policy.finding_filters]]
+exclude = ["stability_metric_lower_stability_attribute"]
+signal_type = "metric"
+signal_names = ["stable.metric"]

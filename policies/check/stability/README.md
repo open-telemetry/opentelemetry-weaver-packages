@@ -46,19 +46,11 @@ This package enforces stability restrictions for OpenTelemetry semantic-conventi
 
 ### Exceptions
 
-A signal can opt out of the stability-ordering check via annotations, using the
-same `policy_exceptions` mechanism as the `naming_conventions` package. The
-exception key is the finding id with the leading `stability_` prefix dropped:
+Suppress findings with `policy.finding_filters` in `.weaver.toml`:
 
-```yaml
-metrics:
-  - name: my.metric
-    stability: stable
-    annotations:
-      stability:
-        policy_exceptions:
-          - metric_lower_stability_attribute
-    attributes:
-      - ref: some.experimental.attr
-        requirement_level: required
+```toml
+[[policy.finding_filters]]
+exclude = ["stability_metric_lower_stability_attribute"]
+signal_type = "metric"
+signal_names = ["my.metric"]
 ```
