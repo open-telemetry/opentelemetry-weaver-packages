@@ -31,3 +31,23 @@ Hand-written prose the generator must leave alone.
 
 <!-- weaver attribute_group("myapp.error") -->
 <!-- endweaver -->
+
+## Batch request span refinement
+
+<!-- weaver span_refinement("myapp.request.batch") -->
+<!-- endweaver -->
+
+## Batch request duration metric refinement
+
+<!-- weaver metric_refinement("myapp.request.duration.batch") -->
+<!-- endweaver -->
+
+## Web session started event refinement
+
+<!-- weaver event_refinement("myapp.session.started.web") -->
+<!-- endweaver -->
+
+## Worker service entity refinement
+
+<!-- weaver entity_refinement("myapp.service.worker") -->
+<!-- endweaver -->
