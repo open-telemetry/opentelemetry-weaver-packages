@@ -89,6 +89,11 @@ SHOULD be associated with *{{ association_mode(entity_types) }} of* the followin
 
 {#- Header for snippets. -#}
 {% macro header(entity) -%}
+{%- set extends = links.refines_line(entity.id, entity.type, "entities.md", "entity") | trim -%}
+{%- if extends %}
+{{ extends }}
+
+{% endif -%}
 **Status:** {{ stability.badge(entity) | trim }}
 
 {{ entity.brief | trim }}

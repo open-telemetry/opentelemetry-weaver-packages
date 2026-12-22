@@ -149,3 +149,20 @@ span_refinements:
   - id: myapp.job.run.cron
     ref: myapp.job.run
     brief: A scheduled job run.
+
+# Refinements of the other three signal kinds: exercises the same "Refines"
+# link on signal types other than spans.
+metric_refinements:
+  - id: myapp.job.duration.batch
+    ref: myapp.job.duration
+    brief: Duration of a batch job run.
+
+event_refinements:
+  - id: myapp.job.failed.batch
+    ref: myapp.job.failed
+    brief: Emitted when a batch job run fails.
+
+entity_refinements:
+  - id: myapp.job.run.batch.entity
+    ref: myapp.job.run
+    brief: A batch job run entity.

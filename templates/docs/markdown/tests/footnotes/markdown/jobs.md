@@ -38,3 +38,12 @@ not collide even though each snippet restarts at [1].
 
 <!-- weaver .refinements.spans[] | select(.id == "myapp.job.run.cron") -->
 <!-- endweaver -->
+
+<!-- weaver .refinements.metrics[] | select(.id == "myapp.job.duration.batch") -->
+<!-- endweaver -->
+
+<!-- weaver .refinements.events[] | select(.id == "myapp.job.failed.batch") -->
+<!-- endweaver -->
+
+<!-- weaver .refinements.entities[] | select(.id == "myapp.job.run.batch.entity") -->
+<!-- endweaver -->
