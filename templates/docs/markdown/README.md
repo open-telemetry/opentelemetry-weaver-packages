@@ -53,16 +53,21 @@ definitions.
 
 The filter must resolve to a *single* object, and that object becomes the
 template context directly. Use the built-in jq helpers from `jq/docs.jq` (each
-looks up the base signal in `.registry` first, then `.refinements`, and errors
-if not found):
+errors if nothing is found):
 
 | Helper | Looks up | Example |
 | --- | --- | --- |
-| `span("<id>")` | `.registry.spans` (`.type`), `.refinements.spans` (`.id`) | `<!-- weaver span("myapp.request") -->` |
-| `metric("<id>")` | `.registry.metrics` (`.name`), `.refinements.metrics` (`.id`) | `<!-- weaver metric("myapp.request.duration") -->` |
-| `event("<id>")` | `.registry.events` (`.name`), `.refinements.events` (`.id`) | `<!-- weaver event("myapp.session.started") -->` |
-| `entity("<id>")` | `.registry.entities` (`.type`), `.refinements.entities` (`.id`) | `<!-- weaver entity("myapp.service") -->` |
+| `span("<id>")` | `.registry.spans` (`.type`) | `<!-- weaver span("myapp.request") -->` |
+| `metric("<id>")` | `.registry.metrics` (`.name`) | `<!-- weaver metric("myapp.request.duration") -->` |
+| `event("<id>")` | `.registry.events` (`.name`) | `<!-- weaver event("myapp.session.started") -->` |
+| `entity("<id>")` | `.registry.entities` (`.type`) | `<!-- weaver entity("myapp.service") -->` |
 | `attribute_group("<id>")` | `.registry.attribute_groups` (`.id`) | `<!-- weaver attribute_group("myapp.error") -->` |
+| `span_refinement("<id>")` | `.refinements.spans` (`.id`) | `<!-- weaver span_refinement("myapp.request.batch") -->` |
+| `metric_refinement("<id>")` | `.refinements.metrics` (`.id`) | `<!-- weaver metric_refinement("myapp.request.duration.batch") -->` |
+| `event_refinement("<id>")` | `.refinements.events` (`.id`) | `<!-- weaver event_refinement("myapp.session.started.web") -->` |
+| `entity_refinement("<id>")` | `.refinements.entities` (`.id`) | `<!-- weaver entity_refinement("myapp.service.worker") -->` |
+
+`*_refinement` helpers skip the base signal, which weaver also lists under `.refinements`.
 
 Raw jq expressions over `.registry.*` / `.refinements.*` also work. `snippet.md.j2` picks what to render by looking at which fields the object has (`kind` -> span, `instrument` -> metric, `identity`/`description` -> entity, `name`+`attributes` -> event, `id`+`attributes` -> attribute group). An object matching no row renders as empty. Attribute groups are snippet-only - the generated registry does not give them pages of their own.
 
