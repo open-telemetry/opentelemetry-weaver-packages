@@ -39,7 +39,7 @@ Suppress findings with `policy.finding_filters` in `.weaver.toml`:
 [[policy.finding_filters]]
 exclude = ["naming_convention_metric_namespace_collision"]
 signal_type = "metric"
-signal_names = ["hw.battery.charge"]
+signal_names = ["hw.battery"]
 ```
 
 The `attribute_constant_collision` policy violation can be resolved by letting code generation drop the conflciting attribute via the `code_generation` annotation, for example:
