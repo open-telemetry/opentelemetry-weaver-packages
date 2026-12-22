@@ -35,9 +35,19 @@ BODY = re.compile(
     r"<!-- prettier-ignore-start -->\n(?P<body>.*?)<!-- prettier-ignore-end -->",
     re.DOTALL,
 )
-# Only the `select(.<field> == "<id>")` shape can be traced back to a page.
+HELPER_COLLECTIONS = {
+    "span": "spans",
+    "metric": "metrics",
+    "event": "events",
+    "entity": "entities",
+    "attribute_group": "attribute_groups",
+}
+# Matches either raw `.registry.<col>[] | select(...)` or helper `<kind>("<id>")`.
 FILTER = re.compile(
     r'\.(?P<section>registry|refinements)\.(?P<collection>\w+)\[\]\s*\|\s*select\(\.\w+\s*==\s*"(?P<id>[^"]+)"\)'
+)
+HELPER = re.compile(
+    r'^(?P<helper>span|metric|event|entity|attribute_group)(?P<refinement>_refinement)?\(\s*"(?P<id>[^"]+)"\s*\)$'
 )
 
 
@@ -65,7 +75,8 @@ def generated_section(pages_dir, collection, definition_id):
 
 
 def main(snippets_dir, pages_dir):
-    snippets_dir, pages_dir = pathlib.Path(snippets_dir), pathlib.Path(pages_dir)
+    snippets_dir = pathlib.Path(snippets_dir)
+    pages_dir = pathlib.Path(pages_dir)
     compared = skipped = 0
     failures = []
 
@@ -73,12 +84,19 @@ def main(snippets_dir, pages_dir):
         for block in BLOCK.finditer(doc.read_text()):
             jq = block.group("filter").strip()
             match = FILTER.search(jq)
-            if not match:
+            helper_match = HELPER.match(jq) if not match else None
+            if match:
+                section_kind = match.group("section")
+                collection, definition_id = match.group("collection"), match.group("id")
+            elif helper_match:
+                section_kind = "refinements" if helper_match.group("refinement") else "registry"
+                collection = HELPER_COLLECTIONS[helper_match.group("helper")]
+                definition_id = helper_match.group("id")
+            else:
                 failures.append(f"{doc}: cannot map filter to a page: {jq}")
                 continue
-            collection, definition_id = match.group("collection"), match.group("id")
             # Refinements have no generated page, so there is nothing to compare.
-            if match.group("section") == "refinements" or collection in SNIPPET_ONLY:
+            if section_kind == "refinements" or collection in SNIPPET_ONLY:
                 skipped += 1
                 continue
             if collection not in PAGES:

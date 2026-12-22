@@ -40,6 +40,9 @@ params:
 #
 # Attributes from an unlisted dependency are rendered without a link.
 
+jq_modules:
+  - jq/docs.jq
+
 templates:
   # Registry index (top-level README) and one README per namespace. Both share the
   # same combined filter: a per-namespace bundle of every signal type, so the
