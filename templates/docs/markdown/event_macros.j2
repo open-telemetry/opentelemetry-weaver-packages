@@ -1,8 +1,10 @@
 {# v2 event objects expose: name, brief, note, stability, attributes. #}
 {% import 'stability.j2' as stability %}
 {% import 'entity_macros.j2' as entities %}
+{% import 'links.j2' as links %}
 {% macro header(event) -%}
 **Status:** {{ stability.badge(event) }}
+{{- links.refines_line(event.id, event.name, "events.md") }}
 
 **Event name:** MUST be `{{ event.name }}`.
 

@@ -4,6 +4,7 @@
 {% import 'metric_macros.j2' as metrics %}
 {% import 'requirement.j2' as requirement %}
 {% import 'entity_macros.j2' as entities %}
+{% import 'links.j2' as links %}
 
 {# v2 metric objects expose: name, instrument, unit, brief, note, stability, attributes, entity_associations.
    Each `import 'notes.j2'` has its own footnote counter, so pass the page's
@@ -13,6 +14,7 @@
 {% macro table(group, notes) %}{{ notes.scope("metric." ~ (group.id or group.name)) }}| Name | Instrument Type | Unit (UCUM) | Description | Stability | Entity Associations |
 | -------- | --------------- | ----------- | -------------- | --------- | ------ |
 | `{{ group.name }}` | {{ metrics.instrument(group.instrument) | trim }} | `{{ group.unit }}` | {{ cell.render(group.brief) }}{{ notes.add({"note": group.note}) }} | {{ stability.badge(group) | trim }} | {{ entities.associations_cell(group.entity_associations, notes) }} |
+{{- links.refines_line(group.id, group.name, "metrics.md") }}
 
 **Requirement Level:** {{ requirement.signal_level(group) }}
 {{ notes.render() }}{% endmacro %}

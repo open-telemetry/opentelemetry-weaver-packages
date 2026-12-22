@@ -9,6 +9,13 @@ change. See [CONTRIBUTING.md](CONTRIBUTING.md#changelog) for details.
 
 ### Templates
 
+- `docs/markdown`: Render a **Refines** link on span/metric/event/entity
+  refinements (`span_refinements`, `metric_refinements`, `event_refinements`,
+  `entity_refinements`), pointing back to the base signal's own page and
+  section, so a reader looking at a refinement can navigate to the definition
+  it refines (fixes https://github.com/open-telemetry/opentelemetry-weaver-packages/issues/113).
+  Fixed along the way: the `event` snippet template dropped the refinement's
+  `id` entirely, so an event refinement rendered as if it were the base event.
 - `docs/markdown`: Render spans, metrics and entities as `Opt-In` when they set
   `annotations.advisory.opt_in: true`. The legacy signal-level
   `requirement_level: opt_in`, removed in weaver
