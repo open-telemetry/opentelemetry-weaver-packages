@@ -50,8 +50,8 @@ This package enforces stability restrictions for OpenTelemetry semantic-conventi
 - Ensuring a refinement never claims a higher stability than the signal it
   refines, including a base defined in a dependency. The finding id is
   `stability_<signal>_refinement_higher_than_base`.
-- Ensuring attributes, enum members and signals are never renamed to something
-  less stable. The finding ids are `stability_attribute_renamed_to_lower_stability`,
+- Ensuring stable attributes, enum members and signals are never renamed to
+  something unstable. The finding ids are `stability_attribute_renamed_to_lower_stability`,
   `stability_enum_member_renamed_to_lower_stability` and
   `stability_<signal>_renamed_to_lower_stability`.
 

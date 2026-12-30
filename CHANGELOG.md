@@ -12,7 +12,7 @@ change. See [CONTRIBUTING.md](CONTRIBUTING.md#changelog) for details.
 - `stability`: Check refinements: their attributes follow the same stability
   rule as other signals, and a refinement can't be more stable than its base.
   Also require an enum attribute to have at least one member as stable as the
-  attribute, and forbid renaming anything to something less stable.
+  attribute, and forbid renaming stable items to unstable ones.
 
 ### Templates
 

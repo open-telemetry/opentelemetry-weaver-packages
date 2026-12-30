@@ -219,13 +219,14 @@ deny contains finding if {
     }
 }
 
-# Rule: An attribute must not be renamed to a less stable attribute.
+# Rule: A stable attribute must not be renamed to an unstable attribute.
 deny contains finding if {
     some attr in input.registry.attributes
     attr.deprecated.reason == "renamed"
     some target in input.registry.attributes
     target.key == attr.deprecated.renamed_to
-    stability_rank[attr.stability] > stability_rank[target.stability]
+    attr.stability == "stable"
+    target.stability != "stable"
 
     finding := {
         "id": "stability_attribute_renamed_to_lower_stability",
@@ -240,14 +241,15 @@ deny contains finding if {
     }
 }
 
-# Rule: An enum member must not be renamed to a less stable member.
+# Rule: A stable enum member must not be renamed to an unstable member.
 deny contains finding if {
     some attr in input.registry.attributes
     some member in attr.type.members
     member.deprecated.reason == "renamed"
     some target in attr.type.members
     target.id == member.deprecated.renamed_to
-    stability_rank[member.stability] > stability_rank[target.stability]
+    member.stability == "stable"
+    target.stability != "stable"
 
     finding := {
         "id": "stability_enum_member_renamed_to_lower_stability",
@@ -263,14 +265,15 @@ deny contains finding if {
     }
 }
 
-# Rule: A signal must not be renamed to a less stable signal.
+# Rule: A stable signal must not be renamed to an unstable signal.
 deny contains finding if {
     some signal_type, info in signal_collections
     some signal in input.registry[info.collection]
     signal.deprecated.reason == "renamed"
     some target in input.registry[info.collection]
     target[info.key] == signal.deprecated.renamed_to
-    stability_rank[signal.stability] > stability_rank[target.stability]
+    signal.stability == "stable"
+    target.stability != "stable"
 
     finding := {
         "id": sprintf("stability_%s_renamed_to_lower_stability", [signal_type]),

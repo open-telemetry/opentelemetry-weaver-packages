@@ -45,3 +45,11 @@ metrics:
     stability: development
     instrument: counter
     unit: "1"
+  - name: alpha.metric
+    brief: alpha metric renamed to a development metric
+    stability: alpha
+    instrument: counter
+    unit: "1"
+    deprecated:
+      reason: renamed
+      renamed_to: new.metric
