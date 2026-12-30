@@ -1,0 +1,71 @@
+[
+  {
+    "diagnostic": {
+      "message": "Policy violation: id=stability_attribute_renamed_to_lower_stability, context={\"attribute_key\":\"old.attr\",\"attribute_stability\":\"stable\",\"renamed_to\":\"new.attr\",\"renamed_to_stability\":\"development\"}, message=Attribute 'old.attr' with stability 'stable' was renamed to 'new.attr' which has lower stability 'development', level=Violation, signal_type=None, signal_name=None, provenance: current"
+    },
+    "error": {
+      "provenance": "current",
+      "type": "policy_violation",
+      "violation": {
+        "context": {
+          "attribute_key": "old.attr",
+          "attribute_stability": "stable",
+          "renamed_to": "new.attr",
+          "renamed_to_stability": "development"
+        },
+        "id": "stability_attribute_renamed_to_lower_stability",
+        "level": "violation",
+        "message": "Attribute 'old.attr' with stability 'stable' was renamed to 'new.attr' which has lower stability 'development'",
+        "signal_name": null,
+        "signal_type": null,
+        "type": "PolicyFinding"
+      }
+    }
+  },
+  {
+    "diagnostic": {
+      "message": "Policy violation: id=stability_enum_member_renamed_to_lower_stability, context={\"attribute_key\":\"test.enum\",\"member_id\":\"old_val\",\"member_stability\":\"stable\",\"renamed_to\":\"new_val\",\"renamed_to_stability\":\"development\"}, message=Member 'old_val' of the attribute 'test.enum' with stability 'stable' was renamed to 'new_val' which has lower stability 'development', level=Violation, signal_type=None, signal_name=None, provenance: current"
+    },
+    "error": {
+      "provenance": "current",
+      "type": "policy_violation",
+      "violation": {
+        "context": {
+          "attribute_key": "test.enum",
+          "member_id": "old_val",
+          "member_stability": "stable",
+          "renamed_to": "new_val",
+          "renamed_to_stability": "development"
+        },
+        "id": "stability_enum_member_renamed_to_lower_stability",
+        "level": "violation",
+        "message": "Member 'old_val' of the attribute 'test.enum' with stability 'stable' was renamed to 'new_val' which has lower stability 'development'",
+        "signal_name": null,
+        "signal_type": null,
+        "type": "PolicyFinding"
+      }
+    }
+  },
+  {
+    "diagnostic": {
+      "message": "Policy violation: id=stability_metric_renamed_to_lower_stability, context={\"renamed_to\":\"new.metric\",\"renamed_to_stability\":\"development\",\"signal_stability\":\"stable\"}, message=metric 'old.metric' with stability 'stable' was renamed to 'new.metric' which has lower stability 'development', level=Violation, signal_type=Some(\"metric\"), signal_name=Some(\"old.metric\"), provenance: current"
+    },
+    "error": {
+      "provenance": "current",
+      "type": "policy_violation",
+      "violation": {
+        "context": {
+          "renamed_to": "new.metric",
+          "renamed_to_stability": "development",
+          "signal_stability": "stable"
+        },
+        "id": "stability_metric_renamed_to_lower_stability",
+        "level": "violation",
+        "message": "metric 'old.metric' with stability 'stable' was renamed to 'new.metric' which has lower stability 'development'",
+        "signal_name": "old.metric",
+        "signal_type": "metric",
+        "type": "PolicyFinding"
+      }
+    }
+  }
+]

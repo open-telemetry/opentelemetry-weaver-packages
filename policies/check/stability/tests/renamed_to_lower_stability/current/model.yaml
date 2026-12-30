@@ -1,0 +1,47 @@
+file_format: definition/2
+attributes:
+  - key: old.attr
+    brief: old attribute
+    type: string
+    stability: stable
+    deprecated:
+      reason: renamed
+      renamed_to: new.attr
+  - key: new.attr
+    brief: new attribute
+    type: string
+    stability: development
+  - key: test.enum
+    brief: test enum
+    type:
+      members:
+        - id: old_val
+          value: "old"
+          brief: old value
+          stability: stable
+          deprecated:
+            reason: renamed
+            renamed_to: new_val
+        - id: new_val
+          value: "new"
+          brief: new value
+          stability: development
+        - id: stable_val
+          value: "stable"
+          brief: stable value
+          stability: stable
+    stability: stable
+metrics:
+  - name: old.metric
+    brief: old metric
+    stability: stable
+    instrument: counter
+    unit: "1"
+    deprecated:
+      reason: renamed
+      renamed_to: new.metric
+  - name: new.metric
+    brief: new metric
+    stability: development
+    instrument: counter
+    unit: "1"

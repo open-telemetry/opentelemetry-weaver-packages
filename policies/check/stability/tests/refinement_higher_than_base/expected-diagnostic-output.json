@@ -1,0 +1,24 @@
+[
+  {
+    "diagnostic": {
+      "message": "Policy violation: id=stability_metric_refinement_higher_than_base, context={\"base\":\"dev.metric\",\"base_stability\":\"development\",\"refinement_stability\":\"stable\"}, message=metric refinement 'dev.metric.stable' has stability 'stable' which is higher than the stability 'development' of the refined metric 'dev.metric', level=Violation, signal_type=Some(\"metric\"), signal_name=Some(\"dev.metric.stable\"), provenance: current"
+    },
+    "error": {
+      "provenance": "current",
+      "type": "policy_violation",
+      "violation": {
+        "context": {
+          "base": "dev.metric",
+          "base_stability": "development",
+          "refinement_stability": "stable"
+        },
+        "id": "stability_metric_refinement_higher_than_base",
+        "level": "violation",
+        "message": "metric refinement 'dev.metric.stable' has stability 'stable' which is higher than the stability 'development' of the refined metric 'dev.metric'",
+        "signal_name": "dev.metric.stable",
+        "signal_type": "metric",
+        "type": "PolicyFinding"
+      }
+    }
+  }
+]

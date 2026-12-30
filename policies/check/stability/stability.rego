@@ -93,6 +93,22 @@ signal_attribute contains item if {
     item := {"signal_type": "entity", "signal_name": entity.type, "signal": entity, "attr": attr}
 }
 
+# Refinements are checked against their own stability and are reported by
+# refinement id.
+signal_attribute contains item if {
+    some signal_type, collection in {"metric": "metrics", "event": "events", "span": "spans"}
+    some refinement in input.refinements[collection]
+    some attr in refinement.attributes
+    item := {"signal_type": signal_type, "signal_name": refinement.id, "signal": refinement, "attr": attr}
+}
+
+signal_attribute contains item if {
+    some refinement in input.refinements.entities
+    some list_name in ["identity", "description"]
+    some attr in refinement[list_name]
+    item := {"signal_type": "entity", "signal_name": refinement.id, "signal": refinement, "attr": attr}
+}
+
 # Rule: A signal must not claim a higher stability than any attribute it
 # references, unless that attribute is opt_in. The stable-signal case is the
 # special case where the signal has the maximum rank; this rule also catches
@@ -141,5 +157,131 @@ deny contains finding if {
             "member_id": member.id,
             "member_stability": member.stability,
         },
+    }
+}
+
+# Rule: An enum attribute must have at least one member as stable as the
+# attribute.
+deny contains finding if {
+    some attr in input.registry.attributes
+    members := attr.type.members
+    count(members) > 0
+    attr_rank := stability_rank[attr.stability]
+    count([m | some m in members; stability_rank[m.stability] >= attr_rank]) == 0
+
+    finding := {
+        "id": "stability_enum_no_member_at_attribute_stability",
+        "message": sprintf("Attribute '%s' has stability '%s' but none of its members is '%s'", [attr.key, attr.stability, attr.stability]),
+        "level": "violation",
+        "context": {
+            "attribute_key": attr.key,
+            "attribute_stability": attr.stability,
+        },
+    }
+}
+
+# Collection name and identifying field for each signal type that can be
+# refined or renamed.
+signal_collections := {
+    "metric": {"collection": "metrics", "key": "name"},
+    "event": {"collection": "events", "key": "name"},
+    "span": {"collection": "spans", "key": "type"},
+    "entity": {"collection": "entities", "key": "type"},
+}
+
+# Registries a refinement base can come from.
+base_registries contains input.registry
+
+base_registries contains dep.registry if {
+    some dep in input.dependencies
+}
+
+# Rule: A refinement must not be more stable than the signal it refines.
+deny contains finding if {
+    some signal_type, info in signal_collections
+    some refinement in input.refinements[info.collection]
+    some registry in base_registries
+    some base in registry[info.collection]
+    base[info.key] == refinement[info.key]
+    stability_rank[refinement.stability] > stability_rank[base.stability]
+
+    finding := {
+        "id": sprintf("stability_%s_refinement_higher_than_base", [signal_type]),
+        "message": sprintf("%s refinement '%s' has stability '%s' which is higher than the stability '%s' of the refined %s '%s'", [signal_type, refinement.id, refinement.stability, base.stability, signal_type, base[info.key]]),
+        "level": "violation",
+        "context": {
+            "base": base[info.key],
+            "base_stability": base.stability,
+            "refinement_stability": refinement.stability,
+        },
+        "signal_type": signal_type,
+        "signal_name": refinement.id,
+    }
+}
+
+# Rule: An attribute must not be renamed to a less stable attribute.
+deny contains finding if {
+    some attr in input.registry.attributes
+    attr.deprecated.reason == "renamed"
+    some target in input.registry.attributes
+    target.key == attr.deprecated.renamed_to
+    stability_rank[attr.stability] > stability_rank[target.stability]
+
+    finding := {
+        "id": "stability_attribute_renamed_to_lower_stability",
+        "message": sprintf("Attribute '%s' with stability '%s' was renamed to '%s' which has lower stability '%s'", [attr.key, attr.stability, target.key, target.stability]),
+        "level": "violation",
+        "context": {
+            "attribute_key": attr.key,
+            "attribute_stability": attr.stability,
+            "renamed_to": target.key,
+            "renamed_to_stability": target.stability,
+        },
+    }
+}
+
+# Rule: An enum member must not be renamed to a less stable member.
+deny contains finding if {
+    some attr in input.registry.attributes
+    some member in attr.type.members
+    member.deprecated.reason == "renamed"
+    some target in attr.type.members
+    target.id == member.deprecated.renamed_to
+    stability_rank[member.stability] > stability_rank[target.stability]
+
+    finding := {
+        "id": "stability_enum_member_renamed_to_lower_stability",
+        "message": sprintf("Member '%s' of the attribute '%s' with stability '%s' was renamed to '%s' which has lower stability '%s'", [member.id, attr.key, member.stability, target.id, target.stability]),
+        "level": "violation",
+        "context": {
+            "attribute_key": attr.key,
+            "member_id": member.id,
+            "member_stability": member.stability,
+            "renamed_to": target.id,
+            "renamed_to_stability": target.stability,
+        },
+    }
+}
+
+# Rule: A signal must not be renamed to a less stable signal.
+deny contains finding if {
+    some signal_type, info in signal_collections
+    some signal in input.registry[info.collection]
+    signal.deprecated.reason == "renamed"
+    some target in input.registry[info.collection]
+    target[info.key] == signal.deprecated.renamed_to
+    stability_rank[signal.stability] > stability_rank[target.stability]
+
+    finding := {
+        "id": sprintf("stability_%s_renamed_to_lower_stability", [signal_type]),
+        "message": sprintf("%s '%s' with stability '%s' was renamed to '%s' which has lower stability '%s'", [signal_type, signal[info.key], signal.stability, target[info.key], target.stability]),
+        "level": "violation",
+        "context": {
+            "renamed_to": target[info.key],
+            "renamed_to_stability": target.stability,
+            "signal_stability": signal.stability,
+        },
+        "signal_type": signal_type,
+        "signal_name": signal[info.key],
     }
 }

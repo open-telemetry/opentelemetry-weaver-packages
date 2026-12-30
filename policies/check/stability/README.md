@@ -43,6 +43,17 @@ This package enforces stability restrictions for OpenTelemetry semantic-conventi
   resolved registry and are not checked.
 - Ensuring an enum member never claims a higher stability than its attribute.
   The finding id is `stability_enum_member_higher_than_attribute`.
+- Ensuring an enum attribute has at least one member as stable as the
+  attribute. The finding id is `stability_enum_no_member_at_attribute_stability`.
+- Applying the attribute stability rule above to refinements, reported by
+  refinement id.
+- Ensuring a refinement never claims a higher stability than the signal it
+  refines, including a base defined in a dependency. The finding id is
+  `stability_<signal>_refinement_higher_than_base`.
+- Ensuring attributes, enum members and signals are never renamed to something
+  less stable. The finding ids are `stability_attribute_renamed_to_lower_stability`,
+  `stability_enum_member_renamed_to_lower_stability` and
+  `stability_<signal>_renamed_to_lower_stability`.
 
 ### Exceptions
 

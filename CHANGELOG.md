@@ -7,6 +7,13 @@ change. See [CONTRIBUTING.md](CONTRIBUTING.md#changelog) for details.
 
 ## Unreleased
 
+### Policies
+
+- `stability`: Check refinements: their attributes follow the same stability
+  rule as other signals, and a refinement can't be more stable than its base.
+  Also require an enum attribute to have at least one member as stable as the
+  attribute, and forbid renaming anything to something less stable.
+
 ### Templates
 
 - `docs/markdown`: Add jq helpers for snippet markers: `span("<id>")`,
