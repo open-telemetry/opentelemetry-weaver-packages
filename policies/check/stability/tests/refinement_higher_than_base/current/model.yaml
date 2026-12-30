@@ -1,0 +1,23 @@
+file_format: definition/2
+metrics:
+  - name: dev.metric
+    brief: development metric
+    stability: development
+    instrument: counter
+    unit: "1"
+spans:
+  - type: beta.span
+    brief: beta span
+    stability: beta
+    kind: client
+    name:
+      note: beta span
+metric_refinements:
+  - id: dev.metric.stable
+    ref: dev.metric
+    brief: stable refinement of a development metric
+    stability: stable
+span_refinements:
+  - id: beta.span.beta
+    ref: beta.span
+    brief: refinement with the same stability as its base

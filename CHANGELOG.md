@@ -7,6 +7,14 @@ change. See [CONTRIBUTING.md](CONTRIBUTING.md#changelog) for details.
 
 ## Unreleased
 
+### Policies
+
+- `stability`: Check refinements: their attributes follow the same stability
+  rule as other signals, and a refinement can't be more stable than its base.
+  Also require an enum attribute to have at least one member as stable as the
+  attribute, and forbid renaming stable items to unstable ones.
+  Drop the entity identity check, weaver rejects entities without identity.
+
 ### Templates
 
 - `docs/markdown`: Add jq helpers for snippet markers: `span("<id>")`,

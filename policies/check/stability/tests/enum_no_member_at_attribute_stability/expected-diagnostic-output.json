@@ -1,0 +1,23 @@
+[
+  {
+    "diagnostic": {
+      "message": "Policy violation: id=stability_enum_no_member_at_attribute_stability, context={\"attribute_key\":\"test.enum\",\"attribute_stability\":\"stable\"}, message=Attribute 'test.enum' has stability 'stable' but none of its members is 'stable', level=Violation, signal_type=None, signal_name=None, provenance: current"
+    },
+    "error": {
+      "provenance": "current",
+      "type": "policy_violation",
+      "violation": {
+        "context": {
+          "attribute_key": "test.enum",
+          "attribute_stability": "stable"
+        },
+        "id": "stability_enum_no_member_at_attribute_stability",
+        "level": "violation",
+        "message": "Attribute 'test.enum' has stability 'stable' but none of its members is 'stable'",
+        "signal_name": null,
+        "signal_type": null,
+        "type": "PolicyFinding"
+      }
+    }
+  }
+]
