@@ -31,7 +31,6 @@ This package enforces stability restrictions for OpenTelemetry semantic-conventi
 
 - Ensuring `deprecated` blocks are accurate, and up-to-date.
   For example, all `renamed_to` deprecations should point at non-depreated values.
-- Ensuring stable entities declare at least one identifying attribute.
 - Ensuring a signal never claims a higher stability than any attribute it
   references, unless that attribute is `opt_in`. Stability levels are ordered
   `development`/`experimental` < `alpha` < `beta` < `release_candidate` < `stable`,

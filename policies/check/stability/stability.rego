@@ -27,38 +27,6 @@ stability_rank := {
     "stable": 5,
 }
 
-# Rule: Stable entities must have identifying attributes.
-deny contains finding if {
-    some entity in input.registry.entities
-    entity.stability == "stable"
-    not entity.identity
-
-    finding := {
-        "id": "stability_entity_no_identity",
-        "context": {},
-        "message": sprintf("Stable entity '%s' has no identifying attributes", [entity.type]),
-        "level": "violation",
-        "signal_type": "entity",
-        "signal_name": entity.type,
-    }
-}
-
-deny contains finding if {
-    some entity in input.registry.entities
-    entity.stability == "stable"
-
-    count(entity.identity) < 1
-
-    finding := {
-        "id": "stability_entity_no_identity",
-        "context": {},
-        "message": sprintf("Stable entity '%s' has no identifying attributes", [entity.type]),
-        "level": "violation",
-        "signal_type": "entity",
-        "signal_name": entity.type,
-    }
-}
-
 # Flattened view of every (signal, attribute) pair subject to the stability check.
 # Entities contribute both their identity and description attributes.
 # Public attribute groups are included as well.
